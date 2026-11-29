@@ -1,0 +1,154 @@
+Jinx_Customer_Dungarees.png
+size:1024,512
+filter:Linear,Linear
+scale:0.5
+Flowers
+bounds:763,98,181,79
+offsets:13,26,212,119
+arms outstretched L
+bounds:735,268,162,243
+offsets:45,32,245,330
+rotate:270
+arms outstretched R
+bounds:545,179,162,239
+offsets:40,28,231,305
+rotate:90
+body
+bounds:231,250,195,180
+offsets:39,33,276,282
+rotate:180
+closed lower eyelid L
+bounds:399,396,56,34
+offsets:11,10,76,60
+closed upper eyelid L
+bounds:955,132,69,54
+offsets:25,34,125,130
+dungarees
+bounds:373,95,211,193
+offsets:12,15,254,245
+rotate:180
+ear L
+bounds:136,144,122,123
+offsets:34,23,183,182
+eye L
+bounds:208,390,40,40
+offsets:8,7,59,53
+forearm L
+bounds:746,31,79,102
+offsets:23,21,133,143
+rotate:90
+forearm R
+bounds:915,347,83,104
+offsets:25,17,133,143
+rotate:90
+hair
+bounds:257,9,56,62
+offsets:0,5,65,67
+handkerchief
+bounds:211,66,108,128
+offsets:21,31,155,188
+rotate:180
+head
+bounds:0,242,237,188
+offsets:22,45,279,265
+index finger top L
+bounds:993,332,31,38
+offsets:17,13,66,66
+inside mouth
+bounds:638,9,113,60
+offsets:28,32,177,124
+lashes L
+bounds:539,0,78,54
+offsets:1,8,86,72
+little finger top L
+bounds:24,404,29,26
+offsets:17,21,61,67
+lotus
+bounds:55,422,9,8
+offsets:6,102,157,138
+lower lid L
+bounds:674,391,56,39
+offsets:10,12,70,65
+marking L
+bounds:621,91,114,108
+offsets:12,10,155,141
+middle finger top L
+bounds:720,394,34,36
+offsets:13,18,69,67
+mouth O
+bounds:894,66,130,66
+offsets:27,51,192,154
+mouth area
+bounds:724,165,263,113
+offsets:25,29,312,178
+mouth closed
+bounds:59,81,120,69
+offsets:25,29,172,129
+neck
+bounds:570,123,46,58
+offsets:18,26,81,112
+neckband
+bounds:24,425,12,5
+offsets:24,25,63,30
+neckbandbows
+bounds:48,415,12,15
+offsets:89,58,113,97
+nose
+bounds:79,172,57,74
+offsets:31,32,121,145
+open hand palm L
+bounds:843,11,84,98
+offsets:28,37,147,159
+rotate:90
+open hand thumb L
+bounds:246,192,57,58
+offsets:25,30,105,114
+open mouth
+bounds:553,55,128,67
+offsets:17,31,175,129
+palm L
+bounds:973,227,51,80
+offsets:22,6,98,94
+ring finger top L
+bounds:647,399,33,31
+offsets:20,19,66,72
+tail
+bounds:420,284,146,325
+offsets:40,15,230,388
+rotate:90
+teadress hat back
+bounds:247,408,10,22
+offsets:551,78,659,251
+teadress hat front
+bounds:188,404,15,26
+offsets:135,83,657,201
+tears01 L
+bounds:129,31,102,51
+tears01 R
+bounds:413,41,100,54
+tears02 L
+bounds:313,41,99,57
+tears02 R
+bounds:0,32,103,51
+teeth
+bounds:513,27,95,37
+offsets:27,33,156,98
+thumbs L
+bounds:877,387,31,43
+offsets:16,13,70,66
+upper arm L
+bounds:299,103,85,147
+offsets:26,14,143,176
+upper arm R
+bounds:0,109,91,148
+offsets:25,18,138,182
+white L
+bounds:954,4,73,70
+offsets:9,8,101,91
+rotate:90
+wisteria
+bounds:61,424,8,6
+offsets:0,128,99,153
+wrist L
+bounds:0,400,25,30
+offsets:11,9,49,49

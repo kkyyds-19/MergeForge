@@ -1,0 +1,99 @@
+Actress.png
+size:1024,512
+filter:Linear,Linear
+scale:0.5
+FX_Dog_Eyeglow
+bounds:693,211,58,52
+offsets:3,6,64,64
+arm left
+bounds:819,15,103,105
+offsets:21,53,151,216
+arm right
+bounds:583,54,214,83
+offsets:24,48,264,194
+back hair copy
+bounds:0,42,383,300
+offsets:16,28,432,352
+rotate:90
+body
+bounds:297,152,273,237
+offsets:9,34,297,297
+rotate:270
+diamond
+bounds:0,355,54,48
+offsets:20,14,92,83
+dog body
+bounds:733,200,186,225
+offsets:23,12,225,252
+dog eyes
+bounds:678,397,69,28
+offsets:13,11,94,56
+dog nose
+bounds:388,402,44,23
+offsets:8,12,61,46
+dog stars
+bounds:275,99,43,42
+offsets:13,15,70,70
+dog tail
+bounds:490,54,97,86
+offsets:10,20,114,124
+dog tongue
+bounds:508,402,38,23
+offsets:5,8,50,45
+eyebrows
+bounds:0,403,124,22
+offsets:5,15,141,56
+face
+bounds:533,210,203,215
+offsets:15,22,246,257
+rotate:180
+glasses
+bounds:919,228,197,70
+offsets:34,44,281,163
+rotate:90
+hair left
+bounds:796,60,169,165
+offsets:15,46,211,257
+rotate:90
+hair right
+bounds:311,17,213,181
+offsets:10,37,251,257
+rotate:90
+hand right
+bounds:708,0,77,106
+offsets:19,21,128,147
+rotate:90
+hand_left
+bounds:562,1,37,79
+offsets:16,12,72,106
+mouth
+bounds:923,54,101,74
+mouth back
+bounds:644,34,63,31
+offsets:9,15,80,68
+mouth happy
+bounds:761,185,80,39
+offsets:7,15,97,73
+mouth sad
+bounds:69,384,76,22
+offsets:9,21,101,74
+paws back
+bounds:235,14,144,75
+offsets:11,21,172,129
+paws top
+bounds:265,386,122,39
+offsets:16,15,150,74
+scarf
+bounds:469,133,117,343
+offsets:18,9,147,367
+rotate:270
+shoulder left
+bounds:961,132,45,95
+offsets:20,29,93,156
+shoulder right
+bounds:0,57,62,154
+offsets:46,43,156,251
+rotate:90
+teeth
+bounds:642,209,51,23
+offsets:8,6,70,38

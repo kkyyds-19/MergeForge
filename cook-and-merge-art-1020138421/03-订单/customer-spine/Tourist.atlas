@@ -1,0 +1,94 @@
+Tourist.png
+size:1024,512
+filter:Linear,Linear
+scale:0.5
+FX_Camera_flashglow
+bounds:517,148,58,52
+offsets:3,6,64,64
+Iris
+bounds:614,16,112,35
+offsets:23,21,157,83
+bakcpack
+bounds:485,201,218,136
+offsets:22,52,263,223
+rotate:90
+body
+bounds:0,62,254,357
+offsets:21,11,319,410
+camera
+bounds:622,261,158,120
+offsets:27,27,215,176
+rotate:90
+cap
+bounds:662,193,226,191
+offsets:20,21,262,230
+rotate:270
+eye lashes
+bounds:0,279,140,44
+offsets:22,24,188,95
+rotate:90
+eyebrows
+bounds:978,44,150,43
+offsets:16,20,186,84
+rotate:90
+eyes closed
+bounds:140,21,142,41
+offsets:22,26,184,100
+eyes whites
+bounds:789,17,133,47
+offsets:24,30,177,111
+flash
+bounds:940,195,84,117
+offsets:35,36,160,187
+head
+bounds:249,119,236,300
+offsets:15,17,271,346
+rotate:180
+left arm
+bounds:431,35,134,159
+offsets:31,43,189,265
+left arm 2
+bounds:230,27,116,203
+offsets:25,47,182,320
+rotate:270
+left hand
+bounds:0,13,109,132
+offsets:15,36,140,203
+rotate:180
+left hand2
+bounds:530,49,160,154
+offsets:17,49,195,242
+rotate:180
+left shoulder
+bounds:818,187,139,232
+offsets:44,55,218,326
+rotate:180
+mouth back
+bounds:283,0,88,36
+offsets:16,14,121,75
+mouth closed
+bounds:947,311,108,55
+offsets:7,12,128,80
+rotate:90
+mouth sad
+bounds:923,3,94,53
+offsets:31,21,149,107
+rotate:180
+mouth smile
+bounds:425,11,99,61
+offsets:23,21,149,107
+rotate:90
+right arm
+bounds:655,45,74,144
+offsets:32,44,125,248
+rotate:90
+right hand
+bounds:887,62,92,133
+offsets:24,42,150,212
+right shuolder
+bounds:691,110,96,213
+offsets:32,25,166,273
+rotate:90
+teeth
+bounds:829,398,67,21
+offsets:13,11,92,46

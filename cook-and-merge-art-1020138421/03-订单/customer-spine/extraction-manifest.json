@@ -1,0 +1,185 @@
+{
+  "source": "E:\\cocos-project\\MergeForge-main\\cook-and-merge-art-1020138421\\assetpack-unpacked\\assets\\aa\\customers_assets_all_15cad6f64f6e4d2cc30cad1e19aa1dae.bundle",
+  "files": [
+    {
+      "file": "Tourist.atlas",
+      "bytes": 1533,
+      "header": ""
+    },
+    {
+      "file": "Actress.atlas",
+      "bytes": 1621,
+      "header": ""
+    },
+    {
+      "file": "Jinx_Customer_base.skel",
+      "bytes": 201964,
+      "header": "b'\\xed\\xa7+\\xf5\\x0eW\\x06Y\\x074.2.43\\xc3\\xdd\\x11\\x8f>\\x82\\xc8\\xa0Db\\x0b\\x96DO\\x1c\\xb5B\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\n./images/\\x08./audioz\\x14arms outst'"
+    },
+    {
+      "file": "Student.atlas",
+      "bytes": 1406,
+      "header": ""
+    },
+    {
+      "file": "Jinx_Customer_Halloween.skel",
+      "bytes": 206226,
+      "header": "b'\"\\xd1=\\xc5\\x9d)\\xf06\\x074.2.43\\xc3\\xdd\\x11\\x8f>}\\x96\\xc8Db\\x0b\\x96D^\\x9fuB\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\n./images/\\x08./audiok\\x05body\\x16close'"
+    },
+    {
+      "file": "Student.skel",
+      "bytes": 154963,
+      "header": "b'\\xf0\\xa2\\x16\\xaa$\\x9f\\x99L\\x074.2.40\\xc4\\x12\\xcc\\xae\\xc2}\\xbb8Dw\\x194D\\x923{B\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\x11./Images/Images/=D:/supersoli'"
+    },
+    {
+      "file": "Jinx_Customer_base.atlas",
+      "bytes": 2723,
+      "header": ""
+    },
+    {
+      "file": "Jinx_Customer_Dress.skel",
+      "bytes": 212204,
+      "header": "b':\\x00\\xb6i\\x93Z\\xedo\\x074.2.43\\xc3\\xdd\\x7f\\x87\\xbdyt\\x00D`\\\\hDY\\x01gB\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\n./images/\\x08./audio\\x97\\x01\\x14arms outs'"
+    },
+    {
+      "file": "Jinx_Customer_Christmas.skel",
+      "bytes": 210861,
+      "header": "b'\\xfd1\\xf9\\xa1\\xf3\\xb9]\\x1b\\x074.2.43\\xc3\\xdd\\x11\\x8f=d\\x90\\x00Db\\x0b\\x96Df\\xab\\xbeB\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\n./images/\\x08./audio\\x93\\x01\\x14arms outs'"
+    },
+    {
+      "file": "Tourist.skel",
+      "bytes": 122939,
+      "header": "b'\\xa4\\xa0~\\x13pT\\x94\\x0b\\x074.2.40\\xc4\\t\\xd4j\\xc2\\x8dq\\xe6D}k\\xabD\\x9b/\\x7fB\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\x11./Images/Images/=D:/supersoli'"
+    },
+    {
+      "file": "Jinx_Customer_Pilgrim.atlas",
+      "bytes": 3390,
+      "header": ""
+    },
+    {
+      "file": "Jinx_Customer_Halloween.atlas",
+      "bytes": 2553,
+      "header": ""
+    },
+    {
+      "file": "Jinx_Customer_Sportswear.atlas",
+      "bytes": 3248,
+      "header": ""
+    },
+    {
+      "file": "Jinx_Customer_Kimono.atlas",
+      "bytes": 2797,
+      "header": ""
+    },
+    {
+      "file": "Crafting Guy.skel",
+      "bytes": 103276,
+      "header": "b'l\\x07\\xc1\\xf7\\xc8j\\x11\\xcd\\x074.2.40\\xc4\\x0ch^\\xc1\\x80\\xdc D\\x84\\x82\\xa8D\\xaf\\xe0\\xf6B\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\n./images/\\x08./audio4\\x0bArm_L_Bent'"
+    },
+    {
+      "file": "Jinx_Customer_Sportswear.skel",
+      "bytes": 208855,
+      "header": "b'\\xda\\x7f\\x1c\\x82dxO\\xef\\x074.2.43\\xc3\\xdd\\x7f\\x87\\xbdyt\\x00D`\\\\hDY\\x01gB\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\n./images/\\x08./audio\\x9b\\x01\\x14arms outs'"
+    },
+    {
+      "file": "Jinx_Customer_Dungarees.atlas",
+      "bytes": 2656,
+      "header": ""
+    },
+    {
+      "file": "Jinx_Customer_Pilgrim.skel",
+      "bytes": 208957,
+      "header": "b'w\\xde\\xea\\xf1\\xdb\\x1c\\x84\\x8e\\x074.2.43\\xc3\\xdd\\x11\\x8f>\\x82\\xc8\\xa0Db\\x0b\\x96DO\\x1c\\xb5B\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\n./images/\\x08./audio\\x82\\x01\\x14arms outs'"
+    },
+    {
+      "file": "Hipster.skel",
+      "bytes": 102331,
+      "header": "b'8s\\x80\\xd2p\\x14T]\\x074.2.40\\xc4\\r\\xc6\\x15\\xc2\\x9d~WD\\x7f\\xf9\\xeaD\\xa1\\x07\\x9fB\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\x11./Images/Images/=D:/supersoli'"
+    },
+    {
+      "file": "Gamer Girl.skel",
+      "bytes": 141107,
+      "header": "b\"\\x80\\xb6\\xa2\\xe0/(\\x04\\x02\\x074.2.40\\xc3\\xcb\\x7f\\xa7\\xc2\\xe2\\x00\\x00DL\\x7f\\xd4D\\x87?\\xffB\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00'./Images - Copy (2)/Images - \""
+    },
+    {
+      "file": "Kate Customer.atlas",
+      "bytes": 2055,
+      "header": ""
+    },
+    {
+      "file": "Sporty Guy.atlas",
+      "bytes": 1397,
+      "header": ""
+    },
+    {
+      "file": "Jinx_Customer_Winter.atlas",
+      "bytes": 3388,
+      "header": ""
+    },
+    {
+      "file": "Sporty Guy.skel",
+      "bytes": 132557,
+      "header": "b'W:V\\x7f$5\\xebD\\x074.2.40\\xc4@OV\\xc2\\xba\\xbdVD\\x96,\\xbdD\\xa2\\xea\\xaeB\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\x11./Images/Images/@D:/supersoli'"
+    },
+    {
+      "file": "Hipster.atlas",
+      "bytes": 1515,
+      "header": ""
+    },
+    {
+      "file": "Crafting Guy.atlas",
+      "bytes": 2957,
+      "header": ""
+    },
+    {
+      "file": "Jinx_Customer_Dress.atlas",
+      "bytes": 2878,
+      "header": ""
+    },
+    {
+      "file": "Jinx_Customer_Christmas.atlas",
+      "bytes": 3405,
+      "header": ""
+    },
+    {
+      "file": "Gamer Girl.atlas",
+      "bytes": 1719,
+      "header": ""
+    },
+    {
+      "file": "Jinx_Customer_Dungarees.skel",
+      "bytes": 209455,
+      "header": "b'\\xcc\\x91\\x14\\x08\\x08\\xf5\\xe9\\xf0\\x074.2.43\\xc3\\xdd\\x7f\\x87\\xbdyt\\x00D`\\\\hDY\\x01gB\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\n./images/\\x08./audio\\x9a\\x01\\x14arms outs'"
+    },
+    {
+      "file": "Actress.skel",
+      "bytes": 175497,
+      "header": "b'=\\x8f\\x93\\x9d\\x1d\\x88\\x1eR\\x074.2.40\\xc3\\xcb\\x87\\xc6\\xc3\\xad\\xee6DF\\x7f\\xbaD\\x9d;\\xebB\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\x11./Images/Images/=D:/supersoli'"
+    },
+    {
+      "file": "Jinx_Customer_TeaDress.atlas",
+      "bytes": 3021,
+      "header": ""
+    },
+    {
+      "file": "Jinx_Customer_Kimono.skel",
+      "bytes": 210436,
+      "header": "b'\\xae\\xdf\\xc2\\x1e4=\\xb3\\xeb\\x074.2.43\\xc3\\xdd\\x7f\\x87\\xbdyt\\x00D`\\\\hDY\\x01gB\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\n./images/\\x08./audio\\x97\\x01\\x14arms outs'"
+    },
+    {
+      "file": "Jinx_Customer_Winter.skel",
+      "bytes": 209390,
+      "header": "b'm3\\xdf\\xbfS\\xc8\\x07$\\x074.2.43\\xc3\\xdd\\x11\\x8f>o\\xa9\\x00Db\\x0b\\x96DUwUB\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\n./images/\\x08./audio\\x94\\x01\\x14arms outs'"
+    },
+    {
+      "file": "Jinx_Customer_TeaDress.skel",
+      "bytes": 214841,
+      "header": "b'u!\\x10\\xba(\\xceem\\x074.2.43\\xc3\\xdd\\x7f\\x87\\xbdyt\\x00D`\\\\hDY\\x01gB\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\n./images/\\x08./audio\\x98\\x01\\x14arms outs'"
+    },
+    {
+      "file": "Kate Customer.skel",
+      "bytes": 46075,
+      "header": "b'h\\xb9\\xd0\\xacb:<o\\x074.2.43\\xc4\\x03\\xb6\\xe1\\xc0\\xc9/@D\\x8c\\xb4-D\\xa4\\xdc\\\\B\\xc8\\x00\\x00\\x01A\\xf0\\x00\\x00\\n./images/\\x08./audio\"\\x06apron\\nhair'"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+Jinx_Customer_Sportswear.png
+size:1024,1024
+filter:Linear,Linear
+scale:0.5
+Flowers
+bounds:367,523,15,10
+offsets:13,94,212,119
+arms outstretched L
+bounds:862,252,162,243
+offsets:45,32,245,330
+rotate:180
+arms outstretched R
+bounds:7,204,162,239
+offsets:40,28,231,305
+rotate:90
+body
+bounds:715,353,195,180
+offsets:39,33,276,282
+closed lower eyelid L
+bounds:660,392,56,34
+offsets:11,10,76,60
+closed upper eyelid L
+bounds:534,17,69,54
+offsets:25,34,125,130
+dungarees
+bounds:173,520,22,13
+offsets:12,89,254,245
+ear L
+bounds:786,159,122,123
+offsets:34,23,183,182
+eye L
+bounds:208,493,40,40
+offsets:8,7,59,53
+forearm L
+bounds:471,48,79,102
+offsets:23,21,133,143
+rotate:90
+forearm R
+bounds:0,40,83,104
+offsets:25,17,133,143
+rotate:90
+hair
+bounds:616,9,51,57
+offsets:5,5,65,67
+handkerchief
+bounds:860,80,108,128
+offsets:21,31,155,188
+rotate:180
+head
+bounds:0,345,237,188
+offsets:22,45,279,265
+index finger top L
+bounds:427,388,31,38
+offsets:17,13,66,66
+inside mouth
+bounds:87,14,113,60
+offsets:28,32,177,124
+lashes L
+bounds:309,118,78,54
+offsets:1,8,86,72
+rotate:180
+little finger top L
+bounds:24,507,29,26
+offsets:17,21,61,67
+lotus
+bounds:55,525,9,8
+offsets:6,102,157,138
+lower lid L
+bounds:46,319,56,39
+offsets:10,12,70,65
+marking L
+bounds:397,93,114,108
+offsets:12,10,155,141
+rotate:180
+middle finger top L
+bounds:918,469,34,36
+offsets:13,18,69,67
+mouth O
+bounds:570,66,130,66
+offsets:27,51,192,154
+rotate:180
+mouth area
+bounds:136,155,263,113
+offsets:25,29,312,178
+mouth closed
+bounds:740,69,120,69
+offsets:25,29,172,129
+rotate:180
+neck
+bounds:561,225,46,58
+offsets:18,26,81,112
+neckband
+bounds:24,528,12,5
+offsets:24,25,63,30
+neckbandbows
+bounds:48,518,12,15
+offsets:89,58,113,97
+nose
+bounds:264,274,57,74
+offsets:31,32,121,145
+open hand palm L
+bounds:390,2,84,98
+offsets:28,37,147,159
+rotate:90
+open hand thumb L
+bounds:304,0,57,58
+offsets:25,30,105,114
+open mouth
+bounds:295,54,128,67
+offsets:17,31,175,129
+rotate:180
+palm L
+bounds:0,314,51,80
+offsets:22,6,98,94
+ring finger top L
+bounds:247,502,33,31
+offsets:20,19,66,72
+tail
+bounds:421,280,146,325
+offsets:40,15,230,388
+rotate:90
+teadress hat back
+bounds:327,511,10,22
+offsets:551,78,659,251
+teadress hat front
+bounds:193,507,15,26
+offsets:135,83,657,201
+tears01 L
+bounds:667,19,102,51
+tears01 R
+bounds:848,29,100,54
+tears02 L
+bounds:967,38,99,57
+rotate:90
+tears02 R
+bounds:200,26,103,51
+teeth
+bounds:907,496,95,37
+offsets:27,33,156,98
+thumbs L
+bounds:386,490,31,43
+offsets:16,13,70,66
+track arms outstretched L
+bounds:312,190,158,236
+offsets:35,56,225,345
+rotate:270
+track arms outstretched R
+bounds:602,198,159,239
+offsets:31,53,225,348
+rotate:90
+track body
+bounds:229,347,199,186
+offsets:46,45,290,275
+rotate:180
+track forearm L
+bounds:118,69,87,105
+offsets:18,24,121,150
+rotate:90
+track forearm R
+bounds:219,84,92,101
+offsets:13,24,121,150
+track headband
+bounds:428,427,286,106
+track upper arm L
+bounds:642,117,86,144
+offsets:17,29,120,201
+rotate:90
+track upper arm R
+bounds:0,120,85,144
+offsets:16,28,120,201
+rotate:270
+upper arm L
+bounds:511,124,85,147
+offsets:26,14,143,176
+rotate:270
+upper arm R
+bounds:933,158,91,148
+offsets:25,18,138,182
+rotate:180
+white L
+bounds:778,0,73,70
+offsets:9,8,101,91
+wisteria
+bounds:61,527,8,6
+offsets:0,128,99,153
+wrist L
+bounds:0,503,25,30
+offsets:11,9,49,49
