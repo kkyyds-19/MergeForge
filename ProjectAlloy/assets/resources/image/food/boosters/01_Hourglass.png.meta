@@ -1,0 +1,134 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "fe60262c-caa0-44b3-8010-6b5df2f47ecb",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "fe60262c-caa0-44b3-8010-6b5df2f47ecb@6c48a",
+      "displayName": "01_Hourglass",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "imageUuidOrDatabaseUri": "fe60262c-caa0-44b3-8010-6b5df2f47ecb",
+        "isUuid": true,
+        "visible": false,
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "fe60262c-caa0-44b3-8010-6b5df2f47ecb@f9941",
+      "displayName": "01_Hourglass",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 1,
+        "offsetY": -1,
+        "trimX": 2,
+        "trimY": 2,
+        "width": 119,
+        "height": 202,
+        "rawWidth": 121,
+        "rawHeight": 204,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [
+            -59.5,
+            -101,
+            0,
+            59.5,
+            -101,
+            0,
+            -59.5,
+            101,
+            0,
+            59.5,
+            101,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            2,
+            202,
+            121,
+            202,
+            2,
+            0,
+            121,
+            0
+          ],
+          "nuv": [
+            0.01652892561983471,
+            0,
+            1,
+            0,
+            0.01652892561983471,
+            0.9901960784313726,
+            1,
+            0.9901960784313726
+          ],
+          "minPos": [
+            -59.5,
+            -101,
+            0
+          ],
+          "maxPos": [
+            59.5,
+            101,
+            0
+          ]
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "fe60262c-caa0-44b3-8010-6b5df2f47ecb@6c48a",
+        "atlasUuid": "",
+        "trimType": "auto"
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "hasAlpha": true,
+    "fixAlphaTransparencyArtifacts": false,
+    "redirect": "fe60262c-caa0-44b3-8010-6b5df2f47ecb@6c48a"
+  }
+}

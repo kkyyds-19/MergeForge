@@ -1,0 +1,134 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "994117b2-62a7-4ffd-a12b-0756ee5a467b",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "994117b2-62a7-4ffd-a12b-0756ee5a467b@6c48a",
+      "displayName": "01_IceCreamTruck",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "imageUuidOrDatabaseUri": "994117b2-62a7-4ffd-a12b-0756ee5a467b",
+        "isUuid": true,
+        "visible": false,
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "994117b2-62a7-4ffd-a12b-0756ee5a467b@f9941",
+      "displayName": "01_IceCreamTruck",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0,
+        "offsetY": -1,
+        "trimX": 1,
+        "trimY": 2,
+        "width": 252,
+        "height": 237,
+        "rawWidth": 254,
+        "rawHeight": 239,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [
+            -126,
+            -118.5,
+            0,
+            126,
+            -118.5,
+            0,
+            -126,
+            118.5,
+            0,
+            126,
+            118.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            1,
+            237,
+            253,
+            237,
+            1,
+            0,
+            253,
+            0
+          ],
+          "nuv": [
+            0.003937007874015748,
+            0,
+            0.9960629921259843,
+            0,
+            0.003937007874015748,
+            0.9916317991631799,
+            0.9960629921259843,
+            0.9916317991631799
+          ],
+          "minPos": [
+            -126,
+            -118.5,
+            0
+          ],
+          "maxPos": [
+            126,
+            118.5,
+            0
+          ]
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "994117b2-62a7-4ffd-a12b-0756ee5a467b@6c48a",
+        "atlasUuid": "",
+        "trimType": "auto"
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "hasAlpha": true,
+    "fixAlphaTransparencyArtifacts": false,
+    "redirect": "994117b2-62a7-4ffd-a12b-0756ee5a467b@6c48a"
+  }
+}
