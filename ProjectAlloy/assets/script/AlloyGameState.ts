@@ -37,7 +37,7 @@ export interface AlloyProgressSnapshot {
 
 export const ORDERS_PER_ROUND = ALLOY_CHAPTERS[0].orders.length;
 
-const FIRST_ITEM_CELL = 11;
+const FIRST_ITEM_CELL = Math.floor(BOARD_ROWS / 2) * BOARD_COLUMNS + Math.floor(BOARD_COLUMNS / 2) - 1;
 
 // 判断存档里的数字能否安全地作为非负整数计数。
 function isProgressCount(value: unknown): value is number {
@@ -85,6 +85,9 @@ export class AlloyGameState {
         const state = new AlloyGameState(nowMs);
         const { world } = state;
         const session = world.session;
+        if (cells.some((item, index) => item && world.machineAt(index))) {
+            return null;
+        }
         cells.forEach((item, index) => { world.setItem(index, item ? { ...item } : null); });
         session.generator.count = generatedCount;
         session.energy.amount = energy;
@@ -282,8 +285,12 @@ export class AlloyGameState {
     }
 
     // 提交补货操作并返回落点或补货失败原因。
-    public generate(nowMs: number): number | 'noEnergy' | 'full' | 'roundComplete' {
-        return AlloySupplySystem.generate(this.world, nowMs);
+    public machineAt(cell: number): AlloyFamily | undefined {
+        return this.world.machineAt(cell);
+    }
+
+    public generate(machineCell: number, nowMs: number): number | 'noEnergy' | 'full' | 'roundComplete' | 'notMachine' {
+        return AlloySupplySystem.generate(this.world, machineCell, nowMs);
     }
 
     // 提交一次拖拽落格，返回棋盘系统处理结果。

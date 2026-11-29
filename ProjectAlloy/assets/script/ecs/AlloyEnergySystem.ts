@@ -1,7 +1,7 @@
 import type { AlloyWorld } from './AlloyWorld';
 
-export const ENERGY_CAPACITY = 12;
-export const ENERGY_INTERVAL_MS = 5000;
+export const ENERGY_CAPACITY = 120;
+export const ENERGY_INTERVAL_MS = 60_000;
 
 // 按绝对时间补发已到期的体力，满值时清除恢复时间。
 export function recoverEnergy(world: AlloyWorld, nowMs: number): void {
