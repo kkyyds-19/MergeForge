@@ -1,0 +1,144 @@
+Jinx_Customer_Halloween.png
+size:1024,512
+filter:Linear,Linear
+body
+bounds:612,217,195,180
+offsets:39,33,276,282
+rotate:180
+closed lower eyelid L
+bounds:0,457,56,34
+offsets:11,10,76,60
+closed upper eyelid L
+bounds:828,8,69,54
+offsets:25,34,125,130
+ear L
+bounds:656,469,27,22
+offsets:15,136,183,182
+eye L
+bounds:609,16,40,40
+offsets:8,7,59,53
+halloween arms outstretched L
+bounds:143,96,158,236
+offsets:76,118,306,469
+rotate:270
+halloween arms outstretched R
+bounds:785,153,159,239
+offsets:72,114,306,469
+rotate:90
+halloween body
+bounds:358,162,199,172
+offsets:97,83,392,335
+rotate:180
+halloween forearm L
+bounds:613,48,87,104
+offsets:40,53,164,206
+rotate:90
+halloween forearm R
+bounds:800,44,92,102
+offsets:34,52,164,206
+rotate:180
+halloween hat back
+bounds:0,321,444,170
+offsets:203,68,848,307
+halloween hat front
+bounds:382,321,424,170
+offsets:202,66,830,307
+halloween upper arm L
+bounds:880,102,85,144
+offsets:41,66,167,276
+rotate:90
+halloween upper arm R
+bounds:0,109,85,145
+offsets:40,65,167,276
+handkerchief
+bounds:386,54,108,128
+offsets:21,31,155,188
+rotate:90
+head
+bounds:774,303,237,188
+offsets:22,45,279,265
+rotate:180
+headbandrose
+bounds:45,465,22,26
+offsets:17,142,219,168
+index finger top L
+bounds:993,325,31,38
+offsets:17,13,66,66
+inside mouth
+bounds:392,2,113,60
+offsets:28,32,177,124
+lashes L
+bounds:159,0,78,54
+offsets:1,8,86,72
+little finger top L
+bounds:347,465,29,26
+offsets:17,21,61,67
+lower lid L
+bounds:429,328,56,39
+offsets:10,12,70,65
+marking L
+bounds:60,91,114,108
+offsets:12,10,155,141
+rotate:90
+middle finger top L
+bounds:0,343,34,36
+offsets:13,18,69,67
+mouth O
+bounds:885,38,130,66
+offsets:27,51,192,154
+rotate:180
+mouth area
+bounds:548,104,263,113
+offsets:25,29,312,178
+mouth closed
+bounds:147,49,120,69
+offsets:25,29,172,129
+neck
+bounds:973,433,46,58
+offsets:18,26,81,112
+nose
+bounds:806,264,57,74
+offsets:31,32,121,145
+rotate:270
+open hand palm L
+bounds:281,209,84,98
+offsets:28,37,147,159
+open hand thumb L
+bounds:717,67,57,58
+offsets:25,30,105,114
+open mouth
+bounds:299,33,128,67
+offsets:17,31,175,129
+rotate:180
+palm L
+bounds:101,8,51,80
+offsets:22,6,98,94
+ring finger top L
+bounds:991,303,33,31
+offsets:20,19,66,72
+tail
+bounds:0,234,146,325
+offsets:40,15,230,388
+rotate:90
+tears01 L
+bounds:708,11,102,51
+tears01 R
+bounds:0,37,100,54
+tears02 L
+bounds:509,48,99,57
+tears02 R
+bounds:560,221,103,51
+rotate:90
+teeth
+bounds:705,454,95,37
+offsets:27,33,156,98
+thumbs L
+bounds:993,393,31,43
+offsets:16,13,70,66
+white L
+bounds:234,0,73,70
+offsets:9,8,101,91
+rotate:90
+wrist L
+bounds:798,461,25,30
+offsets:11,9,49,49

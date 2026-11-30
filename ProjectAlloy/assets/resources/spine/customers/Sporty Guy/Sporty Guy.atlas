@@ -1,0 +1,84 @@
+Sporty Guy.png
+size:1009,603
+filter:Linear,Linear
+pma:true
+Iris
+bounds:910,276,97,42
+offsets:31,20,161,86
+body
+bounds:2,194,285,407
+offsets:30,25,341,475
+eye whites
+bounds:504,2,111,45
+offsets:24,20,158,78
+eyebrows
+bounds:708,3,126,48
+offsets:21,24,163,102
+eyelashes
+bounds:910,60,125,42
+offsets:18,22,169,85
+rotate:90
+eyelashes blink
+bounds:954,68,117,42
+offsets:10,10,137,62
+rotate:90
+face
+bounds:490,319,282,274
+offsets:37,26,356,333
+rotate:90
+hand dumbell
+bounds:289,304,297,199
+offsets:9,17,327,222
+rotate:90
+head band
+bounds:2,4,188,78
+offsets:26,26,238,140
+rotate:90
+left arm
+bounds:504,49,268,125
+offsets:17,27,337,184
+rotate:90
+left arm dumbell
+bounds:631,53,128,264
+offsets:45,46,226,367
+left hand
+bounds:289,203,99,92
+offsets:29,20,156,141
+rotate:90
+left shoulder
+bounds:82,21,171,227
+offsets:45,37,252,309
+rotate:90
+mouth
+bounds:617,2,89,45
+offsets:20,13,128,79
+mouth back
+bounds:836,13,75,44
+offsets:23,14,116,77
+mouth happy
+bounds:311,72,90,54
+offsets:31,23,158,96
+rotate:90
+mouth sad
+bounds:913,25,84,33
+offsets:23,15,128,79
+right arm
+bounds:383,14,288,119
+offsets:36,31,373,186
+rotate:90
+right arm 2
+bounds:766,320,224,158
+offsets:25,4,273,214
+right shoulder
+bounds:761,59,147,258
+offsets:42,31,223,319
+teeth
+bounds:311,164,62,37
+offsets:23,16,112,73
+top hair
+bounds:766,480,230,121
+offsets:26,27,286,172
+top top hair
+bounds:910,187,87,96
+offsets:12,29,120,167
+rotate:90

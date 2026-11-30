@@ -1,0 +1,91 @@
+Hipster.png
+size:816,647
+filter:Linear,Linear
+pma:true
+scale:0.5
+Iris
+bounds:403,13,101,33
+offsets:28,20,174,75
+back mouth
+bounds:637,237,101,47
+offsets:25,22,151,87
+rotate:90
+body
+bounds:2,242,294,403
+offsets:33,17,405,456
+cap back
+bounds:506,10,93,59
+offsets:44,19,193,104
+cap front
+bounds:293,3,216,108
+offsets:46,24,299,183
+rotate:90
+eyebrows
+bounds:772,350,137,37
+offsets:30,39,205,107
+rotate:90
+eyes
+bounds:759,115,121,31
+offsets:16,24,157,89
+rotate:90
+eyes closed
+bounds:718,116,120,39
+offsets:25,21,173,81
+rotate:90
+eyes white
+bounds:686,238,119,41
+offsets:19,17,164,81
+glasses
+bounds:444,340,240,87
+offsets:44,51,337,195
+hand waving
+bounds:298,221,119,175
+offsets:63,29,232,238
+head
+bounds:2,2,238,289
+offsets:48,33,337,364
+rotate:90
+left arm
+bounds:504,71,163,107
+offsets:44,27,282,173
+rotate:90
+left arm wave
+bounds:444,429,95,234
+offsets:43,37,196,297
+rotate:90
+left hand
+bounds:686,350,137,84
+offsets:49,19,238,126
+rotate:90
+left shoulder
+bounds:298,398,144,247
+offsets:59,44,275,322
+mouth closed
+bounds:698,572,116,73
+offsets:32,20,184,117
+mouth opened
+bounds:698,489,113,81
+offsets:35,17,193,124
+mouth sad
+bounds:686,281,113,67
+offsets:33,22,184,117
+right arm
+bounds:419,236,102,216
+offsets:23,34,168,278
+rotate:90
+right shoulder
+bounds:444,526,119,252
+offsets:40,28,226,313
+rotate:90
+sparkle
+bounds:718,38,75,75
+offsets:20,33,119,128
+teeth
+bounds:601,18,86,47
+offsets:25,12,139,67
+thumbs up left
+bounds:403,48,99,171
+offsets:42,28,197,236
+thumbs up right
+bounds:613,67,103,167
+offsets:54,25,197,229

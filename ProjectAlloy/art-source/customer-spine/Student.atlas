@@ -1,0 +1,87 @@
+Student.png
+size:1024,1024
+filter:Linear,Linear
+scale:0.5
+arm 2
+bounds:106,47,119,171
+offsets:14,19,157,207
+rotate:90
+back hair
+bounds:0,191,361,491
+offsets:21,27,407,546
+rotate:90
+body
+bounds:484,226,213,326
+offsets:45,12,280,355
+rotate:180
+book
+bounds:808,161,216,218
+offsets:22,25,267,284
+eyebrows
+bounds:0,525,138,27
+offsets:8,18,160,63
+eyes
+bounds:314,22,169,49
+offsets:13,15,198,78
+eyes whites
+bounds:0,41,143,51
+offsets:17,25,181,96
+face
+bounds:686,278,209,274
+offsets:9,18,235,309
+glasses
+bounds:849,42,162,50
+offsets:17,23,195,101
+hand
+bounds:936,129,88,87
+offsets:28,19,146,127
+hand 2
+bounds:666,0,125,130
+offsets:12,22,158,165
+rotate:90
+iiris
+bounds:550,18,119,39
+offsets:20,26,159,89
+left arm
+bounds:643,169,166,75
+offsets:23,26,219,135
+rotate:180
+left hair
+bounds:146,119,160,416
+offsets:20,7,190,454
+rotate:270
+left shoulder
+bounds:388,67,123,193
+offsets:23,17,168,228
+rotate:90
+mouth
+bounds:9,496,93,38
+offsets:19,19,138,80
+mouth back
+bounds:624,519,77,33
+offsets:8,16,97,65
+mouth sad
+bounds:685,250,94,38
+offsets:18,17,132,81
+mouth smile
+bounds:117,514,96,38
+offsets:17,17,132,81
+right arm
+bounds:870,373,179,119
+offsets:38,22,242,175
+rotate:90
+right hair
+bounds:561,85,152,406
+offsets:21,17,206,467
+rotate:90
+right shoulder
+bounds:481,38,100,209
+offsets:26,22,149,252
+rotate:270
+shoulder 2
+bounds:0,92,159,168
+offsets:28,5,210,223
+rotate:180
+teeth
+bounds:208,534,54,18
+offsets:14,15,86,48

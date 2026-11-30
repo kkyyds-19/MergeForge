@@ -1,0 +1,102 @@
+Gamer Girl.png
+size:686,769
+filter:Linear,Linear
+pma:true
+FX_GamerGirl_ConsoleGlow
+bounds:573,2,58,49
+offsets:3,5,64,64
+Iris
+bounds:605,80,106,37
+offsets:13,13,132,60
+rotate:90
+body
+bounds:266,580,187,270
+offsets:15,28,231,312
+rotate:90
+console
+bounds:493,388,142,125
+offsets:32,21,211,159
+eye_whites
+bounds:445,19,126,42
+offsets:5,12,136,65
+eyebrows
+bounds:573,60,126,30
+offsets:12,20,148,65
+rotate:90
+eyelashes
+bounds:272,148,145,44
+offsets:10,10,165,64
+eyelids_closed
+bounds:272,112,140,34
+offsets:15,16,166,65
+eyes_closed
+bounds:637,391,122,47
+offsets:14,7,150,63
+rotate:90
+finger
+bounds:493,518,60,43
+offsets:9,32,82,94
+rotate:90
+glow ears
+bounds:293,299,207,76
+offsets:7,6,221,92
+hair_left
+bounds:200,295,91,229
+offsets:35,39,146,294
+hair_right
+bounds:2,258,196,266
+offsets:25,26,238,313
+head
+bounds:2,12,186,244
+offsets:16,25,222,284
+headphones
+bounds:2,526,262,241
+offsets:13,19,284,272
+left arm 2
+bounds:502,291,95,166
+offsets:35,23,170,210
+rotate:90
+left shoulder
+bounds:538,515,139,252
+left_arm_1
+bounds:293,377,198,201
+left_hand
+bounds:190,12,83,128
+offsets:20,16,125,159
+rotate:90
+mouth back
+bounds:644,134,60,25
+offsets:9,6,76,38
+rotate:90
+mouth happy
+bounds:639,210,79,40
+offsets:9,13,101,64
+rotate:90
+mouth idle
+bounds:605,53,79,25
+offsets:12,18,103,56
+mouth sad
+bounds:200,263,78,30
+offsets:20,11,114,57
+pontail_right
+bounds:320,7,123,103
+offsets:5,3,130,111
+ponytail_left
+bounds:444,191,128,98
+offsets:0,11,133,120
+right shoulder
+bounds:293,194,103,149
+offsets:18,28,138,193
+rotate:90
+right_arm
+bounds:190,97,80,159
+offsets:29,26,129,196
+right_hand
+bounds:574,188,63,101
+offsets:9,8,84,140
+teeth
+bounds:639,196,45,12
+offsets:8,9,59,30
+waving hand
+bounds:445,63,126,126
+offsets:16,14,156,155

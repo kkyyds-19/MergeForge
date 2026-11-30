@@ -24,10 +24,10 @@
             "_value": false
           },
           "3d": {
-            "_value": false
+            "_value": true
           },
           "meshopt": {
-            "_value": false
+            "_value": true
           },
           "2d": {
             "_value": true
@@ -54,7 +54,7 @@
             "_value": true
           },
           "particle": {
-            "_value": false
+            "_value": true
           },
           "physics": {
             "_value": false,
@@ -150,7 +150,7 @@
           },
           "spine": {
             "_value": true,
-            "_option": "spine-3.8"
+            "_option": "spine-4.2"
           },
           "spine-3.8": {
             "_value": true,
@@ -168,10 +168,10 @@
             "_value": true
           },
           "marionette": {
-            "_value": false
+            "_value": true
           },
           "procedural-animation": {
-            "_value": false
+            "_value": true
           },
           "custom-pipeline-post-process": {
             "_value": false
@@ -187,8 +187,12 @@
             "_value": false
           }
         },
+        "flags": {
+          "LOAD_SPINE_MANUALLY": false
+        },
         "includeModules": [
           "2d",
+          "3d",
           "affine-transform",
           "animation",
           "audio",
@@ -199,12 +203,16 @@
           "gfx-webgl2",
           "graphics",
           "intersection-2d",
+          "marionette",
           "mask",
+          "meshopt",
+          "particle",
           "particle-2d",
           "physics-2d-box2d",
+          "procedural-animation",
           "profiler",
           "rich-text",
-          "spine-3.8",
+          "spine-4.2",
           "tiled-map",
           "tween",
           "ui",
@@ -214,8 +222,7 @@
         "noDeprecatedFeatures": {
           "value": false,
           "version": ""
-        },
-        "flags": {}
+        }
       }
     },
     "globalConfigKey": "defaultConfig"

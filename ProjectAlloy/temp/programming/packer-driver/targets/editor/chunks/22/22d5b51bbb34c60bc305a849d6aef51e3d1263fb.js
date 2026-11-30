@@ -1,7 +1,7 @@
 System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__unresolved_3", "__unresolved_4", "__unresolved_5"], function (_export, _context) {
   "use strict";
 
-  var _reporterNs, _cclegacy, __checkObsolete__, __checkObsoleteInNamespace__, _decorator, AudioClip, AudioSource, Color, Component, instantiate, Label, Node, Prefab, profiler, Sprite, SpriteAtlas, SpriteFrame, sys, UITransform, Vec2, Vec3, view, ALLOY_ITEM_FRAMES, ALLOY_CHAPTERS, ALLOY_ROUTE_LABELS, AlloyGameState, ENERGY_CAPACITY, getAlloyItemName, AlloyLayout, AlloySdkAdapter, _dec, _dec2, _dec3, _dec4, _dec5, _dec6, _dec7, _dec8, _dec9, _dec10, _dec11, _dec12, _dec13, _dec14, _dec15, _class, _class2, _descriptor, _descriptor2, _descriptor3, _descriptor4, _descriptor5, _descriptor6, _descriptor7, _descriptor8, _descriptor9, _descriptor10, _descriptor11, _descriptor12, _descriptor13, _descriptor14, _crd, ccclass, property, PROGRESS_KEY, COLORS, GUIDE, AlloyGame;
+  var _reporterNs, _cclegacy, __checkObsolete__, __checkObsoleteInNamespace__, _decorator, AudioClip, AudioSource, Color, Component, Game, game, instantiate, Label, Node, Prefab, profiler, Sprite, SpriteAtlas, SpriteFrame, sys, UITransform, Vec2, Vec3, view, ALLOY_ITEM_FRAMES, ALLOY_CHAPTERS, ALLOY_ROUTE_LABELS, AlloyGameState, ENERGY_CAPACITY, getAlloyItemName, AlloyLayout, AlloySdkAdapter, _dec, _dec2, _dec3, _dec4, _dec5, _dec6, _dec7, _dec8, _dec9, _dec10, _dec11, _dec12, _dec13, _dec14, _dec15, _class, _class2, _descriptor, _descriptor2, _descriptor3, _descriptor4, _descriptor5, _descriptor6, _descriptor7, _descriptor8, _descriptor9, _descriptor10, _descriptor11, _descriptor12, _descriptor13, _descriptor14, _crd, ccclass, property, PROGRESS_KEY, COLORS, GUIDE, AlloyGame;
 
   function _initializerDefineProperty(target, property, descriptor, context) { if (!descriptor) return; Object.defineProperty(target, property, { enumerable: descriptor.enumerable, configurable: descriptor.configurable, writable: descriptor.writable, value: descriptor.initializer ? descriptor.initializer.call(context) : void 0 }); }
 
@@ -65,6 +65,8 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
       AudioSource = _cc.AudioSource;
       Color = _cc.Color;
       Component = _cc.Component;
+      Game = _cc.Game;
+      game = _cc.game;
       instantiate = _cc.instantiate;
       Label = _cc.Label;
       Node = _cc.Node;
@@ -97,7 +99,7 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
 
       _cclegacy._RF.push({}, "b938dki/EhNVbckTw4a6DIE", "AlloyGame", undefined);
 
-      __checkObsolete__(['_decorator', 'AudioClip', 'AudioSource', 'Color', 'Component', 'EventTouch', 'instantiate', 'Label', 'Node', 'Prefab', 'profiler', 'Sprite', 'SpriteAtlas', 'SpriteFrame', 'sys', 'UITransform', 'Vec2', 'Vec3', 'view']);
+      __checkObsolete__(['_decorator', 'AudioClip', 'AudioSource', 'Color', 'Component', 'EventTouch', 'Game', 'game', 'instantiate', 'Label', 'Node', 'Prefab', 'profiler', 'Sprite', 'SpriteAtlas', 'SpriteFrame', 'sys', 'UITransform', 'Vec2', 'Vec3', 'view']);
 
       ({
         ccclass,
@@ -220,6 +222,15 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
           this.restartPending = false;
           this.status = '等待补货';
           this.energyDisplay = '';
+          this.trimmedItemSizes = new WeakMap();
+
+          // 跳转失焦或切到后台可能丢失松手事件，取消手势并恢复原格显示。
+          this.cancelBoardGesture = () => {
+            if (this.gesture) {
+              this.clearGesture();
+              this.paintBoard();
+            }
+          };
         }
 
         // 恢复进度或开启新局，并初始化静音的音频通道。
@@ -272,21 +283,33 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
             sys.localStorage.setItem(PROGRESS_KEY, JSON.stringify(this.state.getSnapshot()));
           } catch {// 浏览器限制存储时仍可完成当前试玩。
           }
-        } // 订阅画布尺寸变化并摆放横屏或竖屏界面。
+        } // 订阅画布尺寸和页面中断事件，并摆放横屏或竖屏界面。
 
 
         onEnable() {
           view.on('canvas-resize', this.layout, this);
+          game.on(Game.EVENT_HIDE, this.cancelBoardGesture, this);
+
+          if (sys.isBrowser) {
+            window.addEventListener('blur', this.cancelBoardGesture);
+          }
+
           this.layout();
 
           if (this.playfield) {
             this.playfield.node.active = true;
           }
-        } // 停止接收尺寸事件，并清理进行中的拖拽和背景音乐。
+        } // 停止接收尺寸和页面中断事件，并清理进行中的拖拽和背景音乐。
 
 
         onDisable() {
           view.off('canvas-resize', this.layout, this);
+          game.off(Game.EVENT_HIDE, this.cancelBoardGesture, this);
+
+          if (sys.isBrowser) {
+            window.removeEventListener('blur', this.cancelBoardGesture);
+          }
+
           this.clearGesture();
 
           if (this.playfield) {
@@ -384,9 +407,9 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
           field.restartButton.node.on(Node.EventType.TOUCH_END, this.openRestart, this);
           field.dialogPrimary.node.on(Node.EventType.TOUCH_END, this.confirmDialog, this);
           field.dialogSecondary.node.on(Node.EventType.TOUCH_END, this.chooseDialogSecondary, this);
-        } // 优先显示检查器绑定的图片，并从基础或关卡图集补齐未覆盖的阶数。
+        }
 
-
+        // 按道具阶数换图，裁切模式下用节点缩放保持预制体的显示尺寸。
         paintItem(sprite, item) {
           var _ref, _ref2, _overrides, _this$itemAtlas, _this$campaignAtlas;
 
@@ -399,7 +422,27 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
           const name = (_crd && ALLOY_ITEM_FRAMES === void 0 ? (_reportPossibleCrUseOfALLOY_ITEM_FRAMES({
             error: Error()
           }), ALLOY_ITEM_FRAMES) : ALLOY_ITEM_FRAMES)[item.family][item.tier - 1];
-          sprite.spriteFrame = (_ref = (_ref2 = (_overrides = overrides[item.tier - 1]) != null ? _overrides : (_this$itemAtlas = this.itemAtlas) == null ? void 0 : _this$itemAtlas.getSpriteFrame(name)) != null ? _ref2 : (_this$campaignAtlas = this.campaignAtlas) == null ? void 0 : _this$campaignAtlas.getSpriteFrame(name)) != null ? _ref : null;
+          const frame = (_ref = (_ref2 = (_overrides = overrides[item.tier - 1]) != null ? _overrides : (_this$itemAtlas = this.itemAtlas) == null ? void 0 : _this$itemAtlas.getSpriteFrame(name)) != null ? _ref2 : (_this$campaignAtlas = this.campaignAtlas) == null ? void 0 : _this$campaignAtlas.getSpriteFrame(name)) != null ? _ref : null;
+
+          if (frame && sprite.sizeMode === Sprite.SizeMode.TRIMMED) {
+            let size = this.trimmedItemSizes.get(sprite);
+
+            if (!size) {
+              const {
+                width,
+                height
+              } = sprite.getComponent(UITransform).contentSize;
+              size = {
+                width: width * sprite.node.scale.x,
+                height: height * sprite.node.scale.y
+              };
+              this.trimmedItemSizes.set(sprite, size);
+            }
+
+            sprite.node.setScale(size.width / frame.rect.width, size.height / frame.rect.height, sprite.node.scale.z);
+          }
+
+          sprite.spriteFrame = frame;
         } // 用底图染色和文字颜色反馈按钮的可用状态。
 
 
@@ -779,12 +822,11 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
           var _this$gesture2;
 
           if (((_this$gesture2 = this.gesture) == null ? void 0 : _this$gesture2.touchId) === event.getID()) {
-            this.clearGesture();
-            this.paintBoard();
+            this.cancelBoardGesture();
           }
-        } // 隐藏跟手物品并释放当前棋盘操作。
+        }
 
-
+        // 隐藏跟手物品并释放当前棋盘操作。
         clearGesture() {
           var _this$playfield;
 

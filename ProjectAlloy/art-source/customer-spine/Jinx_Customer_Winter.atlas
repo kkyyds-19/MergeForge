@@ -1,0 +1,194 @@
+Jinx_Customer_Winter.png
+size:1024,1024
+filter:Linear,Linear
+scale:0.5
+Flowers
+bounds:258,526,15,10
+offsets:13,94,212,119
+arms outstretched L
+bounds:830,293,162,243
+offsets:45,32,245,330
+rotate:180
+arms outstretched R
+bounds:591,252,162,239
+offsets:40,28,231,305
+rotate:90
+body
+bounds:354,339,197,199
+offsets:37,33,276,282
+rotate:90
+closed lower eyelid L
+bounds:599,362,56,34
+offsets:11,10,76,60
+closed upper eyelid L
+bounds:761,5,69,54
+offsets:25,34,125,130
+dungarees
+bounds:0,523,22,13
+offsets:12,89,254,245
+ear L
+bounds:161,93,122,123
+offsets:34,23,183,182
+rotate:270
+eye L
+bounds:188,496,40,40
+offsets:8,7,59,53
+forearm L
+bounds:699,36,79,102
+offsets:23,21,133,143
+rotate:90
+forearm R
+bounds:826,25,83,104
+offsets:25,17,133,143
+rotate:270
+hair
+bounds:104,2,51,57
+offsets:5,5,65,67
+rotate:180
+handkerchief
+bounds:588,61,108,128
+offsets:21,31,155,188
+rotate:270
+head
+bounds:187,299,237,188
+offsets:22,45,279,265
+rotate:90
+index finger top L
+bounds:865,473,31,38
+offsets:17,13,66,66
+inside mouth
+bounds:598,2,113,60
+offsets:28,32,177,124
+lashes L
+bounds:301,0,78,54
+offsets:1,8,86,72
+little finger top L
+bounds:765,510,29,26
+offsets:17,21,61,67
+lotus
+bounds:28,528,9,8
+offsets:6,102,157,138
+lower lid L
+bounds:951,343,56,39
+offsets:10,12,70,65
+marking L
+bounds:910,239,114,108
+offsets:12,10,155,141
+middle finger top L
+bounds:553,500,34,36
+offsets:13,18,69,67
+mouth O
+bounds:90,51,130,66
+offsets:27,51,192,154
+rotate:180
+mouth area
+bounds:398,170,263,113
+offsets:25,29,312,178
+mouth closed
+bounds:380,66,120,69
+offsets:25,29,172,129
+neck
+bounds:978,377,46,58
+offsets:18,26,81,112
+neckband
+bounds:18,531,12,5
+offsets:24,25,63,30
+neckbandbows
+bounds:175,521,12,15
+offsets:89,58,113,97
+nose
+bounds:174,284,57,74
+offsets:31,32,121,145
+open hand palm L
+bounds:190,2,84,98
+offsets:28,37,147,159
+rotate:90
+open hand thumb L
+bounds:0,73,57,58
+offsets:25,30,105,114
+open mouth
+bounds:257,43,128,67
+offsets:17,31,175,129
+palm L
+bounds:553,351,51,80
+offsets:22,6,98,94
+ring finger top L
+bounds:227,505,33,31
+offsets:20,19,66,72
+santa hat holly
+bounds:876,513,36,23
+offsets:21,130,182,167
+tail
+bounds:553,390,146,325
+offsets:40,15,230,388
+rotate:90
+teadress hat back
+bounds:348,514,10,22
+offsets:551,78,659,251
+teadress hat front
+bounds:333,510,15,26
+offsets:135,83,657,201
+tears01 L
+bounds:379,14,102,51
+tears01 R
+bounds:490,286,100,54
+tears02 L
+bounds:488,22,99,57
+tears02 R
+bounds:0,18,103,51
+teeth
+bounds:793,499,95,37
+offsets:27,33,156,98
+thanksgiving hat back
+bounds:226,520,11,16
+offsets:194,113,706,150
+thumbs L
+bounds:988,493,31,43
+offsets:16,13,70,66
+upper arm L
+bounds:754,97,85,147
+offsets:26,14,143,176
+rotate:90
+upper arm R
+bounds:0,101,91,148
+offsets:25,18,138,182
+rotate:90
+white L
+bounds:951,2,73,70
+offsets:9,8,101,91
+winter arms outstretched L
+bounds:765,162,155,236
+offsets:36,59,223,351
+rotate:270
+winter arms outstretched R
+bounds:237,197,157,241
+offsets:32,54,225,352
+rotate:90
+winter body
+bounds:0,282,196,254
+offsets:45,58,288,369
+winter forearm L
+bounds:911,69,98,113
+offsets:14,25,126,158
+rotate:90
+winter forearm R
+bounds:292,104,107,112
+offsets:11,24,126,158
+rotate:90
+winter goggles
+bounds:7,188,234,119
+offsets:56,26,346,169
+winter upper arm L
+bounds:659,145,97,141
+offsets:15,33,126,206
+rotate:270
+winter upper arm R
+bounds:458,104,97,143
+offsets:14,33,126,206
+rotate:90
+wisteria
+bounds:33,530,8,6
+offsets:0,128,99,153
+wrist L
+bounds:374,506,25,30
+offsets:11,9,49,49

@@ -1,0 +1,254 @@
+[
+  {
+    "role": "Actress",
+    "version": "4.2.40",
+    "image": "Actress.png",
+    "atlas_size": [
+      1024,
+      512
+    ],
+    "png_size": [
+      1024,
+      512
+    ],
+    "match": true
+  },
+  {
+    "role": "Crafting Guy",
+    "version": "4.2.40",
+    "image": "Crafting Guy.png",
+    "atlas_size": [
+      1024,
+      1024
+    ],
+    "png_size": [
+      1024,
+      1024
+    ],
+    "match": true
+  },
+  {
+    "role": "Gamer Girl",
+    "version": "4.2.40",
+    "image": "Gamer Girl.png",
+    "atlas_size": [
+      686,
+      769
+    ],
+    "png_size": [
+      512,
+      1024
+    ],
+    "match": false
+  },
+  {
+    "role": "Hipster",
+    "version": "4.2.40",
+    "image": "Hipster.png",
+    "atlas_size": [
+      816,
+      647
+    ],
+    "png_size": [
+      1024,
+      512
+    ],
+    "match": false
+  },
+  {
+    "role": "Jinx_Customer_base",
+    "version": "4.2.43",
+    "image": "Jinx_Customer_base.png",
+    "atlas_size": [
+      1024,
+      512
+    ],
+    "png_size": [
+      1024,
+      512
+    ],
+    "match": true
+  },
+  {
+    "role": "Jinx_Customer_Christmas",
+    "version": "4.2.43",
+    "image": "Jinx_Customer_Christmas.png",
+    "atlas_size": [
+      1024,
+      1024
+    ],
+    "png_size": [
+      1024,
+      1024
+    ],
+    "match": true
+  },
+  {
+    "role": "Jinx_Customer_Dress",
+    "version": "4.2.43",
+    "image": "Jinx_Customer_Dress.png",
+    "atlas_size": [
+      1024,
+      512
+    ],
+    "png_size": [
+      1024,
+      512
+    ],
+    "match": true
+  },
+  {
+    "role": "Jinx_Customer_Dungarees",
+    "version": "4.2.43",
+    "image": "Jinx_Customer_Dungarees.png",
+    "atlas_size": [
+      1024,
+      512
+    ],
+    "png_size": [
+      1024,
+      512
+    ],
+    "match": true
+  },
+  {
+    "role": "Jinx_Customer_Halloween",
+    "version": "4.2.43",
+    "image": "Jinx_Customer_Halloween.png",
+    "atlas_size": [
+      1024,
+      512
+    ],
+    "png_size": [
+      1024,
+      512
+    ],
+    "match": true
+  },
+  {
+    "role": "Jinx_Customer_Kimono",
+    "version": "4.2.43",
+    "image": "Jinx_Customer_Kimono.png",
+    "atlas_size": [
+      1024,
+      512
+    ],
+    "png_size": [
+      1024,
+      512
+    ],
+    "match": true
+  },
+  {
+    "role": "Jinx_Customer_Pilgrim",
+    "version": "4.2.43",
+    "image": "Jinx_Customer_Pilgrim.png",
+    "atlas_size": [
+      1024,
+      1024
+    ],
+    "png_size": [
+      1024,
+      1024
+    ],
+    "match": true
+  },
+  {
+    "role": "Jinx_Customer_Sportswear",
+    "version": "4.2.43",
+    "image": "Jinx_Customer_Sportswear.png",
+    "atlas_size": [
+      1024,
+      1024
+    ],
+    "png_size": [
+      1024,
+      1024
+    ],
+    "match": true
+  },
+  {
+    "role": "Jinx_Customer_TeaDress",
+    "version": "4.2.43",
+    "image": "Jinx_Customer_TeaDress.png",
+    "atlas_size": [
+      1024,
+      1024
+    ],
+    "png_size": [
+      1024,
+      1024
+    ],
+    "match": true
+  },
+  {
+    "role": "Jinx_Customer_Winter",
+    "version": "4.2.43",
+    "image": "Jinx_Customer_Winter.png",
+    "atlas_size": [
+      1024,
+      1024
+    ],
+    "png_size": [
+      1024,
+      1024
+    ],
+    "match": true
+  },
+  {
+    "role": "Kate Customer",
+    "version": "4.2.43",
+    "image": "Kate Customer.png",
+    "atlas_size": [
+      1024,
+      512
+    ],
+    "png_size": [
+      512,
+      256
+    ],
+    "match": false
+  },
+  {
+    "role": "Sporty Guy",
+    "version": "4.2.40",
+    "image": "Sporty Guy.png",
+    "atlas_size": [
+      1009,
+      603
+    ],
+    "png_size": [
+      1024,
+      512
+    ],
+    "match": false
+  },
+  {
+    "role": "Student",
+    "version": "4.2.40",
+    "image": "Student.png",
+    "atlas_size": [
+      1024,
+      1024
+    ],
+    "png_size": [
+      1024,
+      1024
+    ],
+    "match": true
+  },
+  {
+    "role": "Tourist",
+    "version": "4.2.40",
+    "image": "Tourist.png",
+    "atlas_size": [
+      1024,
+      512
+    ],
+    "png_size": [
+      1024,
+      512
+    ],
+    "match": true
+  }
+]

@@ -1,7 +1,7 @@
 {
   "modules": {
     "cce:/internal/x/cc": {
-      "mTimestamp": 5457.365,
+      "mTimestamp": 5948.048,
       "chunkId": "93ba276ea7b26ffcdc433fab14afc1ed6f05647b",
       "imports": [
         {
@@ -976,7 +976,7 @@
       ]
     },
     "cce:/internal/x/prerequisite-imports": {
-      "mTimestamp": 1790965.5204,
+      "mTimestamp": 4470586.4308,
       "chunkId": "6d8fd2b0177941b032ddc0733af48a561fb60657",
       "imports": [
         {
@@ -1064,7 +1064,7 @@
           }
         },
         {
-          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyArt.ts",
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/effects/CupcakeMerge/EffectScaleController.ts",
           "resolved": "__unresolved_6",
           "loc": {
             "start": {
@@ -1073,77 +1073,315 @@
             },
             "end": {
               "line": 5,
-              "column": 1045
+              "column": 1072
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptScreen.ts",
+          "resolved": "__unresolved_7",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 1088
+            },
+            "end": {
+              "line": 5,
+              "column": 1164
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptScreenManager.ts",
+          "resolved": "__unresolved_8",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 1180
+            },
+            "end": {
+              "line": 5,
+              "column": 1263
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptTransformData.ts",
+          "resolved": "__unresolved_9",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 1279
+            },
+            "end": {
+              "line": 5,
+              "column": 1362
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptWidgetData.ts",
+          "resolved": "__unresolved_10",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 1378
+            },
+            "end": {
+              "line": 5,
+              "column": 1458
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/PlayableSDK.ts",
+          "resolved": "__unresolved_11",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 1474
+            },
+            "end": {
+              "line": 5,
+              "column": 1550
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/ScreenUtils.ts",
+          "resolved": "__unresolved_12",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 1566
+            },
+            "end": {
+              "line": 5,
+              "column": 1642
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyArt.ts",
+          "resolved": "__unresolved_13",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 1658
+            },
+            "end": {
+              "line": 5,
+              "column": 1725
             }
           }
         },
         {
           "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyCampaign.ts",
-          "resolved": "__unresolved_7",
+          "resolved": "__unresolved_14",
           "loc": {
             "start": {
               "line": 5,
-              "column": 1061
+              "column": 1741
             },
             "end": {
               "line": 5,
-              "column": 1133
+              "column": 1813
             }
           }
         },
         {
           "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyGame.ts",
-          "resolved": "__unresolved_8",
+          "resolved": "__unresolved_15",
           "loc": {
             "start": {
               "line": 5,
-              "column": 1149
+              "column": 1829
             },
             "end": {
               "line": 5,
-              "column": 1217
+              "column": 1897
             }
           }
         },
         {
           "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyGameState.ts",
-          "resolved": "__unresolved_9",
+          "resolved": "__unresolved_16",
           "loc": {
             "start": {
               "line": 5,
-              "column": 1233
+              "column": 1913
             },
             "end": {
               "line": 5,
-              "column": 1306
+              "column": 1986
             }
           }
         },
         {
           "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyLayout.ts",
-          "resolved": "__unresolved_10",
+          "resolved": "__unresolved_17",
           "loc": {
             "start": {
               "line": 5,
-              "column": 1322
+              "column": 2002
             },
             "end": {
               "line": 5,
-              "column": 1392
+              "column": 2072
             }
           }
         },
         {
           "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloySdkAdapter.ts",
-          "resolved": "__unresolved_11",
+          "resolved": "__unresolved_18",
           "loc": {
             "start": {
               "line": 5,
-              "column": 1408
+              "column": 2088
             },
             "end": {
               "line": 5,
-              "column": 1482
+              "column": 2162
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeBoardGrid.ts",
+          "resolved": "__unresolved_19",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 2178
+            },
+            "end": {
+              "line": 5,
+              "column": 2255
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCell.ts",
+          "resolved": "__unresolved_20",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 2271
+            },
+            "end": {
+              "line": 5,
+              "column": 2343
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCustomerOrder.ts",
+          "resolved": "__unresolved_21",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 2359
+            },
+            "end": {
+              "line": 5,
+              "column": 2440
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCustomerSpawner.ts",
+          "resolved": "__unresolved_22",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 2456
+            },
+            "end": {
+              "line": 5,
+              "column": 2539
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergePiece.ts",
+          "resolved": "__unresolved_23",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 2555
+            },
+            "end": {
+              "line": 5,
+              "column": 2628
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyBoardSystem.ts",
+          "resolved": "__unresolved_24",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 2644
+            },
+            "end": {
+              "line": 5,
+              "column": 2723
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyEnergySystem.ts",
+          "resolved": "__unresolved_25",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 2739
+            },
+            "end": {
+              "line": 5,
+              "column": 2819
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyOrderSystem.ts",
+          "resolved": "__unresolved_26",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 2835
+            },
+            "end": {
+              "line": 5,
+              "column": 2914
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloySupplySystem.ts",
+          "resolved": "__unresolved_27",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 2930
+            },
+            "end": {
+              "line": 5,
+              "column": 3010
+            }
+          }
+        },
+        {
+          "value": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyWorld.ts",
+          "resolved": "__unresolved_28",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 3026
+            },
+            "end": {
+              "line": 5,
+              "column": 3099
             }
           }
         }
@@ -1195,6 +1433,55 @@
         {
           "resolved": {
             "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/effects/CupcakeMerge/EffectScaleController.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptScreen.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptScreenManager.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptTransformData.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptWidgetData.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/PlayableSDK.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/ScreenUtils.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
             "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyArt.ts"
           },
           "messages": []
@@ -1231,6 +1518,76 @@
           "resolved": {
             "type": "module",
             "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloySdkAdapter.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeBoardGrid.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCell.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCustomerOrder.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCustomerSpawner.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergePiece.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyBoardSystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyEnergySystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyOrderSystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloySupplySystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyWorld.ts"
           },
           "messages": []
         }
@@ -1799,7 +2156,7 @@
       ]
     },
     "cce:/internal/code-quality/cr.mjs": {
-      "mTimestamp": 1795758863393,
+      "mTimestamp": 1796027248480,
       "chunkId": "6a5019a719a9014c047e67aa1cf34453ab8392ce",
       "imports": [],
       "type": "esm",
@@ -1807,7 +2164,7 @@
     },
     "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyArt.ts": {
       "mTimestamp": {
-        "mtime": 1795759841810.9678,
+        "mtime": 1796005195175.8076,
         "uuid": "7c96aa8d-54d7-4b42-8539-3c1fd5e2d838"
       },
       "chunkId": "55caa02fa844cac17b9b7dc00698b96b71b7c8fd",
@@ -1829,7 +2186,7 @@
     },
     "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyGame.ts": {
       "mTimestamp": {
-        "mtime": 1795760083600.194,
+        "mtime": 1796024015804.4568,
         "uuid": "b938d922-fc48-4d55-b724-4f0e1ae83204"
       },
       "chunkId": "22d5b51bbb34c60bc305a849d6aef51e3d1263fb",
@@ -1997,7 +2354,7 @@
     },
     "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyGameState.ts": {
       "mTimestamp": {
-        "mtime": 1795759927916.4636,
+        "mtime": 1796005195178.7654,
         "uuid": "7feca748-f8a8-4add-add1-8fc29134bdfe"
       },
       "chunkId": "1c16b6b8666313403ccd23e934011ed17dc8a6fe",
@@ -2024,16 +2381,128 @@
           }
         },
         {
-          "value": "./AlloyCampaign",
+          "value": "./ecs/AlloyBoardSystem",
           "resolved": "__unresolved_2",
           "loc": {
             "start": {
+              "line": 6,
+              "column": 34
+            },
+            "end": {
+              "line": 6,
+              "column": 58
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyEnergySystem",
+          "resolved": "__unresolved_3",
+          "loc": {
+            "start": {
               "line": 8,
-              "column": 46
+              "column": 35
             },
             "end": {
               "line": 8,
+              "column": 60
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyEnergySystem",
+          "resolved": "__unresolved_4",
+          "loc": {
+            "start": {
+              "line": 9,
+              "column": 52
+            },
+            "end": {
+              "line": 9,
+              "column": 77
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyOrderSystem",
+          "resolved": "__unresolved_5",
+          "loc": {
+            "start": {
+              "line": 10,
+              "column": 34
+            },
+            "end": {
+              "line": 10,
+              "column": 58
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloySupplySystem",
+          "resolved": "__unresolved_6",
+          "loc": {
+            "start": {
+              "line": 11,
+              "column": 35
+            },
+            "end": {
+              "line": 11,
+              "column": 60
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyWorld",
+          "resolved": "__unresolved_7",
+          "loc": {
+            "start": {
+              "line": 12,
+              "column": 54
+            },
+            "end": {
+              "line": 12,
+              "column": 72
+            }
+          }
+        },
+        {
+          "value": "./AlloyCampaign",
+          "resolved": "__unresolved_8",
+          "loc": {
+            "start": {
+              "line": 16,
+              "column": 46
+            },
+            "end": {
+              "line": 16,
               "column": 63
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyEnergySystem",
+          "resolved": "__unresolved_9",
+          "loc": {
+            "start": {
+              "line": 18,
+              "column": 52
+            },
+            "end": {
+              "line": 18,
+              "column": 77
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyWorld",
+          "resolved": "__unresolved_10",
+          "loc": {
+            "start": {
+              "line": 19,
+              "column": 42
+            },
+            "end": {
+              "line": 19,
+              "column": 60
             }
           }
         }
@@ -2064,7 +2533,63 @@
         {
           "resolved": {
             "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyBoardSystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyEnergySystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyEnergySystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyOrderSystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloySupplySystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyWorld.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
             "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyCampaign.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyEnergySystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyWorld.ts"
           },
           "messages": []
         }
@@ -2072,7 +2597,7 @@
     },
     "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloySdkAdapter.ts": {
       "mTimestamp": {
-        "mtime": 1795759841811.9446,
+        "mtime": 1796005195179.7422,
         "uuid": "c4bcb8c3-cc07-4b1d-a838-4c183a5eb04e"
       },
       "chunkId": "dda9df087c17d8582f94b8c0b587bb57d761f8a0",
@@ -2135,7 +2660,7 @@
     },
     "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyLayout.ts": {
       "mTimestamp": {
-        "mtime": 1795759841811.9446,
+        "mtime": 1796005195178.7654,
         "uuid": "e0bbc273-8269-5384-a4d2-897d0b2ef7ea"
       },
       "chunkId": "63c8bd571eb7dc8c5249fd8e6670556dab15814c",
@@ -2187,7 +2712,7 @@
     },
     "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyCampaign.ts": {
       "mTimestamp": {
-        "mtime": 1795759927915.9424,
+        "mtime": 1796005195175.8076,
         "uuid": "b0ab18c0-ba4a-4aca-9a07-9e95a9bd479b"
       },
       "chunkId": "9eb6e2e3ea07fb8b469edac747a590be1dc09256",
@@ -2202,6 +2727,2771 @@
           "resolved": {
             "type": "module",
             "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyArt.ts": {
+      "mTimestamp": {
+        "mtime": 1796005195175.8076,
+        "uuid": "7c96aa8d-54d7-4b42-8539-3c1fd5e2d838"
+      },
+      "chunkId": "add502460bc9f966ae32a07d06549dae9f600165",
+      "imports": [
+        {
+          "value": "cc"
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyCampaign.ts": {
+      "mTimestamp": {
+        "mtime": 1796005195175.8076,
+        "uuid": "b0ab18c0-ba4a-4aca-9a07-9e95a9bd479b"
+      },
+      "chunkId": "49461fa9363ec0c63f888dcf62734336050f2513",
+      "imports": [
+        {
+          "value": "cc"
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyGame.ts": {
+      "mTimestamp": {
+        "mtime": 1796005195176.81,
+        "uuid": "b938d922-fc48-4d55-b724-4f0e1ae83204"
+      },
+      "chunkId": "5941c6a967f4d0b97abe09498ce70e2f48ee7a48",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 4,
+              "column": 7
+            },
+            "end": {
+              "line": 4,
+              "column": 11
+            }
+          }
+        },
+        {
+          "value": "./AlloyArt",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 34
+            },
+            "end": {
+              "line": 5,
+              "column": 46
+            }
+          }
+        },
+        {
+          "value": "./AlloyCampaign",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 6,
+              "column": 51
+            },
+            "end": {
+              "line": 6,
+              "column": 68
+            }
+          }
+        },
+        {
+          "value": "./AlloyGameState",
+          "resolved": "__unresolved_3",
+          "loc": {
+            "start": {
+              "line": 7,
+              "column": 66
+            },
+            "end": {
+              "line": 7,
+              "column": 84
+            }
+          }
+        },
+        {
+          "value": "./AlloyLayout",
+          "resolved": "__unresolved_4",
+          "loc": {
+            "start": {
+              "line": 9,
+              "column": 28
+            },
+            "end": {
+              "line": 9,
+              "column": 43
+            }
+          }
+        },
+        {
+          "value": "./AlloySdkAdapter",
+          "resolved": "__unresolved_5",
+          "loc": {
+            "start": {
+              "line": 10,
+              "column": 32
+            },
+            "end": {
+              "line": 10,
+              "column": 51
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyArt.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyCampaign.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyGameState.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyLayout.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloySdkAdapter.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyGameState.ts": {
+      "mTimestamp": {
+        "mtime": 1796005195178.7654,
+        "uuid": "7feca748-f8a8-4add-add1-8fc29134bdfe"
+      },
+      "chunkId": "08898b63a04cdbf1f97343e608648d20688f5952",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "./AlloyCampaign",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 4,
+              "column": 7
+            },
+            "end": {
+              "line": 4,
+              "column": 24
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyBoardSystem",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 6,
+              "column": 34
+            },
+            "end": {
+              "line": 6,
+              "column": 58
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyEnergySystem",
+          "resolved": "__unresolved_3",
+          "loc": {
+            "start": {
+              "line": 8,
+              "column": 35
+            },
+            "end": {
+              "line": 8,
+              "column": 60
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyEnergySystem",
+          "resolved": "__unresolved_4",
+          "loc": {
+            "start": {
+              "line": 9,
+              "column": 52
+            },
+            "end": {
+              "line": 9,
+              "column": 77
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyOrderSystem",
+          "resolved": "__unresolved_5",
+          "loc": {
+            "start": {
+              "line": 10,
+              "column": 34
+            },
+            "end": {
+              "line": 10,
+              "column": 58
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloySupplySystem",
+          "resolved": "__unresolved_6",
+          "loc": {
+            "start": {
+              "line": 11,
+              "column": 35
+            },
+            "end": {
+              "line": 11,
+              "column": 60
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyWorld",
+          "resolved": "__unresolved_7",
+          "loc": {
+            "start": {
+              "line": 12,
+              "column": 54
+            },
+            "end": {
+              "line": 12,
+              "column": 72
+            }
+          }
+        },
+        {
+          "value": "./AlloyCampaign",
+          "resolved": "__unresolved_8",
+          "loc": {
+            "start": {
+              "line": 16,
+              "column": 46
+            },
+            "end": {
+              "line": 16,
+              "column": 63
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyEnergySystem",
+          "resolved": "__unresolved_9",
+          "loc": {
+            "start": {
+              "line": 18,
+              "column": 52
+            },
+            "end": {
+              "line": 18,
+              "column": 77
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyWorld",
+          "resolved": "__unresolved_10",
+          "loc": {
+            "start": {
+              "line": 19,
+              "column": 42
+            },
+            "end": {
+              "line": 19,
+              "column": 60
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyCampaign.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyBoardSystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyEnergySystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyEnergySystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyOrderSystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloySupplySystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyWorld.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyCampaign.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyEnergySystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyWorld.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyLayout.ts": {
+      "mTimestamp": {
+        "mtime": 1796005195178.7654,
+        "uuid": "e0bbc273-8269-5384-a4d2-897d0b2ef7ea"
+      },
+      "chunkId": "c7c02eaecfce65838cf656e3aa3c58abfdfde701",
+      "imports": [
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 59
+            },
+            "end": {
+              "line": 1,
+              "column": 63
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloySdkAdapter.ts": {
+      "mTimestamp": {
+        "mtime": 1796005195179.7422,
+        "uuid": "c4bcb8c3-cc07-4b1d-a838-4c183a5eb04e"
+      },
+      "chunkId": "a5d5f5c5d51fe70d8f213285ae57b8adba13cd51",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 38
+            },
+            "end": {
+              "line": 1,
+              "column": 42
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyBoardSystem.ts": {
+      "mTimestamp": {
+        "mtime": 1796005195179.7422,
+        "uuid": "9a9057b6-88c6-4584-bde4-690489f68f16"
+      },
+      "chunkId": "03267b974bc50c9f133f673c05a70c8e0fc0d719",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "../AlloyCampaign",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 28
+            },
+            "end": {
+              "line": 1,
+              "column": 46
+            }
+          }
+        },
+        {
+          "value": "./AlloyOrderSystem",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 2,
+              "column": 44
+            },
+            "end": {
+              "line": 2,
+              "column": 64
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyCampaign.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyOrderSystem.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyEnergySystem.ts": {
+      "mTimestamp": {
+        "mtime": 1796005195181.2444,
+        "uuid": "1de66baf-c759-4f7f-9479-6e8bc975f4cd"
+      },
+      "chunkId": "34b4f746dd90ccc3945fa449db458cdc02892f95",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyOrderSystem.ts": {
+      "mTimestamp": {
+        "mtime": 1796005195182.254,
+        "uuid": "c1936d67-20c3-45b7-b9f2-45a445877d04"
+      },
+      "chunkId": "c22e09416c12983ee1788bc89bc67c1a37317a43",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "../AlloyCampaign",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 84
+            },
+            "end": {
+              "line": 1,
+              "column": 102
+            }
+          }
+        },
+        {
+          "value": "./AlloyEnergySystem",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 3,
+              "column": 28
+            },
+            "end": {
+              "line": 3,
+              "column": 49
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyCampaign.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyEnergySystem.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloySupplySystem.ts": {
+      "mTimestamp": {
+        "mtime": 1796005195182.254,
+        "uuid": "56a8ad4f-26b3-448e-974e-25e6d23000a2"
+      },
+      "chunkId": "e5ebef09b7d9c042a9d313c0be67e0eeba29a4ad",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "../AlloyCampaign",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 76
+            },
+            "end": {
+              "line": 1,
+              "column": 94
+            }
+          }
+        },
+        {
+          "value": "./AlloyEnergySystem",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 3,
+              "column": 43
+            },
+            "end": {
+              "line": 3,
+              "column": 64
+            }
+          }
+        },
+        {
+          "value": "./AlloyOrderSystem",
+          "resolved": "__unresolved_3",
+          "loc": {
+            "start": {
+              "line": 4,
+              "column": 32
+            },
+            "end": {
+              "line": 4,
+              "column": 52
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/AlloyCampaign.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyEnergySystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyOrderSystem.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/ecs/AlloyWorld.ts": {
+      "mTimestamp": {
+        "mtime": 1796005195183.2334,
+        "uuid": "6a7f45ce-5e3a-4451-8aec-d3e1d86f3c87"
+      },
+      "chunkId": "7783f2371e31cd21dedddb5ffb43c8be8b069217",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/Adapt/AdaptScreen.ts": {
+      "mTimestamp": {
+        "mtime": 1787828878000,
+        "uuid": "3290324f-ef7b-4947-8023-e8d748eb78c5"
+      },
+      "chunkId": "072d0accf1b27547e1b05a93316dbfa50b5eb0eb",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 71
+            },
+            "end": {
+              "line": 1,
+              "column": 75
+            }
+          }
+        },
+        {
+          "value": "cc/env",
+          "loc": {
+            "start": {
+              "line": 2,
+              "column": 38
+            },
+            "end": {
+              "line": 2,
+              "column": 46
+            }
+          }
+        },
+        {
+          "value": "./AdaptScreenManager",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 3,
+              "column": 48
+            },
+            "end": {
+              "line": 3,
+              "column": 70
+            }
+          }
+        },
+        {
+          "value": "./ScreenUtils",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 4,
+              "column": 28
+            },
+            "end": {
+              "line": 4,
+              "column": 43
+            }
+          }
+        },
+        {
+          "value": "./AdaptTransformData",
+          "resolved": "__unresolved_3",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 47
+            },
+            "end": {
+              "line": 5,
+              "column": 69
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "external",
+            "specifierOrURL": "cc/env"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/Adapt/AdaptScreenManager.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/Adapt/ScreenUtils.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/Adapt/AdaptTransformData.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/Adapt/AdaptScreenManager.ts": {
+      "mTimestamp": {
+        "mtime": 1793670879426.2866,
+        "uuid": "604e545d-f270-4b65-bfcb-61a7056e3a09"
+      },
+      "chunkId": "79307bc1f23c2843fe2e1eee5f71c1c3cb5390ac",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 110
+            },
+            "end": {
+              "line": 1,
+              "column": 114
+            }
+          }
+        },
+        {
+          "value": "./ScreenUtils",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 2,
+              "column": 28
+            },
+            "end": {
+              "line": 2,
+              "column": 43
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/Adapt/ScreenUtils.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/Adapt/AdaptTransformData.ts": {
+      "mTimestamp": {
+        "mtime": 1790128730915.2463,
+        "uuid": "aa6bde37-2c03-4927-8198-a4ca1ff5bba8"
+      },
+      "chunkId": "0efb6c2258e885a07f84499ee17d0abbc2995414",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 60
+            },
+            "end": {
+              "line": 1,
+              "column": 64
+            }
+          }
+        },
+        {
+          "value": "./AdaptWidgetData",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 2,
+              "column": 32
+            },
+            "end": {
+              "line": 2,
+              "column": 51
+            }
+          }
+        },
+        {
+          "value": "./ScreenUtils",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 3,
+              "column": 31
+            },
+            "end": {
+              "line": 3,
+              "column": 46
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/Adapt/AdaptWidgetData.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/Adapt/ScreenUtils.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/Adapt/AdaptWidgetData.ts": {
+      "mTimestamp": {
+        "mtime": 1788520956000,
+        "uuid": "c8f9e420-4222-4608-8669-fdb4e7423286"
+      },
+      "chunkId": "73603aac2df4e30ccbb07d6031192551c5998a09",
+      "imports": [
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 49
+            },
+            "end": {
+              "line": 1,
+              "column": 53
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/Adapt/ScreenUtils.ts": {
+      "mTimestamp": {
+        "mtime": 1786349610000,
+        "uuid": "5ba15797-b755-4a51-8d9c-c38eaae1d4f1"
+      },
+      "chunkId": "ee9fb0df801caa03131dce1ddfde60fda18a1c02",
+      "imports": [
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 23
+            },
+            "end": {
+              "line": 1,
+              "column": 27
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/resources/script/Adapt/PlayableSDK.ts": {
+      "mTimestamp": {
+        "mtime": 1793932465413.0552,
+        "uuid": "7ecfd4ba-6b54-4891-a6c7-6904e9607e69"
+      },
+      "chunkId": "6408eb473c6b96e8eb3131f4dd46764261522530",
+      "imports": [
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyBoardSystem.ts": {
+      "mTimestamp": {
+        "mtime": 1796005195179.7422,
+        "uuid": "9a9057b6-88c6-4584-bde4-690489f68f16"
+      },
+      "chunkId": "414fa6330dabe2eb823ace1b405958d53e06f286",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "../AlloyCampaign",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 28
+            },
+            "end": {
+              "line": 1,
+              "column": 46
+            }
+          }
+        },
+        {
+          "value": "./AlloyOrderSystem",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 2,
+              "column": 44
+            },
+            "end": {
+              "line": 2,
+              "column": 64
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyCampaign.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyOrderSystem.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyEnergySystem.ts": {
+      "mTimestamp": {
+        "mtime": 1796005195181.2444,
+        "uuid": "1de66baf-c759-4f7f-9479-6e8bc975f4cd"
+      },
+      "chunkId": "168788e5207b3d403f0f44eabd16ce3164acdb46",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyOrderSystem.ts": {
+      "mTimestamp": {
+        "mtime": 1796028549833.902,
+        "uuid": "c1936d67-20c3-45b7-b9f2-45a445877d04"
+      },
+      "chunkId": "37a8b38a66c025cb907197c71a63b766f5a436ef",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "../AlloyCampaign",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 84
+            },
+            "end": {
+              "line": 1,
+              "column": 102
+            }
+          }
+        },
+        {
+          "value": "./AlloyEnergySystem",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 3,
+              "column": 28
+            },
+            "end": {
+              "line": 3,
+              "column": 49
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyCampaign.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyEnergySystem.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloySupplySystem.ts": {
+      "mTimestamp": {
+        "mtime": 1796019353646.6743,
+        "uuid": "56a8ad4f-26b3-448e-974e-25e6d23000a2"
+      },
+      "chunkId": "d12ead4f9664a6f10e43b7e5b495141b968c08c6",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "../AlloyCampaign",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 76
+            },
+            "end": {
+              "line": 1,
+              "column": 94
+            }
+          }
+        },
+        {
+          "value": "./AlloyEnergySystem",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 3,
+              "column": 43
+            },
+            "end": {
+              "line": 3,
+              "column": 64
+            }
+          }
+        },
+        {
+          "value": "./AlloyOrderSystem",
+          "resolved": "__unresolved_3",
+          "loc": {
+            "start": {
+              "line": 4,
+              "column": 32
+            },
+            "end": {
+              "line": 4,
+              "column": 52
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyCampaign.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyEnergySystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyOrderSystem.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyWorld.ts": {
+      "mTimestamp": {
+        "mtime": 1796019353645.6704,
+        "uuid": "6a7f45ce-5e3a-4451-8aec-d3e1d86f3c87"
+      },
+      "chunkId": "ee7633aeb916b806baf208474953e72f6b9ecedd",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptScreen.ts": {
+      "mTimestamp": {
+        "mtime": 1787828878000,
+        "uuid": "3290324f-ef7b-4947-8023-e8d748eb78c5"
+      },
+      "chunkId": "dfb634e91ad2cba8f0700aeb9c83918431a32cef",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 71
+            },
+            "end": {
+              "line": 1,
+              "column": 75
+            }
+          }
+        },
+        {
+          "value": "cc/env",
+          "loc": {
+            "start": {
+              "line": 2,
+              "column": 38
+            },
+            "end": {
+              "line": 2,
+              "column": 46
+            }
+          }
+        },
+        {
+          "value": "./AdaptScreenManager",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 3,
+              "column": 48
+            },
+            "end": {
+              "line": 3,
+              "column": 70
+            }
+          }
+        },
+        {
+          "value": "./ScreenUtils",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 4,
+              "column": 28
+            },
+            "end": {
+              "line": 4,
+              "column": 43
+            }
+          }
+        },
+        {
+          "value": "./AdaptTransformData",
+          "resolved": "__unresolved_3",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 47
+            },
+            "end": {
+              "line": 5,
+              "column": 69
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "external",
+            "specifierOrURL": "cc/env"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptScreenManager.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/ScreenUtils.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptTransformData.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptScreenManager.ts": {
+      "mTimestamp": {
+        "mtime": 1793670879426.2866,
+        "uuid": "604e545d-f270-4b65-bfcb-61a7056e3a09"
+      },
+      "chunkId": "b4851e2c727d7d8988ac0f5a5ec546aeb1c240ec",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 110
+            },
+            "end": {
+              "line": 1,
+              "column": 114
+            }
+          }
+        },
+        {
+          "value": "./ScreenUtils",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 2,
+              "column": 28
+            },
+            "end": {
+              "line": 2,
+              "column": 43
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/ScreenUtils.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptTransformData.ts": {
+      "mTimestamp": {
+        "mtime": 1790128730915.2463,
+        "uuid": "aa6bde37-2c03-4927-8198-a4ca1ff5bba8"
+      },
+      "chunkId": "7cad62a79e4c459db5abd0f633d479263243c251",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 60
+            },
+            "end": {
+              "line": 1,
+              "column": 64
+            }
+          }
+        },
+        {
+          "value": "./AdaptWidgetData",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 2,
+              "column": 32
+            },
+            "end": {
+              "line": 2,
+              "column": 51
+            }
+          }
+        },
+        {
+          "value": "./ScreenUtils",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 3,
+              "column": 31
+            },
+            "end": {
+              "line": 3,
+              "column": 46
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptWidgetData.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/ScreenUtils.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/AdaptWidgetData.ts": {
+      "mTimestamp": {
+        "mtime": 1788520956000,
+        "uuid": "c8f9e420-4222-4608-8669-fdb4e7423286"
+      },
+      "chunkId": "ac1aadd79d3a5b4e412545550c00776f9567b25c",
+      "imports": [
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 49
+            },
+            "end": {
+              "line": 1,
+              "column": 53
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/PlayableSDK.ts": {
+      "mTimestamp": {
+        "mtime": 1793932465413.0552,
+        "uuid": "7ecfd4ba-6b54-4891-a6c7-6904e9607e69"
+      },
+      "chunkId": "116251953180da962b57a72507fd862985b55050",
+      "imports": [
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/Adapt/ScreenUtils.ts": {
+      "mTimestamp": {
+        "mtime": 1786349610000,
+        "uuid": "5ba15797-b755-4a51-8d9c-c38eaae1d4f1"
+      },
+      "chunkId": "43c7928476435566d4cb89841844144a440871cc",
+      "imports": [
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 23
+            },
+            "end": {
+              "line": 1,
+              "column": 27
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeBoardGrid.ts": {
+      "mTimestamp": {
+        "mtime": 1796030681529.4568,
+        "uuid": "56114754-0a21-436b-a6f2-331192d88afd"
+      },
+      "chunkId": "791763f61457ed0ae9b89e9308f3444ecb8f0253",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 4,
+              "column": 7
+            },
+            "end": {
+              "line": 4,
+              "column": 11
+            }
+          }
+        },
+        {
+          "value": "./AlloyCampaign",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 44
+            },
+            "end": {
+              "line": 5,
+              "column": 61
+            }
+          }
+        },
+        {
+          "value": "./CookMergeCell",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 7,
+              "column": 30
+            },
+            "end": {
+              "line": 7,
+              "column": 47
+            }
+          }
+        },
+        {
+          "value": "./CookMergePiece",
+          "resolved": "__unresolved_3",
+          "loc": {
+            "start": {
+              "line": 8,
+              "column": 31
+            },
+            "end": {
+              "line": 8,
+              "column": 49
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyBoardSystem",
+          "resolved": "__unresolved_4",
+          "loc": {
+            "start": {
+              "line": 9,
+              "column": 21
+            },
+            "end": {
+              "line": 9,
+              "column": 45
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyOrderSystem",
+          "resolved": "__unresolved_5",
+          "loc": {
+            "start": {
+              "line": 10,
+              "column": 63
+            },
+            "end": {
+              "line": 10,
+              "column": 87
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloySupplySystem",
+          "resolved": "__unresolved_6",
+          "loc": {
+            "start": {
+              "line": 11,
+              "column": 25
+            },
+            "end": {
+              "line": 11,
+              "column": 50
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyWorld",
+          "resolved": "__unresolved_7",
+          "loc": {
+            "start": {
+              "line": 12,
+              "column": 27
+            },
+            "end": {
+              "line": 12,
+              "column": 45
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyCampaign.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCell.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergePiece.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyBoardSystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyOrderSystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloySupplySystem.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyWorld.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/effects/CupcakeMerge/EffectScaleController.ts": {
+      "mTimestamp": {
+        "mtime": 1796018865597.3147,
+        "uuid": "2191e669-827c-4a51-982a-1f19c5e034eb"
+      },
+      "chunkId": "19912b754168511a31b9b682c7288ed7a5f095a8",
+      "imports": [
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 50
+            },
+            "end": {
+              "line": 1,
+              "column": 54
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCell.ts": {
+      "mTimestamp": {
+        "mtime": 1796019353644.671,
+        "uuid": "eabc636d-bd8a-4db9-a1e7-43bdd00a26da"
+      },
+      "chunkId": "afef8182095d1c5c4bfddcadd82e73699dfbe166",
+      "imports": [
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 44
+            },
+            "end": {
+              "line": 1,
+              "column": 48
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergePiece.ts": {
+      "mTimestamp": {
+        "mtime": 1796023089179.0696,
+        "uuid": "82162ab0-3150-49ec-90d0-8d1ec788cddf"
+      },
+      "chunkId": "eaa7f55de234eda79be3b145801b3993e31ead78",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 44
+            },
+            "end": {
+              "line": 1,
+              "column": 48
+            }
+          }
+        },
+        {
+          "value": "./AlloyCampaign",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 2,
+              "column": 44
+            },
+            "end": {
+              "line": 2,
+              "column": 61
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyCampaign.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCustomerOrder.ts": {
+      "mTimestamp": {
+        "mtime": 1796031417280.465,
+        "uuid": "00d5c371-5048-4e4e-bba8-69df37086675"
+      },
+      "chunkId": "976db448a0f1679bf4e78e15dcf8568aa8784bff",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 76
+            },
+            "end": {
+              "line": 1,
+              "column": 80
+            }
+          }
+        },
+        {
+          "value": "./AlloyArt",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 2,
+              "column": 34
+            },
+            "end": {
+              "line": 2,
+              "column": 46
+            }
+          }
+        },
+        {
+          "value": "./CookMergeBoardGrid",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 4,
+              "column": 35
+            },
+            "end": {
+              "line": 4,
+              "column": 57
+            }
+          }
+        },
+        {
+          "value": "./ecs/AlloyOrderSystem",
+          "resolved": "__unresolved_3",
+          "loc": {
+            "start": {
+              "line": 5,
+              "column": 35
+            },
+            "end": {
+              "line": 5,
+              "column": 59
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/AlloyArt.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeBoardGrid.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyOrderSystem.ts"
+          },
+          "messages": []
+        }
+      ]
+    },
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCustomerSpawner.ts": {
+      "mTimestamp": {
+        "mtime": 1796031701285.393,
+        "uuid": "02beed22-ac2d-4f25-a3aa-894c4f908f2a"
+      },
+      "chunkId": "3cad0689f4fa1b421dd66445731b29f8974f35ba",
+      "imports": [
+        {
+          "value": "cce:/internal/code-quality/cr.mjs",
+          "resolved": "__unresolved_0"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc"
+        },
+        {
+          "value": "cc",
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 104
+            },
+            "end": {
+              "line": 1,
+              "column": 108
+            }
+          }
+        },
+        {
+          "value": "./CookMergeBoardGrid",
+          "resolved": "__unresolved_1",
+          "loc": {
+            "start": {
+              "line": 2,
+              "column": 35
+            },
+            "end": {
+              "line": 2,
+              "column": 57
+            }
+          }
+        },
+        {
+          "value": "./CookMergeCustomerOrder",
+          "resolved": "__unresolved_2",
+          "loc": {
+            "start": {
+              "line": 3,
+              "column": 39
+            },
+            "end": {
+              "line": 3,
+              "column": 65
+            }
+          }
+        }
+      ],
+      "type": "esm",
+      "resolutions": [
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/code-quality/cr.mjs"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "cce:/internal/x/cc"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeBoardGrid.ts"
+          },
+          "messages": []
+        },
+        {
+          "resolved": {
+            "type": "module",
+            "url": "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCustomerOrder.ts"
           },
           "messages": []
         }

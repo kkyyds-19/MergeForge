@@ -1,0 +1,115 @@
+Kate Customer.png
+size:1024,512
+filter:Linear,Linear
+scale:0.5
+apron
+bounds:228,175,198,286
+offsets:53,36,297,352
+rotate:180
+curl
+bounds:615,230,45,45
+offsets:11,6,64,63
+face
+bounds:0,157,235,304
+offsets:72,59,381,433
+fringe
+bounds:698,0,153,157
+offsets:22,17,193,210
+rotate:270
+hair back
+bounds:607,138,97,218
+offsets:24,19,138,246
+rotate:270
+hair bun
+bounds:647,234,227,166
+offsets:28,39,268,246
+rotate:270
+left bottom eyelid
+bounds:16,396,51,29
+offsets:9,15,66,57
+left eye white
+bounds:427,213,124,125
+left eyebrow
+bounds:940,179,78,38
+offsets:25,22,126,85
+left forearm
+bounds:163,74,100,202
+offsets:43,30,178,273
+rotate:90
+left hand wave
+bounds:650,49,99,141
+offsets:40,21,178,198
+rotate:90
+left hand with pencil
+bounds:930,195,94,143
+offsets:45,26,181,213
+left iris
+bounds:297,383,76,78
+left lower eyelid closed
+bounds:411,438,52,23
+offsets:5,12,64,52
+left upper arm
+bounds:366,99,113,181
+offsets:29,29,173,244
+rotate:90
+left upper eyelid
+bounds:869,248,62,43
+offsets:29,23,118,104
+left upper eyelid closed
+bounds:777,418,57,43
+offsets:9,9,75,68
+mouth closed
+bounds:0,414,80,47
+offsets:39,40,161,130
+mouth inside
+bounds:191,422,63,39
+offsets:32,40,132,128
+mouth smiling
+bounds:931,332,80,51
+offsets:38,22,156,98
+neck
+bounds:0,67,116,164
+offsets:26,29,170,227
+rotate:270
+right bottom eyelid
+bounds:160,447,41,14
+offsets:7,6,55,30
+right eye white
+bounds:539,40,108,110
+rotate:90
+right eyebrow
+bounds:203,402,51,24
+offsets:16,21,87,69
+right forearm
+bounds:848,60,111,176
+offsets:38,27,183,225
+rotate:90
+right hair
+bounds:158,33,88,193
+offsets:31,41,153,283
+rotate:90
+right hair strand
+bounds:490,17,49,102
+offsets:17,19,92,134
+right hand with notepad
+bounds:800,268,134,193
+offsets:26,19,200,243
+right iris
+bounds:932,384,74,77
+right lower eyelid closed
+bounds:761,444,49,17
+offsets:4,14,56,45
+right upper arm
+bounds:758,146,155,203
+offsets:26,32,211,278
+rotate:270
+right upper eyelid
+bounds:620,427,49,34
+offsets:5,16,61,62
+right upper eyelid closed
+bounds:483,429,50,32
+offsets:9,16,68,63
+torso
+bounds:412,180,257,281
+offsets:27,19,317,346
+rotate:180

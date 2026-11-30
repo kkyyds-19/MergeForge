@@ -90,8 +90,8 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 640,
-      "y": 360.00000000000006,
+      "x": 667,
+      "y": 375.00000000000006,
       "z": 0
     },
     "_lrot": {
@@ -176,7 +176,7 @@
     "_priority": 0,
     "_fov": 45,
     "_fovAxis": 0,
-    "_orthoHeight": 406.99865410497983,
+    "_orthoHeight": 667,
     "_near": 0,
     "_far": 2000,
     "_color": {
@@ -268,8 +268,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 1280,
-      "height": 720
+      "width": 1080,
+      "height": 2340
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -329,8 +329,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 1280,
-      "height": 720
+      "width": 1334,
+      "height": 750
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -427,7 +427,10 @@
       "__uuid__": "b92b035d-2198-461c-b7fa-2e6524de7bc0",
       "__expectedType__": "cc.SpriteAtlas"
     },
-    "campaignAtlas": null,
+    "campaignAtlas": {
+      "__uuid__": "99b8d532-cd05-4de6-bef0-c780ae8c8674",
+      "__expectedType__": "cc.SpriteAtlas"
+    },
     "copperItemFrames": [],
     "quartzItemFrames": [],
     "berryItemFrames": [],
