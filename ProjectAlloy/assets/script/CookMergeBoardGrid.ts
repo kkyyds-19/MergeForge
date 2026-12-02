@@ -1,9 +1,10 @@
 import {
-    _decorator, Component, EventTouch, Game, game, instantiate, isValid, JsonAsset, Node, Prefab,
-    sys, tween, Tween, UITransform, Vec3, warn,
+    _decorator, CCFloat, CCInteger, Color, Component, EventTouch, Game, game, instantiate, isValid, JsonAsset, Node, Prefab,
+    SpriteFrame, tween, Tween, UITransform, Vec3,
 } from 'cc';
-import { ALLOY_FAMILIES, ALLOY_ITEMS } from './AlloyCampaign';
 import type { AlloyItem, AlloyOrder } from './AlloyCampaign';
+import { BoardPiece, CookMergeBoardValidator } from './CookMergeBoardValidator';
+import type { BoardConfig } from './CookMergeBoardValidator';
 import { CookMergeCell } from './CookMergeCell';
 import { CookMergePiece } from './CookMergePiece';
 import { drop } from './ecs/AlloyBoardSystem';
@@ -21,20 +22,6 @@ const SUPPLY_FLIGHT_SECONDS = 0.2;
 const OVEN_POP_SCALE = 1.1;
 const OVEN_POP_UP_SECONDS = 0.07;
 const OVEN_POP_RETURN_SECONDS = 0.13;
-enum BoardPiece {
-    Empty = -1,
-    Supply = 0,
-}
-
-interface BoardConfig {
-    cols: number;
-    rows: number;
-    cellWidth: number;
-    cellHeight: number;
-    origin: { x: number; y: number };
-    grid: number[][];
-}
-
 @ccclass('CookMergeBoardGrid')
 export class CookMergeBoardGrid extends Component {
     public static readonly ORDER_CHANGED = 'cook-merge-order-changed';
@@ -42,17 +29,41 @@ export class CookMergeBoardGrid extends Component {
     @property({ type: UITransform, tooltip: '绑定 BoardSurface 的 UITransform，用于生成格子和接收棋盘触摸。' })
     public boardSurface: UITransform | null = null;
 
-    @property({ type: Prefab, tooltip: '绑定 Cell-01，用于左上角及和它同色的棋盘格。' })
+    @property({ type: Prefab, tooltip: '绑定所有棋盘格共用的预制体，其底图颜色用于左上角及同色格。' })
     public primaryCell: Prefab | null = null;
 
-    @property({ type: Prefab, tooltip: '绑定 Cell-02，用于与 Cell-01 相邻的另一色棋盘格。' })
-    public alternateCell: Prefab | null = null;
+    @property({ type: Color, tooltip: '与左上角格子交错排列的另一种底图颜色。' })
+    public alternateCellColor: Color = new Color(143, 210, 184, 255);
 
     @property({ type: JsonAsset, tooltip: '棋盘尺寸、格距、起点和初始棋子编号的 JSON 配置。' })
     public boardConfig: JsonAsset | null = null;
 
-    @property({ type: [Prefab], tooltip: '按 JSON 编号绑定棋子。第零项是补货台，合成资格由预制体上的棋子组件配置。' })
-    public chessPrefabs: Prefab[] = [];
+    @property({ type: Prefab, tooltip: '绑定带粒子特效的独立补货台预制体，对应棋盘编号零。' })
+    public supplyPrefab: Prefab | null = null;
+
+    @property({ type: Prefab, tooltip: '食物、箱子和面粉勺共用的单图棋子预制体。' })
+    public singlePiecePrefab: Prefab | null = null;
+
+    @property({ type: Prefab, tooltip: '带内容物和外盖两层图片的共用罐子预制体。' })
+    public jarPrefab: Prefab | null = null;
+
+    @property({ type: [SpriteFrame], tooltip: '按棋盘 JSON 编号绑定箱子、面粉勺和罐子内容物的图片，其余编号留空。' })
+    public fixedPieceFrames: Array<SpriteFrame | null> = [];
+
+    @property({ type: [CCFloat], tooltip: '按棋盘 JSON 编号填写固定棋子图片的缩放比例，空编号可填零。' })
+    public fixedPieceScales: number[] = [];
+
+    @property({ type: [Vec3], tooltip: '按棋盘 JSON 编号填写罐子内容物的局部偏移，非罐子编号留空。' })
+    public jarItemOffsets: Array<Vec3 | null> = [];
+
+    @property({ type: [CCInteger], tooltip: '按面点、咖啡、莓果各链的等级顺序填写食物在棋盘 JSON 中的原编号。' })
+    public foodBoardIds: number[] = [];
+
+    @property({ type: [SpriteFrame], tooltip: '按食物编号列表的同一顺序绑定各等级的图片。' })
+    public foodFrames: SpriteFrame[] = [];
+
+    @property({ type: [CCFloat], tooltip: '按食物编号列表的同一顺序填写图片显示缩放。' })
+    public foodScales: number[] = [];
 
     @property({ type: Prefab, tooltip: '合成成功时在目标格播放的 Cupcake 粒子特效。' })
     public mergeEffect: Prefab | null = null;
@@ -64,39 +75,20 @@ export class CookMergeBoardGrid extends Component {
     private readonly pieces: Array<Node | null> = [];
     private readonly supplyFlights = new Map<number, Node>();
     private readonly reservedCells: number[] = [];
-    private readonly itemPrefabs = new Map<string, Prefab>();
+    private foodAppearance = new Map<string, { frame: SpriteFrame; scale: number }>();
     private supplyCell = -1;
     private selectedCell = -1;
     private touch: { id: number; from: number; start: Vec3 } | null = null;
 
-    // 校验 JSON 和检查器绑定，生成底格及开局棋子。
+    // 使用校验后的配置生成两色底格及开局棋子。
     protected onLoad(): void {
-        const { boardSurface, primaryCell, alternateCell, chessPrefabs } = this;
-        const config = this.readConfig();
-        if (!config || !boardSurface || !primaryCell || !alternateCell || !chessPrefabs[BoardPiece.Supply]) {
-            warn('CookMergeBoardGrid 的棋盘 JSON 或资源绑定不完整。');
+        const validated = CookMergeBoardValidator.validate(this);
+        if (!validated) {
             return;
         }
-        const itemsByIndex = chessPrefabs.map((prefab) => {
-            const item = prefab?.data?.getComponent(CookMergePiece)?.getItem() ?? null;
-            if (item) {
-                this.itemPrefabs.set(`${item.family}:${item.tier}`, prefab);
-            }
-            return item;
-        });
-        const missingItems: string[] = [];
-        for (const family of ALLOY_FAMILIES) {
-            const items = ALLOY_ITEMS[family];
-            for (let index = 0; index < items.length; index++) {
-                if (!this.itemPrefabs.has(`${family}:${index + 1}`)) {
-                    missingItems.push(`${items[index]}（${family} ${index + 1} 阶）`);
-                }
-            }
-        }
-        if (missingItems.length > 0) {
-            warn(`CookMergeBoardGrid 缺少棋子预制体绑定或棋子组件：${missingItems.join('、')}`);
-            return;
-        }
+        const { config, boardSurface, primaryCell, foodByBoardId, foodAppearance } = validated;
+        const { alternateCellColor } = this;
+        this.foodAppearance = foodAppearance;
         this.config = config;
         this.world = new AlloyWorld(config.rows * config.cols);
         this.supplyCell = config.grid.reduce((found, row, index) => {
@@ -105,12 +97,10 @@ export class CookMergeBoardGrid extends Component {
         }, -1);
         for (let row = 0; row < config.rows; row++) {
             for (let column = 0; column < config.cols; column++) {
-                const prefab = (row + column) % 2 === 0 ? primaryCell : alternateCell;
-                const cell = instantiate(prefab);
-                const slot = cell.getComponent(CookMergeCell)?.pieceSlot;
-                if (!slot) {
-                    cell.destroy();
-                    throw new Error(`棋盘格预制体 ${prefab.name} 缺少 PieceSlot 绑定。`);
+                const cell = instantiate(primaryCell);
+                const cellView = cell.getComponent(CookMergeCell)!;
+                if ((row + column) % 2 !== 0) {
+                    cellView.background!.color = alternateCellColor;
                 }
                 const index = row * config.cols + column;
                 const number = index + 1;
@@ -118,9 +108,9 @@ export class CookMergeBoardGrid extends Component {
                 cell.setPosition(config.origin.x + column * config.cellWidth, config.origin.y - row * config.cellHeight, 0);
                 boardSurface.node.addChild(cell);
                 this.cells.push(cell);
-                this.pieceSlots.push(slot);
+                this.pieceSlots.push(cellView.pieceSlot!);
                 const piece = config.grid[row][column];
-                const item = itemsByIndex[piece];
+                const item = foodByBoardId.get(piece);
                 if (item) {
                     this.world.setItem(index, item);
                 } else if (piece !== BoardPiece.Empty) {
@@ -162,58 +152,35 @@ export class CookMergeBoardGrid extends Component {
         return true;
     }
 
-    // 在棋盘底板绑定触摸，并监听页面中断以支持拖拽。
+    // 在棋盘底板绑定触摸，并在切到后台时复位拖拽。
     protected onEnable(): void {
         const surface = this.boardSurface?.node;
         surface?.on(Node.EventType.TOUCH_START, this.onTouchStart, this);
         surface?.on(Node.EventType.TOUCH_MOVE, this.onTouchMove, this);
         surface?.on(Node.EventType.TOUCH_END, this.onTouchEnd, this);
         surface?.on(Node.EventType.TOUCH_CANCEL, this.onTouchCancel, this);
-        game.on(Game.EVENT_HIDE, this.cancelInterruptedTouch, this);
-        if (sys.isBrowser) {
-            window.addEventListener('blur', this.cancelInterruptedTouch);
-        }
+        game.on(Game.EVENT_HIDE, this.resetTouch, this);
     }
 
-    // 停用时归还拖拽棋子、复位烤箱，并让已提交的补货直接落格。
+    // 停用时解绑触摸和中断事件，复位棋子和烤箱，并让已提交的补货直接落格。
     protected onDisable(): void {
         const surface = this.boardSurface?.node;
         surface?.off(Node.EventType.TOUCH_START, this.onTouchStart, this);
         surface?.off(Node.EventType.TOUCH_MOVE, this.onTouchMove, this);
         surface?.off(Node.EventType.TOUCH_END, this.onTouchEnd, this);
         surface?.off(Node.EventType.TOUCH_CANCEL, this.onTouchCancel, this);
-        game.off(Game.EVENT_HIDE, this.cancelInterruptedTouch, this);
-        if (sys.isBrowser) {
-            window.removeEventListener('blur', this.cancelInterruptedTouch);
-        }
+        game.off(Game.EVENT_HIDE, this.resetTouch, this);
         this.resetTouch();
         this.selectedCell = -1;
         const oven = this.pieces[this.supplyCell];
         if (oven && isValid(oven, true)) {
             Tween.stopAllByTarget(oven);
-            oven.setScale(this.chessPrefabs[BoardPiece.Supply].data.scale);
+            oven.setScale(this.supplyPrefab!.data.scale);
         }
         this.supplyFlights.forEach((piece, index) => {
             Tween.stopAllByTarget(piece);
             this.landSupplyPiece(index, piece);
         });
-    }
-
-    // 检查关卡尺寸、矩阵形状和棋子编号，拒绝配置不一致的棋盘。
-    private readConfig(): BoardConfig | null {
-        const config = this.boardConfig?.json as Partial<BoardConfig> | null;
-        if (!config || !Number.isSafeInteger(config.cols) || !Number.isSafeInteger(config.rows)
-            || config.cols! <= 0 || config.rows! <= 0 || !Number.isFinite(config.cellWidth)
-            || !Number.isFinite(config.cellHeight) || config.cellWidth! <= 0 || config.cellHeight! <= 0
-            || !config.origin || !Number.isFinite(config.origin.x) || !Number.isFinite(config.origin.y)
-            || !Array.isArray(config.grid) || config.grid.length !== config.rows
-            || !config.grid.every((row) => Array.isArray(row) && row.length === config.cols
-                && row.every((piece) => Number.isInteger(piece)
-                    && (piece === BoardPiece.Empty || (piece >= 0 && !!this.chessPrefabs[piece]))))) {
-            return null;
-        }
-        const supplyCount = config.grid.reduce((count, row) => count + row.filter((piece) => piece === BoardPiece.Supply).length, 0);
-        return supplyCount <= 1 ? config as BoardConfig : null;
     }
 
     // 把触摸坐标转换到棋盘底板的局部空间，兼容预制体缩放。
@@ -301,11 +268,6 @@ export class CookMergeBoardGrid extends Component {
         }
     }
 
-    // 跳转失焦或切到后台可能丢失松手事件，直接把棋子放回原格。
-    private readonly cancelInterruptedTouch = (): void => {
-        this.resetTouch();
-    };
-
     // 清除拖拽记录，把提到底板上的棋子恢复到原格挂点。
     private resetTouch(): void {
         if (this.touch) {
@@ -359,7 +321,7 @@ export class CookMergeBoardGrid extends Component {
 
     // 以预制体缩放为基准播放出炉回弹，连续补货时替换上一段动画。
     private playSupplyOvenPop(oven: Node): void {
-        const restScale = this.chessPrefabs[BoardPiece.Supply].data.scale.clone();
+        const restScale = this.supplyPrefab!.data.scale.clone();
         const peakScale = new Vec3(restScale.x * OVEN_POP_SCALE, restScale.y * OVEN_POP_SCALE, restScale.z);
         Tween.stopAllByTarget(oven);
         tween(oven)
@@ -397,7 +359,7 @@ export class CookMergeBoardGrid extends Component {
         const configuredPiece = config.grid[Math.floor(index / config.cols)][index % config.cols];
         const fixed = this.reservedCells.indexOf(index) >= 0;
         const item = this.world?.itemAt(index);
-        const piece = fixed ? instantiate(this.chessPrefabs[configuredPiece]) : item ? this.createItem(item) : null;
+        const piece = fixed ? this.createFixedPiece(configuredPiece) : item ? this.createItem(item) : null;
         this.pieces[index] = piece;
         if (piece) {
             piece.setPosition(0, 0, 0);
@@ -406,9 +368,27 @@ export class CookMergeBoardGrid extends Component {
         return piece;
     }
 
-    // 按规则系统返回的系列和阶数实例化对应的棋子预制体。
+    // 按固定棋子编号生成补货台、单图棋子或带外盖的罐子。
+    private createFixedPiece(id: number): Node {
+        if (id === BoardPiece.Supply) {
+            return instantiate(this.supplyPrefab!);
+        }
+        const offset = this.jarItemOffsets[id] ?? undefined;
+        const prefab = offset ? this.jarPrefab! : this.singlePiecePrefab!;
+        return this.createPieceWithAppearance(prefab, this.fixedPieceFrames[id]!, this.fixedPieceScales[id], offset);
+    }
+
+    // 为开局、补货和合成结果生成共用食物棋子，并应用对应外观。
     private createItem(item: AlloyItem): Node {
-        return instantiate(this.itemPrefabs.get(`${item.family}:${item.tier}`)!);
+        const { frame, scale } = this.foodAppearance.get(`${item.family}:${item.tier}`)!;
+        return this.createPieceWithAppearance(this.singlePiecePrefab!, frame, scale);
+    }
+
+    // 实例化共用棋子并设置本次使用的图片和显示变换。
+    private createPieceWithAppearance(prefab: Prefab, frame: SpriteFrame, scale: number, offset?: Vec3): Node {
+        const piece = instantiate(prefab);
+        piece.getComponent(CookMergePiece)!.setAppearance(frame, scale, offset);
+        return piece;
     }
 
     // 让产物做三段缩放，并在棋盘底板的目标格上播放粒子。

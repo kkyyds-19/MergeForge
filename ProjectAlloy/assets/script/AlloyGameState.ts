@@ -85,9 +85,6 @@ export class AlloyGameState {
         const state = new AlloyGameState(nowMs);
         const { world } = state;
         const session = world.session;
-        if (cells.some((item, index) => item && world.machineAt(index))) {
-            return null;
-        }
         cells.forEach((item, index) => { world.setItem(index, item ? { ...item } : null); });
         session.generator.count = generatedCount;
         session.energy.amount = energy;
@@ -285,12 +282,8 @@ export class AlloyGameState {
     }
 
     // 提交补货操作并返回落点或补货失败原因。
-    public machineAt(cell: number): AlloyFamily | undefined {
-        return this.world.machineAt(cell);
-    }
-
-    public generate(machineCell: number, nowMs: number): number | 'noEnergy' | 'full' | 'roundComplete' | 'notMachine' {
-        return AlloySupplySystem.generate(this.world, machineCell, nowMs);
+    public generate(nowMs: number): number | 'noEnergy' | 'full' | 'roundComplete' {
+        return AlloySupplySystem.generate(this.world, nowMs);
     }
 
     // 提交一次拖拽落格，返回棋盘系统处理结果。

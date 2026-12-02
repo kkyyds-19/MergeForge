@@ -1,13 +1,14 @@
-import { ALLOY_CHAPTERS, ALLOY_FREE_PLAY_ORDER_COUNT, ALLOY_FREE_PLAY_ORDERS } from '../AlloyCampaign';
-import type { AlloyItem, AlloyOrder } from '../AlloyCampaign';
+import { ALLOY_CHAPTERS, ALLOY_FREE_PLAY_ORDERS } from '../AlloyCampaign';
+import type { AlloyOrder } from '../AlloyCampaign';
 import { grantEnergy } from './AlloyEnergySystem';
 import type { AlloyWorld } from './AlloyWorld';
+import { CookMergeEcsValidator } from './CookMergeEcsValidator';
 
 export const ORDER_STAMP_REWARD = 1;
 
 // 返回指定剧情关卡或自由营业轮次所需的订单数。
 export function getRoundOrderTotal(roundNumber: number): number {
-    return ALLOY_CHAPTERS[roundNumber - 1]?.orders.length ?? ALLOY_FREE_PLAY_ORDER_COUNT;
+    return CookMergeEcsValidator.getRoundOrderTotal(roundNumber);
 }
 
 // 根据当前轮次生成剧情关名或自由营业标题。
@@ -24,14 +25,12 @@ export function getNextRoundName(world: AlloyWorld): string {
 
 // 判断本轮的全部订单是否已经交付。
 export function isRoundComplete(world: AlloyWorld): boolean {
-    const { chapter, deliveredInChapter } = world.session.progress;
-    return deliveredInChapter === getRoundOrderTotal(chapter);
+    return CookMergeEcsValidator.isRoundComplete(world);
 }
 
 // 判断最后一关是否已经完成。
 export function isCampaignComplete(world: AlloyWorld): boolean {
-    const { chapter } = world.session.progress;
-    return chapter > ALLOY_CHAPTERS.length || (chapter === ALLOY_CHAPTERS.length && isRoundComplete(world));
+    return CookMergeEcsValidator.isCampaignComplete(world);
 }
 
 // 结算当前轮次，将订单指针移到下一轮第一单。
@@ -57,34 +56,14 @@ export function getOrder(world: AlloyWorld): AlloyOrder {
     return ALLOY_FREE_PLAY_ORDERS[(offset + index) % ALLOY_FREE_PLAY_ORDERS.length];
 }
 
-// 从同时拥有格子与道具组件的实体中匹配物品，可跳过已占用的交付格。
-function findItemCell(world: AlloyWorld, required: AlloyItem, except: number): number {
-    const match = world.with('cell', 'item').find(({ cell, item }) =>
-        cell !== except && item.family === required.family && item.tier === required.tier);
-    return match?.cell ?? -1;
-}
-
 // 查找首件订单物品，供新手引导高亮对应格子。
 export function getOrderCell(world: AlloyWorld): number {
-    return findItemCell(world, getOrder(world).item, -1);
-}
-
-// 按格序匹配整单的物品，让双份同款使用不同实体。
-function getDeliveryCells(world: AlloyWorld, order: AlloyOrder): readonly number[] | null {
-    const first = findItemCell(world, order.item, -1);
-    if (first === -1) {
-        return null;
-    }
-    if (!order.extraItem) {
-        return [first];
-    }
-    const extra = findItemCell(world, order.extraItem, first);
-    return extra === -1 ? null : [first, extra];
+    return CookMergeEcsValidator.findItemCell(world, getOrder(world).item, -1);
 }
 
 // 检查当前营业状态和棋盘物品是否允许完成交付。
 export function canDeliver(world: AlloyWorld): boolean {
-    return !isRoundComplete(world) && getDeliveryCells(world, getOrder(world)) !== null;
+    return !isRoundComplete(world) && CookMergeEcsValidator.getDeliveryCells(world, getOrder(world)) !== null;
 }
 
 // 原子地扣除整单物品，再发体力与印章并推进营业进度。
@@ -93,7 +72,7 @@ export function deliver(world: AlloyWorld, nowMs: number): AlloyOrder | null {
         return null;
     }
     const order = getOrder(world);
-    const cells = getDeliveryCells(world, order);
+    const cells = CookMergeEcsValidator.getDeliveryCells(world, order);
     if (!cells) {
         return null;
     }

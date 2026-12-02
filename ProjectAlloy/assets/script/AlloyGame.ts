@@ -144,9 +144,6 @@ export class AlloyGame extends Component {
     protected onEnable(): void {
         view.on('canvas-resize', this.layout, this);
         game.on(Game.EVENT_HIDE, this.cancelBoardGesture, this);
-        if (sys.isBrowser) {
-            window.addEventListener('blur', this.cancelBoardGesture);
-        }
         this.layout();
         if (this.playfield) {
             this.playfield.node.active = true;
@@ -157,9 +154,6 @@ export class AlloyGame extends Component {
     protected onDisable(): void {
         view.off('canvas-resize', this.layout, this);
         game.off(Game.EVENT_HIDE, this.cancelBoardGesture, this);
-        if (sys.isBrowser) {
-            window.removeEventListener('blur', this.cancelBoardGesture);
-        }
         this.clearGesture();
         if (this.playfield) {
             this.playfield.node.active = false;
@@ -552,7 +546,7 @@ export class AlloyGame extends Component {
         }
     }
 
-    // 跳转失焦或切到后台可能丢失松手事件，取消手势并恢复原格显示。
+    // 切到后台或触摸取消时结束手势并恢复原格显示。
     private readonly cancelBoardGesture = (): void => {
         if (this.gesture) {
             this.clearGesture();

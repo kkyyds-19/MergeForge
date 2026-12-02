@@ -1,4 +1,5 @@
 import type { AlloyWorld } from './AlloyWorld';
+import { CookMergeEcsValidator } from './CookMergeEcsValidator';
 
 export const ENERGY_CAPACITY = 120;
 export const ENERGY_INTERVAL_MS = 60_000;
@@ -7,7 +8,7 @@ export const ENERGY_INTERVAL_MS = 60_000;
 export function recoverEnergy(world: AlloyWorld, nowMs: number): void {
     const { energy } = world.session;
     const deadline = energy.nextRecoveryAtMs;
-    if (deadline === null || nowMs < deadline) {
+    if (!CookMergeEcsValidator.isEnergyRecoveryDue(deadline, nowMs)) {
         return;
     }
     const recovered = 1 + Math.floor((nowMs - deadline) / ENERGY_INTERVAL_MS);
@@ -24,7 +25,7 @@ export function secondsUntilEnergy(world: AlloyWorld, nowMs: number): number {
 // 扣除一个体力并在需要时启动恢复计时。
 export function spendEnergy(world: AlloyWorld, nowMs: number): boolean {
     const { energy } = world.session;
-    if (energy.amount === 0) {
+    if (!CookMergeEcsValidator.canSpendEnergy(world)) {
         return false;
     }
     energy.amount -= 1;

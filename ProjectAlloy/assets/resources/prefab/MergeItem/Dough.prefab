@@ -248,9 +248,10 @@
     "__prefab": {
       "__id__": 12
     },
-    "family": 0,
-    "tier": 1,
-    "_id": ""
+    "_id": "",
+    "visual": {
+      "__id__": 4
+    }
   },
   {
     "__type__": "cc.CompPrefabInfo",

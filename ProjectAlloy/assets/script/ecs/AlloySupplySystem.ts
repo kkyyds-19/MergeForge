@@ -1,14 +1,14 @@
 import { ALLOY_FAMILIES, ALLOY_GENERATOR_LEVELS, ALLOY_SUPPLY_ROUTES } from '../AlloyCampaign';
 import type { AlloyFamily, AlloyItem, AlloySupplyRoute } from '../AlloyCampaign';
 import { recoverEnergy, spendEnergy } from './AlloyEnergySystem';
-import { isRoundComplete } from './AlloyOrderSystem';
 import type { AlloyWorld } from './AlloyWorld';
+import { CookMergeEcsValidator } from './CookMergeEcsValidator';
 
 const GENERATOR_PATTERN: readonly AlloyFamily[] = ['copper', 'copper', 'quartz', 'copper', 'quartz'];
 
 // 在试营业结束后开放定向补货。
 export function canSelectSupplyRoute(world: AlloyWorld): boolean {
-    return world.session.progress.chapter > 1;
+    return CookMergeEcsValidator.canSelectSupplyRoute(world);
 }
 
 // 根据当前线路和出货次数确定下一件道具的系列。
@@ -36,15 +36,14 @@ export function getNextUpgrade(world: AlloyWorld): typeof ALLOY_GENERATOR_LEVELS
 
 // 检查当前关卡是否达到下一次升级的解锁要求。
 export function isUpgradeUnlocked(world: AlloyWorld): boolean {
-    const upgrade = getNextUpgrade(world);
-    return !!upgrade && upgrade.chapter <= world.session.progress.chapter;
+    return CookMergeEcsValidator.isUpgradeUnlocked(world, getNextUpgrade(world));
 }
 
 // 校验升级条件并消耗印章，提高补货台等级。
 export function upgradeGenerator(world: AlloyWorld): number | null {
     const upgrade = getNextUpgrade(world);
     const { progress, generator } = world.session;
-    if (isRoundComplete(world) || !upgrade || progress.chapter < upgrade.chapter || progress.stamps < upgrade.cost) {
+    if (!CookMergeEcsValidator.canUpgradeGenerator(world, upgrade)) {
         return null;
     }
     progress.stamps -= upgrade.cost;
@@ -54,7 +53,7 @@ export function upgradeGenerator(world: AlloyWorld): number | null {
 
 // 确认定向补货已经开放，再轮换到下一条线路。
 export function cycleSupplyRoute(world: AlloyWorld): AlloySupplyRoute | null {
-    if (!canSelectSupplyRoute(world) || isRoundComplete(world)) {
+    if (!CookMergeEcsValidator.canCycleSupplyRoute(world)) {
         return null;
     }
     const { generator } = world.session;
@@ -65,7 +64,7 @@ export function cycleSupplyRoute(world: AlloyWorld): AlloySupplyRoute | null {
 
 // 在首个可用空格生成道具，跳过固定棋子并在成功后消耗体力及推进引导。
 export function generate(world: AlloyWorld, nowMs: number, reservedCells: readonly number[] = []): number | 'noEnergy' | 'full' | 'roundComplete' {
-    if (isRoundComplete(world)) {
+    if (CookMergeEcsValidator.isRoundComplete(world)) {
         return 'roundComplete';
     }
     recoverEnergy(world, nowMs);

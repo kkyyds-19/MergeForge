@@ -155,7 +155,13 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
         error: Error()
       }), ALLOY_CHAPTERS) : ALLOY_CHAPTERS)[0].orders.length);
 
-      FIRST_ITEM_CELL = 11;
+      FIRST_ITEM_CELL = Math.floor((_crd && BOARD_ROWS === void 0 ? (_reportPossibleCrUseOfBOARD_ROWS({
+        error: Error()
+      }), BOARD_ROWS) : BOARD_ROWS) / 2) * (_crd && BOARD_COLUMNS === void 0 ? (_reportPossibleCrUseOfBOARD_COLUMNS({
+        error: Error()
+      }), BOARD_COLUMNS) : BOARD_COLUMNS) + Math.floor((_crd && BOARD_COLUMNS === void 0 ? (_reportPossibleCrUseOfBOARD_COLUMNS({
+        error: Error()
+      }), BOARD_COLUMNS) : BOARD_COLUMNS) / 2) - 1;
 
       _export("AlloyGameState", AlloyGameState = class AlloyGameState {
         // 初始化独立的玩法世界，放入教程道具并启动体力恢复。

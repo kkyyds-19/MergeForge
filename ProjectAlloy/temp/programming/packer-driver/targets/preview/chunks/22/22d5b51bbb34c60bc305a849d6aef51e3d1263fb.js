@@ -226,7 +226,7 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
           this.energyDisplay = '';
           this.trimmedItemSizes = new WeakMap();
 
-          // 跳转失焦或切到后台可能丢失松手事件，取消手势并恢复原格显示。
+          // 切到后台或触摸取消时结束手势并恢复原格显示。
           this.cancelBoardGesture = () => {
             if (this.gesture) {
               this.clearGesture();
@@ -291,11 +291,6 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
         onEnable() {
           view.on('canvas-resize', this.layout, this);
           game.on(Game.EVENT_HIDE, this.cancelBoardGesture, this);
-
-          if (sys.isBrowser) {
-            window.addEventListener('blur', this.cancelBoardGesture);
-          }
-
           this.layout();
 
           if (this.playfield) {
@@ -307,11 +302,6 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
         onDisable() {
           view.off('canvas-resize', this.layout, this);
           game.off(Game.EVENT_HIDE, this.cancelBoardGesture, this);
-
-          if (sys.isBrowser) {
-            window.removeEventListener('blur', this.cancelBoardGesture);
-          }
-
           this.clearGesture();
 
           if (this.playfield) {

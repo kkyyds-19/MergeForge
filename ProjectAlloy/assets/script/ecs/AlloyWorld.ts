@@ -1,4 +1,5 @@
 import type { AlloyItem, AlloySupplyRoute } from '../AlloyCampaign';
+import { CookMergeEcsValidator } from './CookMergeEcsValidator';
 
 export const BOARD_COLUMNS = 5;
 export const BOARD_ROWS = 5;
@@ -74,12 +75,12 @@ export class AlloyWorld {
 
     // 查询按棋盘格序排列的第一个空格，跳过固定棋子占用的格子。
     public firstEmptyCell(reservedCells: readonly number[] = []): number {
-        return this.cells.findIndex(({ cell, item }) => reservedCells.indexOf(cell) === -1 && !item);
+        return this.cells.findIndex(({ cell, item }) => CookMergeEcsValidator.canReceiveSupply(cell, item, reservedCells));
     }
 
     // 校验拖拽或回收目标是否为棋盘中的整数索引。
     public hasCell(cell: number): boolean {
-        return Number.isInteger(cell) && cell >= 0 && cell < this.cells.length;
+        return CookMergeEcsValidator.hasCell(cell, this.cells.length);
     }
 
     // 按棋盘索引添加、替换或移除格子实体上的道具组件。

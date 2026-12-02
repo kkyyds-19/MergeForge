@@ -12,21 +12,21 @@
       "time": 1796005195172.8752
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\scene": {
-      "time": 1796005195174.831,
+      "time": 1796177040180.68,
       "uuid": "1445fa29-4aaa-4a24-abf0-2b8d551ae8cc"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\scene\\main.scene.meta": {
       "time": 1796005195174.831
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\scene\\main.scene": {
-      "time": 1796027587248.083,
+      "time": 1796177040180.68,
       "uuid": "2f6b1ce0-1e59-4232-bdc8-ace60cb7ab90"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script.meta": {
       "time": 1796005195174.831
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script": {
-      "time": 1796030548729.3955,
+      "time": 1796199974263.8115,
       "uuid": "a448181d-d3bf-4f4a-ad35-f1c098666919"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\AlloyArt.ts": {
@@ -34,11 +34,11 @@
       "uuid": "7c96aa8d-54d7-4b42-8539-3c1fd5e2d838"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\AlloyGame.ts": {
-      "time": 1796024015804.4568,
+      "time": 1796198130392.5425,
       "uuid": "b938d922-fc48-4d55-b724-4f0e1ae83204"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\AlloyGameState.ts": {
-      "time": 1796005195178.7654,
+      "time": 1796197265375.5962,
       "uuid": "7feca748-f8a8-4add-add1-8fc29134bdfe"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\AlloySdkAdapter.ts": {
@@ -145,14 +145,6 @@
       "time": 1795758321511.6135,
       "uuid": "e758fc4d-f8ca-4833-883e-9dffc05a116e"
     },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\prefab\\AlloyLandscape.prefab": {
-      "time": 1795760083976.7593,
-      "uuid": "7c6b79e8-39aa-5b0e-93c7-0d170dbfd6ad"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\prefab\\AlloyPortrait.prefab": {
-      "time": 1795760083992.2136,
-      "uuid": "a92f0ab7-83f8-54f7-82f7-91f96d66d78f"
-    },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\art\\AlloyItemAtlas.png.meta": {
       "time": 1795758542684.4092
     },
@@ -209,11 +201,11 @@
       "uuid": "1aad3d20-c083-4da9-8a0b-63a7ffff413d"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\image": {
-      "time": 1796010543909.087,
+      "time": 1796177040177.9111,
       "uuid": "458fab57-8183-5cef-a1cf-b0d65a264829"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab": {
-      "time": 1796030068563.584,
+      "time": 1796197033302.4995,
       "uuid": "21f68fe8-1621-5b25-a6f1-6ec5d238cc1a"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\image\\areabg": {
@@ -225,12 +217,8 @@
       "uuid": "8a27ba02-bc6d-4b50-952c-a775c09ba093"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\image\\common": {
-      "time": 1796017353640.2122,
+      "time": 1796177040180.68,
       "uuid": "0b03236c-e7f8-4dcb-b325-c024d26ae91f"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\image\\entry": {
-      "time": 1796005194847.6384,
-      "uuid": "23c0ff55-f243-4179-8596-491fa1f3e596"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\image\\food": {
       "time": 1796005195157.0425,
@@ -352,14 +340,6 @@
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\audio\\WorkshopLoop.wav": {
       "time": 1796005194730.1064,
       "uuid": "562f4ef8-8642-4433-abaa-9c9e96ebcc50"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\AlloyLandscape.prefab": {
-      "time": 1796024028506.3057,
-      "uuid": "7c6b79e8-39aa-5b0e-93c7-0d170dbfd6ad"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\AlloyPortrait.prefab": {
-      "time": 1796024028505.8047,
-      "uuid": "a92f0ab7-83f8-54f7-82f7-91f96d66d78f"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\image\\areabg\\customers_bg_Area03_Rework_A.png": {
       "time": 1796005194838.2666,
@@ -4359,7 +4339,7 @@
       "time": 1796005195179.7422
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs": {
-      "time": 1796005195183.2334,
+      "time": 1796199974265.343,
       "uuid": "359c6aad-9145-4a82-b099-779bcf7bb3d7"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\Adapt\\AdaptScreen.ts.meta": {
@@ -4394,7 +4374,7 @@
       "time": 1786349610000
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\Adapt\\PlayableSDK.ts": {
-      "time": 1793932465413.0552,
+      "time": 1796198119296.5183,
       "uuid": "7ecfd4ba-6b54-4891-a6c7-6904e9607e69"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\Adapt\\ScreenUtils.ts.meta": {
@@ -4408,35 +4388,35 @@
       "time": 1796005195181.2444
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyBoardSystem.ts": {
-      "time": 1796005195179.7422,
+      "time": 1796199364980.8943,
       "uuid": "9a9057b6-88c6-4584-bde4-690489f68f16"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyEnergySystem.ts.meta": {
       "time": 1796005195181.2444
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyEnergySystem.ts": {
-      "time": 1796005195181.2444,
+      "time": 1796199364982.3967,
       "uuid": "1de66baf-c759-4f7f-9479-6e8bc975f4cd"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyOrderSystem.ts.meta": {
       "time": 1796005195182.254
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyOrderSystem.ts": {
-      "time": 1796028549833.902,
+      "time": 1796199386167.5308,
       "uuid": "c1936d67-20c3-45b7-b9f2-45a445877d04"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloySupplySystem.ts.meta": {
       "time": 1796005195183.2334
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloySupplySystem.ts": {
-      "time": 1796019353646.6743,
+      "time": 1796199386168.5144,
       "uuid": "56a8ad4f-26b3-448e-974e-25e6d23000a2"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyWorld.ts.meta": {
       "time": 1796005195183.2334
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyWorld.ts": {
-      "time": 1796019353645.6704,
+      "time": 1796199762310.1243,
       "uuid": "6a7f45ce-5e3a-4451-8aec-d3e1d86f3c87"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\image\\board.meta": {
@@ -5318,18 +5298,15 @@
       "time": 1796017549041.1067
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergeBoardGrid.ts": {
-      "time": 1796030681529.4568,
+      "time": 1796199751509.7063,
       "uuid": "56114754-0a21-436b-a6f2-331192d88afd"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem.meta": {
       "time": 1796009726388.1921
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem": {
-      "time": 1796022455640.8103,
+      "time": 1796198625791.3796,
       "uuid": "dcb57d74-aa3e-4023-82c5-3743630ceafa"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Bagel.prefab.meta": {
-      "time": 1796017934998.4673
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Dough.prefab.meta": {
       "time": 1796017934995.956
@@ -5337,31 +5314,20 @@
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\MiniOven.prefab.meta": {
       "time": 1796017934995.956
     },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Bagel.prefab": {
-      "time": 1796024592412.1409,
-      "uuid": "4acee2d3-0bf9-4967-8626-ab9cde403090"
-    },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Dough.prefab": {
-      "time": 1796024592414.6436,
+      "time": 1796197541668.485,
       "uuid": "893a0d8f-d010-4e75-8ca7-204163f285d1"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\MiniOven.prefab": {
-      "time": 1796027201286.0896,
+      "time": 1796198772432.8145,
       "uuid": "de25beed-879e-4360-b43d-c7f11c766b2c"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\Cell-01.prefab.meta": {
       "time": 1796017460352.1643
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\Cell-01.prefab": {
-      "time": 1796019380230.8523,
+      "time": 1796197618722.7886,
       "uuid": "1db2e99f-3fd9-4583-9630-98837857d6fc"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\Cell-02.prefab.meta": {
-      "time": 1796017476950.8674
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\Cell-02.prefab": {
-      "time": 1796019380231.8564,
-      "uuid": "ec209de3-5db5-4010-b0f6-ae488ec7acb0"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\effects.meta": {
       "time": 1796018865586.2874
@@ -5465,232 +5431,22 @@
       "time": 1796019367183.1567
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergeCell.ts": {
-      "time": 1796019353644.671,
+      "time": 1796197025479.7983,
       "uuid": "eabc636d-bd8a-4db9-a1e7-43bdd00a26da"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_01L.prefab.meta": {
-      "time": 1796017935011.2468
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_02L.prefab.meta": {
-      "time": 1796017935013.2522
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_03L.prefab.meta": {
-      "time": 1796017935015.293
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_04L.prefab.meta": {
-      "time": 1796017935017.3035
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\FlourScoop.prefab.meta": {
-      "time": 1796017934994.9558
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Brownies.prefab.meta": {
       "time": 1796017935024.3203
     },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Butter.prefab.meta": {
-      "time": 1796017935019.3042
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-ChocolateBar.prefab.meta": {
-      "time": 1796017935023.316
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-CoffeeGrinder.prefab.meta": {
-      "time": 1796017935028.8315
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Cupcakes.prefab.meta": {
-      "time": 1796017935027.8267
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Donuts.prefab.meta": {
-      "time": 1796017935020.309
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Gem.prefab.meta": {
-      "time": 1796017935029.839
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Spatula.prefab.meta": {
-      "time": 1796017935027.3264
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Spoon.prefab.meta": {
-      "time": 1796017935025.3262
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Waffles.prefab.meta": {
-      "time": 1796017935021.8152
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Whisk.prefab.meta": {
-      "time": 1796017935026.3257
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_02L.prefab": {
-      "time": 1796024464389.1052,
-      "uuid": "7b03ee15-44cd-43a7-9ce7-666160ded7ee"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_04L.prefab": {
-      "time": 1796024464389.6057,
-      "uuid": "6889778d-0643-475b-bd77-212a03f3cad9"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_01L.prefab": {
-      "time": 1796024464389.1052,
-      "uuid": "f21cd334-bf89-4b9d-a1ea-532431afe7d1"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_03L.prefab": {
-      "time": 1796024464389.6057,
-      "uuid": "0e1a0d64-8d49-4b6a-8eac-c1d4376c9b20"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\FlourScoop.prefab": {
-      "time": 1796024464392.1196,
-      "uuid": "a2b23ab7-89ed-48cb-8b44-5d605b1812dc"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-CoffeeGrinder.prefab": {
-      "time": 1796024724364.5012,
-      "uuid": "c15a8f74-b1a0-454a-af31-7ecfcfea3a95"
-    },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Brownies.prefab": {
-      "time": 1796024724362.9973,
+      "time": 1796198625783.6106,
       "uuid": "3bf47c4e-fb2c-4b2a-acdb-14787143a775"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-ChocolateBar.prefab": {
-      "time": 1796024724364.0007,
-      "uuid": "96d8197f-3bc1-402a-ad11-41227d84bb74"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Butter.prefab": {
-      "time": 1796024733793.7795,
-      "uuid": "71214fe8-f825-4fa9-ba51-ce5085dca1ed"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Cupcakes.prefab": {
-      "time": 1796024724364.5012,
-      "uuid": "2037763e-4c0b-4b67-97d9-a2751308c2bd"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Donuts.prefab": {
-      "time": 1796024724364.5012,
-      "uuid": "6a188d36-99c4-4f5e-a28a-93523b7e80ee"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Gem.prefab": {
-      "time": 1796024724366.0073,
-      "uuid": "3b4d4622-6a08-4965-a57c-2a130caf664c"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Spatula.prefab": {
-      "time": 1796024724366.0073,
-      "uuid": "6673b6d8-f11b-4f2c-8a3c-d0c573f7f114"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Spoon.prefab": {
-      "time": 1796024724366.0073,
-      "uuid": "37d756ab-f622-4209-b9a3-940589b02dd8"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Waffles.prefab": {
-      "time": 1796024724367.0105,
-      "uuid": "93118457-4aa8-41f8-9a11-ca95e9e0e6f2"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Whisk.prefab": {
-      "time": 1796024724367.5144,
-      "uuid": "043ddbf2-96df-43d5-8780-798be35d734b"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergePiece.ts.meta": {
       "time": 1796022455620.2476
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergePiece.ts": {
-      "time": 1796023089179.0696,
+      "time": 1796198592920.5515,
       "uuid": "82162ab0-3150-49ec-90d0-8d1ec788cddf"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Affogato.prefab.meta": {
-      "time": 1796022455636.3037
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\BakeryBasket.prefab.meta": {
-      "time": 1796022455631.248
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\BerryCakeSlice.prefab.meta": {
-      "time": 1796022455640.3108
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\BreakfastSandwich.prefab.meta": {
-      "time": 1796022455628.2473
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CelebrationCake.prefab.meta": {
-      "time": 1796022455641.31
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CherryDanish.prefab.meta": {
-      "time": 1796022455630.2473
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CinnamonCroissant.prefab.meta": {
-      "time": 1796022455629.2478
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CoffeeBeans.prefab.meta": {
-      "time": 1796022455632.066
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CoffeeFlight.prefab.meta": {
-      "time": 1796022455637.803
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Espresso.prefab.meta": {
-      "time": 1796022455633.2522
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\IcedMocha.prefab.meta": {
-      "time": 1796022455635.8003
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Latte.prefab.meta": {
-      "time": 1796022455633.7583
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\MixedBerries.prefab.meta": {
-      "time": 1796022455639.3115
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Strawberry.prefab.meta": {
-      "time": 1796022455637.803
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\StrawberryJam.prefab.meta": {
-      "time": 1796022455639.8142
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\BreakfastSandwich.prefab": {
-      "time": 1796024592413.141,
-      "uuid": "5b0ff35c-d812-477d-8e2b-41269186091c"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Affogato.prefab": {
-      "time": 1796024592412.1409,
-      "uuid": "8ce0563e-db5d-4299-9ef0-888f1e8cfe0f"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\BakeryBasket.prefab": {
-      "time": 1796024592412.641,
-      "uuid": "c1132303-7abd-41c6-92eb-3edb14e5d287"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CelebrationCake.prefab": {
-      "time": 1796024592413.641,
-      "uuid": "3171c332-5804-4142-8dcf-23761d673680"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\BerryCakeSlice.prefab": {
-      "time": 1796024592413.141,
-      "uuid": "ca4238e3-5f20-456c-a7e8-b7d15a6d8e7d"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CherryDanish.prefab": {
-      "time": 1796024592413.641,
-      "uuid": "c385036e-391a-4791-b9a6-35085ab72084"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CoffeeBeans.prefab": {
-      "time": 1796024592413.641,
-      "uuid": "208f8ef1-6ba0-42b1-b8c3-87ec776b904c"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CoffeeFlight.prefab": {
-      "time": 1796024592413.641,
-      "uuid": "c6ae3285-a243-4e08-aa07-62a87127459e"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CinnamonCroissant.prefab": {
-      "time": 1796024592413.641,
-      "uuid": "b50deae4-0d48-480b-8093-753901c8f681"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Espresso.prefab": {
-      "time": 1796024592414.6436,
-      "uuid": "64dbd54a-b156-42cc-9c8d-78f901998673"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\IcedMocha.prefab": {
-      "time": 1796024592415.1462,
-      "uuid": "62c315cb-50ee-4b54-bd1b-163f017555be"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Latte.prefab": {
-      "time": 1796024592415.1462,
-      "uuid": "32c9e939-9e4f-40a1-9bf9-8d7134f47350"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\StrawberryJam.prefab": {
-      "time": 1796024592416.1462,
-      "uuid": "c0f14cbd-7a50-442d-b0e7-c76da9ac200f"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Strawberry.prefab": {
-      "time": 1796024592416.1462,
-      "uuid": "8199cd49-ade3-4bb5-9d6a-810db19f6fbf"
-    },
-    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\MixedBerries.prefab": {
-      "time": 1796024592415.6465,
-      "uuid": "fb03b8a6-99af-4de4-9edc-17c283582196"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\chessboard.meta": {
       "time": 1796024816272.6472
@@ -5703,7 +5459,7 @@
       "time": 1796024827464.4233
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\chessboard\\BoardFramePreview.prefab": {
-      "time": 1796024997624.1504,
+      "time": 1796198625783.6106,
       "uuid": "0c2463a4-00cf-421d-adbb-ad57915a1923"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\spine.meta": {
@@ -6228,7 +5984,7 @@
       "time": 1796028147197.4382
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergeCustomerOrder.ts": {
-      "time": 1796031417280.465,
+      "time": 1796200170913.6973,
       "uuid": "00d5c371-5048-4e4e-bba8-69df37086675"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\customer.meta": {
@@ -6242,7 +5998,7 @@
       "time": 1796030068565.082
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\customer\\CustomerOrder.prefab": {
-      "time": 1796031181965.6155,
+      "time": 1796200171286.167,
       "uuid": "2534f5b9-12de-4746-9d46-71ed4f3ad055"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergeCustomerSpawner.ts.meta": {
@@ -6251,6 +6007,34 @@
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergeCustomerSpawner.ts": {
       "time": 1796031701285.393,
       "uuid": "02beed22-ac2d-4f25-a3aa-894c4f908f2a"
+    },
+    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\MergeGameStage.ts": {
+      "time": 1796177040181.3945,
+      "uuid": "697fc997-a4d6-478f-8074-6668ca7b897c"
+    },
+    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\MergeGameStage.ts.meta": {
+      "time": 1796177040182.4
+    },
+    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\image\\common\\CafeBackdrop.png": {
+      "time": 1796177040179.9111,
+      "uuid": "a960ad82-0307-4c2f-8020-816de619c986"
+    },
+    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\image\\common\\CafeBackdrop.png.meta": {
+      "time": 1796177040180.68
+    },
+    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergeBoardValidator.ts.meta": {
+      "time": 1796199974266.3223
+    },
+    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\CookMergeEcsValidator.ts.meta": {
+      "time": 1796199974267.8254
+    },
+    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergeBoardValidator.ts": {
+      "time": 1796199751511.2102,
+      "uuid": "2c542ee4-cf10-49f1-8452-f78e4ed7b553"
+    },
+    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\CookMergeEcsValidator.ts": {
+      "time": 1796199762309.1516,
+      "uuid": "49c0939e-6dfe-4420-9a87-694153eb5350"
     }
   },
   "missing": {
@@ -6380,9 +6164,9 @@
       "removeTime": 1796017384005
     },
     "ec209de3-5db5-4010-b0f6-ae488ec7acb0": {
-      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Cell-02.prefab",
-      "time": 1796017567263.6807,
-      "removeTime": 1796018004251
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\Cell-02.prefab",
+      "time": 1796019380231.8564,
+      "removeTime": 1796197071396
     },
     "1db2e99f-3fd9-4583-9630-98837857d6fc": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Cell-01.prefab",
@@ -6396,8 +6180,8 @@
     },
     "f21cd334-bf89-4b9d-a1ea-532431afe7d1": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_01L.prefab",
-      "time": 1796018185087.8997,
-      "removeTime": 1796018406070
+      "time": 1796197541663.4634,
+      "removeTime": 1796198738681
     },
     "ff86e41f-f740-42e9-896e-9e83fed2aff2": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_02D.prefab",
@@ -6406,8 +6190,8 @@
     },
     "7b03ee15-44cd-43a7-9ce7-666160ded7ee": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_02L.prefab",
-      "time": 1796018185087.8997,
-      "removeTime": 1796018406071
+      "time": 1796197541663.9934,
+      "removeTime": 1796198738681
     },
     "62785684-5820-425a-9fd6-07030de2417b": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_03D.prefab",
@@ -6416,8 +6200,8 @@
     },
     "0e1a0d64-8d49-4b6a-8eac-c1d4376c9b20": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_03L.prefab",
-      "time": 1796018185089.4116,
-      "removeTime": 1796018406071
+      "time": 1796197541662.368,
+      "removeTime": 1796198738681
     },
     "ccf1b0fd-c342-4a37-91f8-849ac9d9fc16": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_04D.prefab",
@@ -6426,8 +6210,8 @@
     },
     "6889778d-0643-475b-bd77-212a03f3cad9": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Box_04L.prefab",
-      "time": 1796018185089.9104,
-      "removeTime": 1796018406071
+      "time": 1796197541662.9353,
+      "removeTime": 1796198738681
     },
     "4def454c-4fc9-4364-bd6a-8b35c679d71d": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Brownies.prefab",
@@ -6466,8 +6250,8 @@
     },
     "a2b23ab7-89ed-48cb-8b44-5d605b1812dc": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\FlourScoop.prefab",
-      "time": 1796018185093.424,
-      "removeTime": 1796018406071
+      "time": 1796197541665.0957,
+      "removeTime": 1796198738681
     },
     "939a6679-1514-4a7e-8050-565cf80d8cf5": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Gem.prefab",
@@ -6481,13 +6265,13 @@
     },
     "71214fe8-f825-4fa9-ba51-ce5085dca1ed": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Butter.prefab",
-      "time": 1796017942229.8728,
-      "removeTime": 1796018406071
+      "time": 1796197541666.1594,
+      "removeTime": 1796198738681
     },
     "96d8197f-3bc1-402a-ad11-41227d84bb74": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-ChocolateBar.prefab",
-      "time": 1796017942230.872,
-      "removeTime": 1796018406071
+      "time": 1796197541666.6887,
+      "removeTime": 1796198738681
     },
     "e8efe828-a580-40fb-959d-e82a8f3b174e": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-ChocolateBits.prefab",
@@ -6496,43 +6280,43 @@
     },
     "c15a8f74-b1a0-454a-af31-7ecfcfea3a95": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-CoffeeGrinder.prefab",
-      "time": 1796017942231.8716,
-      "removeTime": 1796018406071
+      "time": 1796197541665.6082,
+      "removeTime": 1796198738681
     },
     "2037763e-4c0b-4b67-97d9-a2751308c2bd": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Cupcakes.prefab",
-      "time": 1796017942233.383,
-      "removeTime": 1796018406071
+      "time": 1796197541667.9204,
+      "removeTime": 1796198738681
     },
     "6a188d36-99c4-4f5e-a28a-93523b7e80ee": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Donuts.prefab",
-      "time": 1796017942233.383,
-      "removeTime": 1796018406071
+      "time": 1796197541667.9204,
+      "removeTime": 1796198738681
     },
     "3b4d4622-6a08-4965-a57c-2a130caf664c": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Gem.prefab",
-      "time": 1796017942234.3875,
-      "removeTime": 1796018406071
+      "time": 1796197541664.536,
+      "removeTime": 1796198738681
     },
     "6673b6d8-f11b-4f2c-8a3c-d0c573f7f114": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Spatula.prefab",
-      "time": 1796017942235.3936,
-      "removeTime": 1796018406071
+      "time": 1796197541666.6887,
+      "removeTime": 1796198738681
     },
     "37d756ab-f622-4209-b9a3-940589b02dd8": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Spoon.prefab",
-      "time": 1796017942235.3936,
-      "removeTime": 1796018406071
+      "time": 1796197541665.6082,
+      "removeTime": 1796198738681
     },
     "93118457-4aa8-41f8-9a11-ca95e9e0e6f2": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Waffles.prefab",
-      "time": 1796017942236.3997,
-      "removeTime": 1796018406071
+      "time": 1796197541667.4016,
+      "removeTime": 1796198738681
     },
     "043ddbf2-96df-43d5-8780-798be35d734b": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar-Whisk.prefab",
-      "time": 1796017942236.906,
-      "removeTime": 1796018406071
+      "time": 1796197541667.4016,
+      "removeTime": 1796198738681
     },
     "fcb8523b-cca7-4a8c-88b1-f7c2915fec4c": {
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Jar.prefab",
@@ -6558,6 +6342,101 @@
       "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Whisk.prefab",
       "time": 1796018185095.4236,
       "removeTime": 1796018406071
+    },
+    "7c6b79e8-39aa-5b0e-93c7-0d170dbfd6ad": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\AlloyLandscape.prefab",
+      "time": 1796024028506.3057,
+      "removeTime": 1796177256532
+    },
+    "a92f0ab7-83f8-54f7-82f7-91f96d66d78f": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\AlloyPortrait.prefab",
+      "time": 1796024028505.8047,
+      "removeTime": 1796177256533
+    },
+    "23c0ff55-f243-4179-8596-491fa1f3e596": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\image\\entry",
+      "time": 1796005194847.6384,
+      "removeTime": 1796177256532
+    },
+    "8ce0563e-db5d-4299-9ef0-888f1e8cfe0f": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Affogato.prefab",
+      "time": 1796024592412.1409,
+      "removeTime": 1796197600865
+    },
+    "4acee2d3-0bf9-4967-8626-ab9cde403090": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Bagel.prefab",
+      "time": 1796024592412.1409,
+      "removeTime": 1796197600865
+    },
+    "c1132303-7abd-41c6-92eb-3edb14e5d287": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\BakeryBasket.prefab",
+      "time": 1796024592412.641,
+      "removeTime": 1796197600865
+    },
+    "ca4238e3-5f20-456c-a7e8-b7d15a6d8e7d": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\BerryCakeSlice.prefab",
+      "time": 1796024592413.141,
+      "removeTime": 1796197600865
+    },
+    "5b0ff35c-d812-477d-8e2b-41269186091c": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\BreakfastSandwich.prefab",
+      "time": 1796024592413.141,
+      "removeTime": 1796197600866
+    },
+    "3171c332-5804-4142-8dcf-23761d673680": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CelebrationCake.prefab",
+      "time": 1796024592413.641,
+      "removeTime": 1796197600866
+    },
+    "c385036e-391a-4791-b9a6-35085ab72084": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CherryDanish.prefab",
+      "time": 1796024592413.641,
+      "removeTime": 1796197600866
+    },
+    "b50deae4-0d48-480b-8093-753901c8f681": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CinnamonCroissant.prefab",
+      "time": 1796024592413.641,
+      "removeTime": 1796197600866
+    },
+    "208f8ef1-6ba0-42b1-b8c3-87ec776b904c": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CoffeeBeans.prefab",
+      "time": 1796024592413.641,
+      "removeTime": 1796197600866
+    },
+    "c6ae3285-a243-4e08-aa07-62a87127459e": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\CoffeeFlight.prefab",
+      "time": 1796024592413.641,
+      "removeTime": 1796197600866
+    },
+    "64dbd54a-b156-42cc-9c8d-78f901998673": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Espresso.prefab",
+      "time": 1796024592414.6436,
+      "removeTime": 1796197600866
+    },
+    "62c315cb-50ee-4b54-bd1b-163f017555be": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\IcedMocha.prefab",
+      "time": 1796024592415.1462,
+      "removeTime": 1796197600866
+    },
+    "32c9e939-9e4f-40a1-9bf9-8d7134f47350": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Latte.prefab",
+      "time": 1796024592415.1462,
+      "removeTime": 1796197600866
+    },
+    "fb03b8a6-99af-4de4-9edc-17c283582196": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\MixedBerries.prefab",
+      "time": 1796024592415.6465,
+      "removeTime": 1796197600866
+    },
+    "8199cd49-ade3-4bb5-9d6a-810db19f6fbf": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\Strawberry.prefab",
+      "time": 1796024592416.1462,
+      "removeTime": 1796197600866
+    },
+    "c0f14cbd-7a50-442d-b0e7-c76da9ac200f": {
+      "path": "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\StrawberryJam.prefab",
+      "time": 1796024592416.1462,
+      "removeTime": 1796197600866
     }
   }
 }

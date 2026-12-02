@@ -385,12 +385,13 @@
     "__prefab": {
       "__id__": 18
     },
-    "family": 3,
-    "tier": 1,
-    "_id": ""
+    "_id": "",
+    "visual": {
+      "__id__": 8
+    }
   },
   {
     "__type__": "cc.CompPrefabInfo",
-    "fileId": "KZEDLdINQEIDn/jOR5Rxsw"
+    "fileId": "HfH8zF56thK5dNTSRFxalw"
   }
 ]

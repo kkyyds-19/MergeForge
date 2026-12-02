@@ -111,7 +111,9 @@
     "assetUuid": "0e1a0d64-8d49-4b6a-8eac-c1d4376c9b20",
     "animationUuid": "",
     "expandLevels": [
-      "0"
+      "0",
+      "0_0",
+      "0_0_0"
     ]
   },
   "ccf1b0fd-c342-4a37-91f8-849ac9d9fc16": {
@@ -312,6 +314,27 @@
   },
   "2534f5b9-12de-4746-9d46-71ed4f3ad055": {
     "assetUuid": "2534f5b9-12de-4746-9d46-71ed4f3ad055",
+    "animationUuid": "",
+    "expandLevels": [
+      "0"
+    ]
+  },
+  "c0f14cbd-7a50-442d-b0e7-c76da9ac200f": {
+    "assetUuid": "c0f14cbd-7a50-442d-b0e7-c76da9ac200f",
+    "animationUuid": "",
+    "expandLevels": [
+      "0"
+    ]
+  },
+  "043ddbf2-96df-43d5-8780-798be35d734b": {
+    "assetUuid": "043ddbf2-96df-43d5-8780-798be35d734b",
+    "animationUuid": "",
+    "expandLevels": [
+      "0"
+    ]
+  },
+  "3bf47c4e-fb2c-4b2a-acdb-14787143a775": {
+    "assetUuid": "3bf47c4e-fb2c-4b2a-acdb-14787143a775",
     "animationUuid": "",
     "expandLevels": [
       "0"

@@ -55,17 +55,15 @@ export class CookMergeCustomerOrder extends Component {
         }
     }
 
-    // 订阅棋盘订单变化和交付按钮触摸，并刷新订单卡。
+    // 订阅棋盘订单变化，并刷新订单卡。
     protected onEnable(): void {
         this.board?.on(CookMergeBoardGrid.ORDER_CHANGED, this.refresh, this);
-        this.deliverCheck?.on(Node.EventType.TOUCH_END, this.onDeliver, this);
         this.refresh();
     }
 
-    // 停用订单卡时解绑棋盘通知和按钮触摸。
+    // 停用订单卡时解绑棋盘订单通知。
     protected onDisable(): void {
         this.board?.off(CookMergeBoardGrid.ORDER_CHANGED, this.refresh, this);
-        this.deliverCheck?.off(Node.EventType.TOUCH_END, this.onDeliver, this);
     }
 
     // 初始化完成后刷新一次，兼容棋盘晚于订单节点加载。
@@ -73,9 +71,9 @@ export class CookMergeCustomerOrder extends Component {
         this.refresh();
     }
 
-    // 先锁住旧订单，再交给棋盘结算并通知顾客生成点。
-    private onDeliver(): void {
-        if (this.orderLocked) {
+    // 响应交付按钮点击，锁住旧订单并提交给棋盘结算。
+    public onDeliver(): void {
+        if (!this.enabledInHierarchy || this.orderLocked) {
             return;
         }
         this.setOrderLocked(true);

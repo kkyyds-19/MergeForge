@@ -1210,6 +1210,9 @@
       },
       {
         "__id__": 32
+      },
+      {
+        "__id__": 65
       }
     ],
     "_prefab": {
@@ -1513,5 +1516,40 @@
   {
     "__type__": "cc.CompPrefabInfo",
     "fileId": "FOXpCRLeGJYby1ueZ91Zvg"
+  },
+  {
+    "__type__": "cc.Button",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 30
+    },
+    "_enabled": true,
+    "__prefab": {
+      "__id__": 66
+    },
+    "clickEvents": [
+      {
+        "__id__": 67
+      }
+    ],
+    "_interactable": true,
+    "_transition": 0,
+    "_id": ""
+  },
+  {
+    "__type__": "cc.CompPrefabInfo",
+    "fileId": "bY3Vf2UurE6nPwn6acyPGQ"
+  },
+  {
+    "__type__": "cc.ClickEvent",
+    "target": {
+      "__id__": 1
+    },
+    "component": "",
+    "_componentId": "00d5cNxUEhOTruoad83CGZ1",
+    "handler": "onDeliver",
+    "customEventData": ""
   }
 ]
