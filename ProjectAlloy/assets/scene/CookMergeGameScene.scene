@@ -98,8 +98,8 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 341.5178571428571,
-      "y": 739.5,
+      "x": 375,
+      "y": 667,
       "z": 0
     },
     "_lrot": {
@@ -184,7 +184,7 @@
     "_priority": 0,
     "_fov": 45,
     "_fovAxis": 0,
-    "_orthoHeight": 739.5,
+    "_orthoHeight": 667,
     "_near": 0,
     "_far": 2000,
     "_color": {
@@ -660,7 +660,7 @@
   },
   {
     "__type__": "cc.Node",
-    "_name": "CustomerSpawn",
+    "_name": "OrderAreaMount",
     "_objFlags": 0,
     "__editorExtras__": {},
     "_parent": {
@@ -704,7 +704,7 @@
       "y": 0,
       "z": 0
     },
-    "_id": "jplm+yaI43ZA2FpZ7fyu/g"
+    "_id": "s1XSFKOXiAJ+9S1Jmp858Q"
   },
   {
     "__type__": "cc.UITransform",
@@ -726,10 +726,10 @@
       "x": 0.5,
       "y": 0.5
     },
-    "_id": "EKFdYgNVEoYDYdOH7sLRQQ"
+    "_id": "efEpVrfwHvFGO53db7jZIQ"
   },
   {
-    "__type__": "02bee0irC1PJaOqiUxPkI8q",
+    "__type__": "73bbaIGVltLlos/6Xy15F5Q",
     "_name": "",
     "_objFlags": 0,
     "__editorExtras__": {},
@@ -738,24 +738,14 @@
     },
     "_enabled": true,
     "__prefab": null,
-    "customerPrefab": {
-      "__uuid__": "2534f5b9-12de-4746-9d46-71ed4f3ad055",
+    "orderAreaPrefab": {
+      "__uuid__": "ceac57d9-c874-43bd-9ee6-78c1e9b80e6d",
       "__expectedType__": "cc.Prefab"
     },
     "board": {
       "__id__": 6
     },
-    "customerRoster": [
-      {
-        "__uuid__": "b6ec2636-85e3-4e61-b4f5-bbb62b0dffd4",
-        "__expectedType__": "sp.SkeletonData"
-      },
-      {
-        "__uuid__": "79be691e-bdc9-490d-9353-4de94d923449",
-        "__expectedType__": "sp.SkeletonData"
-      }
-    ],
-    "_id": "le95dFzl+keQqZaONlDAUw"
+    "_id": "cesTDlHJ9umU8hJ7NaFPwA"
   },
   {
     "__type__": "cc.UITransform",
@@ -769,8 +759,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 683.0357142857142,
-      "height": 1479
+      "width": 750,
+      "height": 1334
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",

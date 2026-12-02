@@ -26,7 +26,7 @@
       "time": 1796005195174.831
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script": {
-      "time": 1796199974263.8115,
+      "time": 1796208029179.558,
       "uuid": "a448181d-d3bf-4f4a-ad35-f1c098666919"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\AlloyArt.ts": {
@@ -38,7 +38,7 @@
       "uuid": "b938d922-fc48-4d55-b724-4f0e1ae83204"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\AlloyGameState.ts": {
-      "time": 1796197265375.5962,
+      "time": 1796206086096.81,
       "uuid": "7feca748-f8a8-4add-add1-8fc29134bdfe"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\AlloySdkAdapter.ts": {
@@ -4325,7 +4325,7 @@
       "time": 1796005195173.8542
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\scene\\CookMergeGameScene.scene": {
-      "time": 1796031768443.4414,
+      "time": 1796208740369.6738,
       "uuid": "8e3db1c1-d227-44f0-81dd-8545344c0345"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\Adapt.meta": {
@@ -4388,35 +4388,35 @@
       "time": 1796005195181.2444
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyBoardSystem.ts": {
-      "time": 1796199364980.8943,
+      "time": 1796206086443.8682,
       "uuid": "9a9057b6-88c6-4584-bde4-690489f68f16"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyEnergySystem.ts.meta": {
       "time": 1796005195181.2444
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyEnergySystem.ts": {
-      "time": 1796199364982.3967,
+      "time": 1796206086444.8523,
       "uuid": "1de66baf-c759-4f7f-9479-6e8bc975f4cd"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyOrderSystem.ts.meta": {
       "time": 1796005195182.254
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyOrderSystem.ts": {
-      "time": 1796199386167.5308,
+      "time": 1796207598420.3662,
       "uuid": "c1936d67-20c3-45b7-b9f2-45a445877d04"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloySupplySystem.ts.meta": {
       "time": 1796005195183.2334
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloySupplySystem.ts": {
-      "time": 1796199386168.5144,
+      "time": 1796206086444.8523,
       "uuid": "56a8ad4f-26b3-448e-974e-25e6d23000a2"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyWorld.ts.meta": {
       "time": 1796005195183.2334
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\AlloyWorld.ts": {
-      "time": 1796199762310.1243,
+      "time": 1796206045387.925,
       "uuid": "6a7f45ce-5e3a-4451-8aec-d3e1d86f3c87"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\image\\board.meta": {
@@ -5298,7 +5298,7 @@
       "time": 1796017549041.1067
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergeBoardGrid.ts": {
-      "time": 1796199751509.7063,
+      "time": 1796207598421.8696,
       "uuid": "56114754-0a21-436b-a6f2-331192d88afd"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem.meta": {
@@ -5319,7 +5319,7 @@
       "uuid": "893a0d8f-d010-4e75-8ca7-204163f285d1"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\MergeItem\\MiniOven.prefab": {
-      "time": 1796198772432.8145,
+      "time": 1796207112408.7942,
       "uuid": "de25beed-879e-4360-b43d-c7f11c766b2c"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\Cell-01.prefab.meta": {
@@ -5984,28 +5984,28 @@
       "time": 1796028147197.4382
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergeCustomerOrder.ts": {
-      "time": 1796200170913.6973,
+      "time": 1796208922766.0552,
       "uuid": "00d5c371-5048-4e4e-bba8-69df37086675"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\customer.meta": {
       "time": 1796030068563.584
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\customer": {
-      "time": 1796030068565.082,
+      "time": 1796206771482.8833,
       "uuid": "ebb867df-c369-4332-a0cf-6fffa92f286a"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\customer\\CustomerOrder.prefab.meta": {
       "time": 1796030068565.082
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\customer\\CustomerOrder.prefab": {
-      "time": 1796200171286.167,
+      "time": 1796209002178.917,
       "uuid": "2534f5b9-12de-4746-9d46-71ed4f3ad055"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergeCustomerSpawner.ts.meta": {
       "time": 1796030548729.3955
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergeCustomerSpawner.ts": {
-      "time": 1796031701285.393,
+      "time": 1796208922766.5554,
       "uuid": "02beed22-ac2d-4f25-a3aa-894c4f908f2a"
     },
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\MergeGameStage.ts": {
@@ -6035,6 +6035,20 @@
     "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\ecs\\CookMergeEcsValidator.ts": {
       "time": 1796199762309.1516,
       "uuid": "49c0939e-6dfe-4420-9a87-694153eb5350"
+    },
+    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\customer\\CookMergeCustomerSpawner.prefab.meta": {
+      "time": 1796206739839.6873
+    },
+    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\resources\\prefab\\customer\\CookMergeCustomerSpawner.prefab": {
+      "time": 1796208969082.6248,
+      "uuid": "ceac57d9-c874-43bd-9ee6-78c1e9b80e6d"
+    },
+    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergeOrderAreaLauncher.ts.meta": {
+      "time": 1796208004795.7275
+    },
+    "D:\\fork\\MergeForge\\ProjectAlloy\\assets\\script\\CookMergeOrderAreaLauncher.ts": {
+      "time": 1796207994396.9348,
+      "uuid": "73bba206-565b-4b96-8b3f-e97cb5e45e50"
     }
   },
   "missing": {

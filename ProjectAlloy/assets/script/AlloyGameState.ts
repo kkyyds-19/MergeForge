@@ -1,26 +1,19 @@
 import {
-    ALLOY_CHAPTERS, ALLOY_FAMILIES, ALLOY_FREE_PLAY_ORDER_COUNT,
+    ALLOY_CHAPTERS, ALLOY_FREE_PLAY_ORDER_COUNT,
     ALLOY_GENERATOR_LEVELS, ALLOY_ITEMS, ALLOY_SUPPLY_ROUTES,
 } from './AlloyCampaign';
-import type { AlloyFamily, AlloyItem, AlloyOrder, AlloySupplyRoute } from './AlloyCampaign';
-import * as AlloyBoardSystem from './ecs/AlloyBoardSystem';
+import type { AlloyItem, AlloyOrder, AlloySupplyRoute } from './AlloyCampaign';
 import type { AlloyDropResult } from './ecs/AlloyBoardSystem';
-import * as AlloyEnergySystem from './ecs/AlloyEnergySystem';
 import { ENERGY_CAPACITY, ENERGY_INTERVAL_MS } from './ecs/AlloyEnergySystem';
-import * as AlloyOrderSystem from './ecs/AlloyOrderSystem';
-import * as AlloySupplySystem from './ecs/AlloySupplySystem';
 import { AlloyWorld, BOARD_COLUMNS, BOARD_ROWS } from './ecs/AlloyWorld';
 import type { AlloyTutorialStep } from './ecs/AlloyWorld';
 
-export type { AlloyFamily, AlloyItem, AlloyOrder, AlloySupplyRoute } from './AlloyCampaign';
-export { ALLOY_ITEMS, getAlloyItemName } from './AlloyCampaign';
-export type { AlloyDropResult } from './ecs/AlloyBoardSystem';
-export { ENERGY_CAPACITY, ENERGY_INTERVAL_MS } from './ecs/AlloyEnergySystem';
-export { BOARD_COLUMNS, BOARD_ROWS } from './ecs/AlloyWorld';
+export type { AlloyItem, AlloySupplyRoute } from './AlloyCampaign';
+export { getAlloyItemName } from './AlloyCampaign';
+export { ENERGY_CAPACITY } from './ecs/AlloyEnergySystem';
 export type { AlloyTutorialStep } from './ecs/AlloyWorld';
-export const MAX_ITEM_TIER = Math.max(...ALLOY_FAMILIES.map((family) => ALLOY_ITEMS[family].length));
 
-export interface AlloyProgressSnapshot {
+interface AlloyProgressSnapshot {
     readonly version: 2;
     readonly cells: readonly (AlloyItem | null)[];
     readonly generatedCount: number;
@@ -35,7 +28,7 @@ export interface AlloyProgressSnapshot {
     readonly tutorial: AlloyTutorialStep;
 }
 
-export const ORDERS_PER_ROUND = ALLOY_CHAPTERS[0].orders.length;
+const ORDERS_PER_ROUND = ALLOY_CHAPTERS[0].orders.length;
 
 const FIRST_ITEM_CELL = Math.floor(BOARD_ROWS / 2) * BOARD_COLUMNS + Math.floor(BOARD_COLUMNS / 2) - 1;
 
@@ -57,6 +50,7 @@ function isSavedCell(value: unknown): value is AlloyItem | null {
         && isProgressCount(tier) && tier >= 1 && tier <= ALLOY_ITEMS[family].length;
 }
 
+// 为主游戏界面和进度存档提供单局操作入口，内部使用该局的 ECS 世界。
 export class AlloyGameState {
     private readonly world = new AlloyWorld();
 
@@ -118,7 +112,7 @@ export class AlloyGameState {
             const completedStoryOrders = ALLOY_CHAPTERS.slice(0, roundNumber - 1)
                 .reduce((sum, chapter) => sum + chapter.orders.length, 0);
             const completedFreeRounds = Math.max(0, roundNumber - ALLOY_CHAPTERS.length - 1);
-            if (roundOrderCount > AlloyOrderSystem.getRoundOrderTotal(roundNumber)
+            if (roundOrderCount > world.orders.getRoundOrderTotal(roundNumber)
                 || completedStoryOrders + completedFreeRounds * ALLOY_FREE_PLAY_ORDER_COUNT + roundOrderCount > fulfilledOrders) {
                 return null;
             }
@@ -178,47 +172,42 @@ export class AlloyGameState {
 
     // 返回本轮需要完成的订单数。
     public get roundOrderTotal(): number {
-        return AlloyOrderSystem.getRoundOrderTotal(this.roundNumber);
+        return this.world.orders.getRoundOrderTotal(this.roundNumber);
     }
 
     // 读取订单系统生成的当前关卡标题。
     public get roundTitle(): string {
-        return AlloyOrderSystem.getRoundTitle(this.world);
+        return this.world.orders.getRoundTitle();
     }
 
     // 读取结算页面需要显示的下一站名称。
     public get nextRoundName(): string {
-        return AlloyOrderSystem.getNextRoundName(this.world);
+        return this.world.orders.getNextRoundName();
     }
 
     // 读取剧情是否已经通关。
     public get campaignComplete(): boolean {
-        return AlloyOrderSystem.isCampaignComplete(this.world);
+        return this.world.orders.isCampaignComplete();
     }
 
     // 读取当前轮次是否正在等待结算。
     public get roundComplete(): boolean {
-        return AlloyOrderSystem.isRoundComplete(this.world);
+        return this.world.orders.isRoundComplete();
     }
 
     // 让订单系统从已结算的轮次推进到下一轮。
     public continueRound(): boolean {
-        return AlloyOrderSystem.continueRound(this.world);
+        return this.world.orders.continueRound();
     }
 
     // 获取当前订单，供界面展示交付要求。
     public get order(): AlloyOrder {
-        return AlloyOrderSystem.getOrder(this.world);
-    }
-
-    // 获取下一次补货使用的道具系列。
-    public get nextFamily(): AlloyFamily {
-        return AlloySupplySystem.getNextFamily(this.world);
+        return this.world.orders.getOrder();
     }
 
     // 获取下一件补货道具的系列和阶数。
     public get nextItem(): AlloyItem {
-        return AlloySupplySystem.getNextItem(this.world);
+        return this.world.supply.getNextItem();
     }
 
     // 返回生成器组件中当前的补货台等级。
@@ -233,27 +222,27 @@ export class AlloyGameState {
 
     // 返回下一次升级费用，满级时返回空值。
     public get nextUpgradeCost(): number | null {
-        return AlloySupplySystem.getNextUpgrade(this.world)?.cost ?? null;
+        return this.world.supply.getNextUpgrade()?.cost ?? null;
     }
 
     // 返回开放下一次升级所需的关卡。
     public get nextUpgradeChapter(): number | null {
-        return AlloySupplySystem.getNextUpgrade(this.world)?.chapter ?? null;
+        return this.world.supply.getNextUpgrade()?.chapter ?? null;
     }
 
     // 判断下一次补货台升级是否已开放。
     public get generatorUpgradeUnlocked(): boolean {
-        return AlloySupplySystem.isUpgradeUnlocked(this.world);
+        return this.world.supply.isUpgradeUnlocked();
     }
 
     // 提交升级操作并返回新的补货台等级。
     public upgradeGenerator(): number | null {
-        return AlloySupplySystem.upgradeGenerator(this.world);
+        return this.world.supply.upgradeGenerator();
     }
 
     // 判断当前关卡是否开放定向补货。
     public get canSelectSupplyRoute(): boolean {
-        return AlloySupplySystem.canSelectSupplyRoute(this.world);
+        return this.world.supply.canSelectSupplyRoute();
     }
 
     // 返回生成器组件中选定的补货线路。
@@ -263,7 +252,7 @@ export class AlloyGameState {
 
     // 提交换线操作并返回新线路。
     public cycleSupplyRoute(): AlloySupplyRoute | null {
-        return AlloySupplySystem.cycleSupplyRoute(this.world);
+        return this.world.supply.cycleSupplyRoute();
     }
 
     // 返回教程组件中当前的新手引导步骤。
@@ -273,51 +262,51 @@ export class AlloyGameState {
 
     // 让体力系统补发当前时刻已经到期的体力。
     public recoverEnergy(nowMs: number): void {
-        AlloyEnergySystem.recoverEnergy(this.world, nowMs);
+        this.world.energy.recoverEnergy(nowMs);
     }
 
     // 查询距离下一次体力恢复还剩几秒。
     public secondsUntilEnergy(nowMs: number): number {
-        return AlloyEnergySystem.secondsUntilEnergy(this.world, nowMs);
+        return this.world.energy.secondsUntilEnergy(nowMs);
     }
 
     // 提交补货操作并返回落点或补货失败原因。
     public generate(nowMs: number): number | 'noEnergy' | 'full' | 'roundComplete' {
-        return AlloySupplySystem.generate(this.world, nowMs);
+        return this.world.supply.generate(nowMs);
     }
 
     // 提交一次拖拽落格，返回棋盘系统处理结果。
     public drop(from: number, to: number): AlloyDropResult {
-        return AlloyBoardSystem.drop(this.world, from, to);
+        return this.world.board.drop(from, to);
     }
 
     // 查询两个棋盘格中的道具是否可以合成。
     public canMerge(from: number, to: number): boolean {
-        return AlloyBoardSystem.canMerge(this.world, from, to);
+        return this.world.board.canMerge(from, to);
     }
 
     // 查询首件订单道具所在的格子，供引导高亮使用。
     public getOrderCell(): number {
-        return AlloyOrderSystem.getOrderCell(this.world);
+        return this.world.orders.getOrderCell();
     }
 
     // 查询棋盘是否备齐当前订单需要的物品。
     public canDeliver(): boolean {
-        return AlloyOrderSystem.canDeliver(this.world);
+        return this.world.orders.canDeliver();
     }
 
     // 提交订单并返回成功交付的订单内容。
     public deliver(nowMs: number): AlloyOrder | null {
-        return AlloyOrderSystem.deliver(this.world, nowMs);
+        return this.world.orders.deliver(nowMs);
     }
 
     // 查询指定格子是否满足回收条件。
     public canRecycle(cell: number): boolean {
-        return AlloyBoardSystem.canRecycle(this.world, cell);
+        return this.world.board.canRecycle(cell);
     }
 
     // 提交指定格子的回收操作。
     public recycle(cell: number): boolean {
-        return AlloyBoardSystem.recycle(this.world, cell);
+        return this.world.board.recycle(cell);
     }
 }

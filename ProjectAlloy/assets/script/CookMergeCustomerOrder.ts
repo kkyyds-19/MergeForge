@@ -1,6 +1,6 @@
 import { _decorator, Component, Label, Node, sp, Sprite, SpriteAtlas } from 'cc';
 import { ALLOY_ITEM_FRAMES } from './AlloyArt';
-import type { AlloyItem } from './AlloyCampaign';
+import type { AlloyItem, AlloyOrder } from './AlloyCampaign';
 import { CookMergeBoardGrid } from './CookMergeBoardGrid';
 import { ORDER_STAMP_REWARD } from './ecs/AlloyOrderSystem';
 
@@ -43,32 +43,39 @@ export class CookMergeCustomerOrder extends Component {
 
     private orderLocked = false;
 
-    // 锁住交付和刷新，保留正在移动的订单卡与道具图标。
-    public setOrderLocked(locked: boolean): void {
-        this.orderLocked = locked;
-        if (locked) {
-            if (this.deliverCheck) {
-                this.deliverCheck.active = false;
-            }
-        } else {
-            this.refresh();
+    // 在订单卡显示前绑定棋盘，并一次性绘制本单的图标和奖励。
+    public prepareOrder(board: Node, order: AlloyOrder, locked: boolean): void {
+        this.board = board;
+        if (this.customerLabel) {
+            this.customerLabel.node.active = false;
         }
+        if (this.rewardBadge) {
+            this.rewardBadge.active = true;
+        }
+        if (this.detailLabel) {
+            this.detailLabel.string = String(ORDER_STAMP_REWARD);
+        }
+        this.itemIcon?.node.setPosition(order.extraItem ? -DOUBLE_ORDER_ICON_OFFSET : 0, 0, 0);
+        this.paintIcon(this.itemIcon, order.item);
+        this.paintIcon(this.extraItemIcon, order.extraItem);
+        this.setOrderLocked(locked);
     }
 
-    // 订阅棋盘订单变化，并刷新订单卡。
+    // 锁住或解锁交付按钮，保持订单内容和图标不变。
+    public setOrderLocked(locked: boolean): void {
+        this.orderLocked = locked;
+        this.refreshDelivery();
+    }
+
+    // 订阅棋盘状态变化，只刷新交付按钮。
     protected onEnable(): void {
-        this.board?.on(CookMergeBoardGrid.ORDER_CHANGED, this.refresh, this);
-        this.refresh();
+        this.board?.on(CookMergeBoardGrid.ORDER_CHANGED, this.refreshDelivery, this);
+        this.refreshDelivery();
     }
 
     // 停用订单卡时解绑棋盘订单通知。
     protected onDisable(): void {
-        this.board?.off(CookMergeBoardGrid.ORDER_CHANGED, this.refresh, this);
-    }
-
-    // 初始化完成后刷新一次，兼容棋盘晚于订单节点加载。
-    protected start(): void {
-        this.refresh();
+        this.board?.off(CookMergeBoardGrid.ORDER_CHANGED, this.refreshDelivery, this);
     }
 
     // 响应交付按钮点击，锁住旧订单并提交给棋盘结算。
@@ -84,28 +91,11 @@ export class CookMergeCustomerOrder extends Component {
         }
     }
 
-    // 仅在可交付状态刷新图标与奖励，避免将下一单刷进正在退场的旧卡。
-    private refresh(): void {
-        if (this.orderLocked) {
-            return;
-        }
-        const board = this.board?.getComponent(CookMergeBoardGrid);
-        const order = board?.getCustomerOrder();
-        if (this.customerLabel) {
-            this.customerLabel.string = '订单已完成';
-            this.customerLabel.node.active = !!board && !order;
-        }
-        if (this.rewardBadge) {
-            this.rewardBadge.active = !!order;
-        }
-        if (this.detailLabel) {
-            this.detailLabel.string = order ? String(ORDER_STAMP_REWARD) : '';
-        }
-        this.itemIcon?.node.setPosition(order?.extraItem ? -DOUBLE_ORDER_ICON_OFFSET : 0, 0, 0);
-        this.paintIcon(this.itemIcon, order?.item);
-        this.paintIcon(this.extraItemIcon, order?.extraItem);
+    // 根据锁定状态和棋盘上的物品更新对勾显示。
+    private refreshDelivery(): void {
         if (this.deliverCheck) {
-            this.deliverCheck.active = board?.canDeliverCustomerOrder() ?? false;
+            this.deliverCheck.active = !this.orderLocked
+                && (this.board?.getComponent(CookMergeBoardGrid)?.canDeliverCustomerOrder() ?? false);
         }
     }
 

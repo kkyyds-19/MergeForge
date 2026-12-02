@@ -1,4 +1,8 @@
 import type { AlloyItem, AlloySupplyRoute } from '../AlloyCampaign';
+import { AlloyBoardSystem } from './AlloyBoardSystem';
+import { AlloyOrderSystem } from './AlloyOrderSystem';
+import { AlloyEnergySystem } from './AlloyEnergySystem';
+import { AlloySupplySystem } from './AlloySupplySystem';
 import { CookMergeEcsValidator } from './CookMergeEcsValidator';
 
 export const BOARD_COLUMNS = 5;
@@ -39,7 +43,13 @@ interface AlloyEntity {
 
 type AlloyWith<K extends keyof AlloyEntity> = AlloyEntity & Required<Pick<AlloyEntity, K>>;
 
+// 保存单局 ECS 实体，并持有操作该局的玩法系统。
 export class AlloyWorld {
+    public readonly energy = new AlloyEnergySystem(this);
+    public readonly orders = new AlloyOrderSystem(this);
+    public readonly supply = new AlloySupplySystem(this);
+    public readonly board = new AlloyBoardSystem(this);
+
     private readonly cells: AlloyWith<'cell'>[];
 
     public readonly session: AlloyWith<'energy' | 'generator' | 'progress' | 'tutorial'> = {

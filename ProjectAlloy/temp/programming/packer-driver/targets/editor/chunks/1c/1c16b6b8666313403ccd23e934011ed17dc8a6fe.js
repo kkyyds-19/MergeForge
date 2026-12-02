@@ -1,7 +1,7 @@
-System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__unresolved_3", "__unresolved_4", "__unresolved_5", "__unresolved_6", "__unresolved_7", "__unresolved_8", "__unresolved_9", "__unresolved_10"], function (_export, _context) {
+System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__unresolved_3", "__unresolved_4", "__unresolved_5"], function (_export, _context) {
   "use strict";
 
-  var _reporterNs, _cclegacy, ALLOY_CHAPTERS, ALLOY_FAMILIES, ALLOY_FREE_PLAY_ORDER_COUNT, ALLOY_GENERATOR_LEVELS, ALLOY_ITEMS, ALLOY_SUPPLY_ROUTES, AlloyBoardSystem, AlloyEnergySystem, ENERGY_CAPACITY, ENERGY_INTERVAL_MS, AlloyOrderSystem, AlloySupplySystem, AlloyWorld, BOARD_COLUMNS, BOARD_ROWS, AlloyGameState, _crd, MAX_ITEM_TIER, ORDERS_PER_ROUND, FIRST_ITEM_CELL;
+  var _reporterNs, _cclegacy, ALLOY_CHAPTERS, ALLOY_FREE_PLAY_ORDER_COUNT, ALLOY_GENERATOR_LEVELS, ALLOY_ITEMS, ALLOY_SUPPLY_ROUTES, ENERGY_CAPACITY, ENERGY_INTERVAL_MS, AlloyWorld, BOARD_COLUMNS, BOARD_ROWS, AlloyGameState, _crd, ORDERS_PER_ROUND, FIRST_ITEM_CELL;
 
   // 判断存档里的数字能否安全地作为非负整数计数。
   function isProgressCount(value) {
@@ -25,14 +25,11 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
     return (family === 'copper' || family === 'quartz' || family === 'berry') && isProgressCount(tier) && tier >= 1 && tier <= (_crd && ALLOY_ITEMS === void 0 ? (_reportPossibleCrUseOfALLOY_ITEMS({
       error: Error()
     }), ALLOY_ITEMS) : ALLOY_ITEMS)[family].length;
-  }
+  } // 为主游戏界面和进度存档提供单局操作入口，内部使用该局的 ECS 世界。
+
 
   function _reportPossibleCrUseOfALLOY_CHAPTERS(extras) {
     _reporterNs.report("ALLOY_CHAPTERS", "./AlloyCampaign", _context.meta, extras);
-  }
-
-  function _reportPossibleCrUseOfALLOY_FAMILIES(extras) {
-    _reporterNs.report("ALLOY_FAMILIES", "./AlloyCampaign", _context.meta, extras);
   }
 
   function _reportPossibleCrUseOfALLOY_FREE_PLAY_ORDER_COUNT(extras) {
@@ -49,10 +46,6 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
 
   function _reportPossibleCrUseOfALLOY_SUPPLY_ROUTES(extras) {
     _reporterNs.report("ALLOY_SUPPLY_ROUTES", "./AlloyCampaign", _context.meta, extras);
-  }
-
-  function _reportPossibleCrUseOfAlloyFamily(extras) {
-    _reporterNs.report("AlloyFamily", "./AlloyCampaign", _context.meta, extras);
   }
 
   function _reportPossibleCrUseOfAlloyItem(extras) {
@@ -104,57 +97,30 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
       _cclegacy = _cc.cclegacy;
     }, function (_unresolved_2) {
       ALLOY_CHAPTERS = _unresolved_2.ALLOY_CHAPTERS;
-      ALLOY_FAMILIES = _unresolved_2.ALLOY_FAMILIES;
       ALLOY_FREE_PLAY_ORDER_COUNT = _unresolved_2.ALLOY_FREE_PLAY_ORDER_COUNT;
       ALLOY_GENERATOR_LEVELS = _unresolved_2.ALLOY_GENERATOR_LEVELS;
       ALLOY_ITEMS = _unresolved_2.ALLOY_ITEMS;
       ALLOY_SUPPLY_ROUTES = _unresolved_2.ALLOY_SUPPLY_ROUTES;
     }, function (_unresolved_3) {
-      AlloyBoardSystem = _unresolved_3;
+      ENERGY_CAPACITY = _unresolved_3.ENERGY_CAPACITY;
+      ENERGY_INTERVAL_MS = _unresolved_3.ENERGY_INTERVAL_MS;
     }, function (_unresolved_4) {
-      AlloyEnergySystem = _unresolved_4;
+      AlloyWorld = _unresolved_4.AlloyWorld;
+      BOARD_COLUMNS = _unresolved_4.BOARD_COLUMNS;
+      BOARD_ROWS = _unresolved_4.BOARD_ROWS;
     }, function (_unresolved_5) {
-      ENERGY_CAPACITY = _unresolved_5.ENERGY_CAPACITY;
-      ENERGY_INTERVAL_MS = _unresolved_5.ENERGY_INTERVAL_MS;
+      _export("getAlloyItemName", _unresolved_5.getAlloyItemName);
     }, function (_unresolved_6) {
-      AlloyOrderSystem = _unresolved_6;
-    }, function (_unresolved_7) {
-      AlloySupplySystem = _unresolved_7;
-    }, function (_unresolved_8) {
-      AlloyWorld = _unresolved_8.AlloyWorld;
-      BOARD_COLUMNS = _unresolved_8.BOARD_COLUMNS;
-      BOARD_ROWS = _unresolved_8.BOARD_ROWS;
-    }, function (_unresolved_9) {
-      _export({
-        ALLOY_ITEMS: _unresolved_9.ALLOY_ITEMS,
-        getAlloyItemName: _unresolved_9.getAlloyItemName
-      });
-    }, function (_unresolved_10) {
-      _export({
-        ENERGY_CAPACITY: _unresolved_10.ENERGY_CAPACITY,
-        ENERGY_INTERVAL_MS: _unresolved_10.ENERGY_INTERVAL_MS
-      });
-    }, function (_unresolved_11) {
-      _export({
-        BOARD_COLUMNS: _unresolved_11.BOARD_COLUMNS,
-        BOARD_ROWS: _unresolved_11.BOARD_ROWS
-      });
+      _export("ENERGY_CAPACITY", _unresolved_6.ENERGY_CAPACITY);
     }],
     execute: function () {
       _crd = true;
 
       _cclegacy._RF.push({}, "7fecadI+KhK3a3Rj8KRNL3+", "AlloyGameState", undefined);
 
-      _export("MAX_ITEM_TIER", MAX_ITEM_TIER = Math.max(...(_crd && ALLOY_FAMILIES === void 0 ? (_reportPossibleCrUseOfALLOY_FAMILIES({
+      ORDERS_PER_ROUND = (_crd && ALLOY_CHAPTERS === void 0 ? (_reportPossibleCrUseOfALLOY_CHAPTERS({
         error: Error()
-      }), ALLOY_FAMILIES) : ALLOY_FAMILIES).map(family => (_crd && ALLOY_ITEMS === void 0 ? (_reportPossibleCrUseOfALLOY_ITEMS({
-        error: Error()
-      }), ALLOY_ITEMS) : ALLOY_ITEMS)[family].length)));
-
-      _export("ORDERS_PER_ROUND", ORDERS_PER_ROUND = (_crd && ALLOY_CHAPTERS === void 0 ? (_reportPossibleCrUseOfALLOY_CHAPTERS({
-        error: Error()
-      }), ALLOY_CHAPTERS) : ALLOY_CHAPTERS)[0].orders.length);
-
+      }), ALLOY_CHAPTERS) : ALLOY_CHAPTERS)[0].orders.length;
       FIRST_ITEM_CELL = Math.floor((_crd && BOARD_ROWS === void 0 ? (_reportPossibleCrUseOfBOARD_ROWS({
         error: Error()
       }), BOARD_ROWS) : BOARD_ROWS) / 2) * (_crd && BOARD_COLUMNS === void 0 ? (_reportPossibleCrUseOfBOARD_COLUMNS({
@@ -267,7 +233,7 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
               error: Error()
             }), ALLOY_CHAPTERS) : ALLOY_CHAPTERS).length - 1);
 
-            if (roundOrderCount > AlloyOrderSystem.getRoundOrderTotal(roundNumber) || completedStoryOrders + completedFreeRounds * (_crd && ALLOY_FREE_PLAY_ORDER_COUNT === void 0 ? (_reportPossibleCrUseOfALLOY_FREE_PLAY_ORDER_COUNT({
+            if (roundOrderCount > world.orders.getRoundOrderTotal(roundNumber) || completedStoryOrders + completedFreeRounds * (_crd && ALLOY_FREE_PLAY_ORDER_COUNT === void 0 ? (_reportPossibleCrUseOfALLOY_FREE_PLAY_ORDER_COUNT({
               error: Error()
             }), ALLOY_FREE_PLAY_ORDER_COUNT) : ALLOY_FREE_PLAY_ORDER_COUNT) + roundOrderCount > fulfilledOrders) {
               return null;
@@ -336,47 +302,42 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
 
 
         get roundOrderTotal() {
-          return AlloyOrderSystem.getRoundOrderTotal(this.roundNumber);
+          return this.world.orders.getRoundOrderTotal(this.roundNumber);
         } // 读取订单系统生成的当前关卡标题。
 
 
         get roundTitle() {
-          return AlloyOrderSystem.getRoundTitle(this.world);
+          return this.world.orders.getRoundTitle();
         } // 读取结算页面需要显示的下一站名称。
 
 
         get nextRoundName() {
-          return AlloyOrderSystem.getNextRoundName(this.world);
+          return this.world.orders.getNextRoundName();
         } // 读取剧情是否已经通关。
 
 
         get campaignComplete() {
-          return AlloyOrderSystem.isCampaignComplete(this.world);
+          return this.world.orders.isCampaignComplete();
         } // 读取当前轮次是否正在等待结算。
 
 
         get roundComplete() {
-          return AlloyOrderSystem.isRoundComplete(this.world);
+          return this.world.orders.isRoundComplete();
         } // 让订单系统从已结算的轮次推进到下一轮。
 
 
         continueRound() {
-          return AlloyOrderSystem.continueRound(this.world);
+          return this.world.orders.continueRound();
         } // 获取当前订单，供界面展示交付要求。
 
 
         get order() {
-          return AlloyOrderSystem.getOrder(this.world);
-        } // 获取下一次补货使用的道具系列。
-
-
-        get nextFamily() {
-          return AlloySupplySystem.getNextFamily(this.world);
+          return this.world.orders.getOrder();
         } // 获取下一件补货道具的系列和阶数。
 
 
         get nextItem() {
-          return AlloySupplySystem.getNextItem(this.world);
+          return this.world.supply.getNextItem();
         } // 返回生成器组件中当前的补货台等级。
 
 
@@ -391,31 +352,31 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
 
 
         get nextUpgradeCost() {
-          var _AlloySupplySystem$ge, _AlloySupplySystem$ge2;
+          var _this$world$supply$ge, _this$world$supply$ge2;
 
-          return (_AlloySupplySystem$ge = (_AlloySupplySystem$ge2 = AlloySupplySystem.getNextUpgrade(this.world)) == null ? void 0 : _AlloySupplySystem$ge2.cost) != null ? _AlloySupplySystem$ge : null;
+          return (_this$world$supply$ge = (_this$world$supply$ge2 = this.world.supply.getNextUpgrade()) == null ? void 0 : _this$world$supply$ge2.cost) != null ? _this$world$supply$ge : null;
         } // 返回开放下一次升级所需的关卡。
 
 
         get nextUpgradeChapter() {
-          var _AlloySupplySystem$ge3, _AlloySupplySystem$ge4;
+          var _this$world$supply$ge3, _this$world$supply$ge4;
 
-          return (_AlloySupplySystem$ge3 = (_AlloySupplySystem$ge4 = AlloySupplySystem.getNextUpgrade(this.world)) == null ? void 0 : _AlloySupplySystem$ge4.chapter) != null ? _AlloySupplySystem$ge3 : null;
+          return (_this$world$supply$ge3 = (_this$world$supply$ge4 = this.world.supply.getNextUpgrade()) == null ? void 0 : _this$world$supply$ge4.chapter) != null ? _this$world$supply$ge3 : null;
         } // 判断下一次补货台升级是否已开放。
 
 
         get generatorUpgradeUnlocked() {
-          return AlloySupplySystem.isUpgradeUnlocked(this.world);
+          return this.world.supply.isUpgradeUnlocked();
         } // 提交升级操作并返回新的补货台等级。
 
 
         upgradeGenerator() {
-          return AlloySupplySystem.upgradeGenerator(this.world);
+          return this.world.supply.upgradeGenerator();
         } // 判断当前关卡是否开放定向补货。
 
 
         get canSelectSupplyRoute() {
-          return AlloySupplySystem.canSelectSupplyRoute(this.world);
+          return this.world.supply.canSelectSupplyRoute();
         } // 返回生成器组件中选定的补货线路。
 
 
@@ -425,7 +386,7 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
 
 
         cycleSupplyRoute() {
-          return AlloySupplySystem.cycleSupplyRoute(this.world);
+          return this.world.supply.cycleSupplyRoute();
         } // 返回教程组件中当前的新手引导步骤。
 
 
@@ -435,52 +396,52 @@ System.register(["__unresolved_0", "cc", "__unresolved_1", "__unresolved_2", "__
 
 
         recoverEnergy(nowMs) {
-          AlloyEnergySystem.recoverEnergy(this.world, nowMs);
+          this.world.energy.recoverEnergy(nowMs);
         } // 查询距离下一次体力恢复还剩几秒。
 
 
         secondsUntilEnergy(nowMs) {
-          return AlloyEnergySystem.secondsUntilEnergy(this.world, nowMs);
+          return this.world.energy.secondsUntilEnergy(nowMs);
         } // 提交补货操作并返回落点或补货失败原因。
 
 
         generate(nowMs) {
-          return AlloySupplySystem.generate(this.world, nowMs);
+          return this.world.supply.generate(nowMs);
         } // 提交一次拖拽落格，返回棋盘系统处理结果。
 
 
         drop(from, to) {
-          return AlloyBoardSystem.drop(this.world, from, to);
+          return this.world.board.drop(from, to);
         } // 查询两个棋盘格中的道具是否可以合成。
 
 
         canMerge(from, to) {
-          return AlloyBoardSystem.canMerge(this.world, from, to);
+          return this.world.board.canMerge(from, to);
         } // 查询首件订单道具所在的格子，供引导高亮使用。
 
 
         getOrderCell() {
-          return AlloyOrderSystem.getOrderCell(this.world);
+          return this.world.orders.getOrderCell();
         } // 查询棋盘是否备齐当前订单需要的物品。
 
 
         canDeliver() {
-          return AlloyOrderSystem.canDeliver(this.world);
+          return this.world.orders.canDeliver();
         } // 提交订单并返回成功交付的订单内容。
 
 
         deliver(nowMs) {
-          return AlloyOrderSystem.deliver(this.world, nowMs);
+          return this.world.orders.deliver(nowMs);
         } // 查询指定格子是否满足回收条件。
 
 
         canRecycle(cell) {
-          return AlloyBoardSystem.canRecycle(this.world, cell);
+          return this.world.board.canRecycle(cell);
         } // 提交指定格子的回收操作。
 
 
         recycle(cell) {
-          return AlloyBoardSystem.recycle(this.world, cell);
+          return this.world.board.recycle(cell);
         }
 
       });

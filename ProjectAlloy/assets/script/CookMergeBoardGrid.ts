@@ -7,9 +7,6 @@ import { BoardPiece, CookMergeBoardValidator } from './CookMergeBoardValidator';
 import type { BoardConfig } from './CookMergeBoardValidator';
 import { CookMergeCell } from './CookMergeCell';
 import { CookMergePiece } from './CookMergePiece';
-import { drop } from './ecs/AlloyBoardSystem';
-import { canDeliver, deliver, getOrder, isRoundComplete } from './ecs/AlloyOrderSystem';
-import { generate } from './ecs/AlloySupplySystem';
 import { AlloyWorld } from './ecs/AlloyWorld';
 
 const { ccclass, property } = _decorator;
@@ -80,7 +77,7 @@ export class CookMergeBoardGrid extends Component {
     private selectedCell = -1;
     private touch: { id: number; from: number; start: Vec3 } | null = null;
 
-    // 使用校验后的配置生成两色底格及开局棋子。
+    // 使用校验后的配置生成底格和开局棋子，并为订单区启用随机出单。
     protected onLoad(): void {
         const validated = CookMergeBoardValidator.validate(this);
         if (!validated) {
@@ -91,6 +88,7 @@ export class CookMergeBoardGrid extends Component {
         this.foodAppearance = foodAppearance;
         this.config = config;
         this.world = new AlloyWorld(config.rows * config.cols);
+        this.world.orders.enableRandomOrders();
         this.supplyCell = config.grid.reduce((found, row, index) => {
             const column = row.indexOf(BoardPiece.Supply);
             return column >= 0 ? index * config.cols + column : found;
@@ -124,12 +122,12 @@ export class CookMergeBoardGrid extends Component {
 
     // 提供当前顾客订单，整轮完成时返回空值供订单卡显示结算状态。
     public getCustomerOrder(): AlloyOrder | null {
-        return this.world && !isRoundComplete(this.world) ? getOrder(this.world) : null;
+        return this.world && !this.world.orders.isRoundComplete() ? this.world.orders.getOrder() : null;
     }
 
     // 判断订单是否备齐，等待正在飞入棋盘的补货棋子全部落格。
     public canDeliverCustomerOrder(): boolean {
-        return !!this.world && this.supplyFlights.size === 0 && !this.touch && canDeliver(this.world);
+        return !!this.world && this.supplyFlights.size === 0 && !this.touch && this.world.orders.canDeliver();
     }
 
     // 尝试交付订单，成功时清理被扣除的棋子并返回交付结果。
@@ -139,7 +137,7 @@ export class CookMergeBoardGrid extends Component {
             return false;
         }
         const before = world.readBoard();
-        if (!deliver(world, Date.now())) {
+        if (!world.orders.deliver(Date.now())) {
             return false;
         }
         this.selectedCell = -1;
@@ -243,7 +241,7 @@ export class CookMergeBoardGrid extends Component {
             return;
         }
         if (touch.from === this.supplyCell && target === this.supplyCell) {
-            const result = generate(this.world, Date.now(), this.reservedCells);
+            const result = this.world.supply.generate(Date.now(), this.reservedCells);
             if (typeof result === 'number') {
                 this.flySupplyPiece(result);
                 this.selectedCell = -1;
@@ -286,7 +284,7 @@ export class CookMergeBoardGrid extends Component {
             || this.supplyFlights.has(from) || this.supplyFlights.has(to)) {
             return false;
         }
-        const outcome = drop(this.world, from, to);
+        const outcome = this.world.board.drop(from, to);
         if (outcome === 'blocked') {
             return false;
         }

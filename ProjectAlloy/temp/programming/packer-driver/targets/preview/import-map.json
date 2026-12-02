@@ -26,6 +26,7 @@
     "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCell.ts": "./chunks/af/afef8182095d1c5c4bfddcadd82e73699dfbe166.js",
     "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCustomerOrder.ts": "./chunks/97/976db448a0f1679bf4e78e15dcf8568aa8784bff.js",
     "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeCustomerSpawner.ts": "./chunks/3c/3cad0689f4fa1b421dd66445731b29f8974f35ba.js",
+    "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergeOrderAreaLauncher.ts": "./chunks/f8/f84aa2e5dfbf2e47e8a474a22d228a3c175f4e29.js",
     "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/CookMergePiece.ts": "./chunks/ea/eaa7f55de234eda79be3b145801b3993e31ead78.js",
     "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/MergeGameStage.ts": "./chunks/9b/9b77f50544e504f9b088870989bf5029c83f23be.js",
     "file:///D:/fork/MergeForge/ProjectAlloy/assets/script/ecs/AlloyBoardSystem.ts": "./chunks/41/414fa6330dabe2eb823ace1b405958d53e06f286.js",
@@ -74,14 +75,17 @@
     },
     "./chunks/ee/ee7633aeb916b806baf208474953e72f6b9ecedd.js": {
       "__unresolved_0": "./chunks/6a/6a5019a719a9014c047e67aa1cf34453ab8392ce.js",
-      "__unresolved_1": "./chunks/72/72e316c4a7ac5c20bee111b5b74116978350f285.js",
+      "__unresolved_1": "./chunks/41/414fa6330dabe2eb823ace1b405958d53e06f286.js",
+      "__unresolved_2": "./chunks/37/37a8b38a66c025cb907197c71a63b766f5a436ef.js",
+      "__unresolved_3": "./chunks/16/168788e5207b3d403f0f44eabd16ce3164acdb46.js",
+      "__unresolved_4": "./chunks/d1/d12ead4f9664a6f10e43b7e5b495141b968c08c6.js",
+      "__unresolved_5": "./chunks/72/72e316c4a7ac5c20bee111b5b74116978350f285.js",
       "cc": "./chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js"
     },
     "./chunks/d1/d12ead4f9664a6f10e43b7e5b495141b968c08c6.js": {
       "__unresolved_0": "./chunks/6a/6a5019a719a9014c047e67aa1cf34453ab8392ce.js",
       "__unresolved_1": "./chunks/9e/9eb6e2e3ea07fb8b469edac747a590be1dc09256.js",
-      "__unresolved_2": "./chunks/16/168788e5207b3d403f0f44eabd16ce3164acdb46.js",
-      "__unresolved_3": "./chunks/72/72e316c4a7ac5c20bee111b5b74116978350f285.js",
+      "__unresolved_2": "./chunks/72/72e316c4a7ac5c20bee111b5b74116978350f285.js",
       "cc": "./chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js"
     },
     "./chunks/16/168788e5207b3d403f0f44eabd16ce3164acdb46.js": {
@@ -92,14 +96,12 @@
     "./chunks/37/37a8b38a66c025cb907197c71a63b766f5a436ef.js": {
       "__unresolved_0": "./chunks/6a/6a5019a719a9014c047e67aa1cf34453ab8392ce.js",
       "__unresolved_1": "./chunks/9e/9eb6e2e3ea07fb8b469edac747a590be1dc09256.js",
-      "__unresolved_2": "./chunks/16/168788e5207b3d403f0f44eabd16ce3164acdb46.js",
-      "__unresolved_3": "./chunks/72/72e316c4a7ac5c20bee111b5b74116978350f285.js",
+      "__unresolved_2": "./chunks/72/72e316c4a7ac5c20bee111b5b74116978350f285.js",
       "cc": "./chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js"
     },
     "./chunks/41/414fa6330dabe2eb823ace1b405958d53e06f286.js": {
       "__unresolved_0": "./chunks/6a/6a5019a719a9014c047e67aa1cf34453ab8392ce.js",
-      "__unresolved_1": "./chunks/37/37a8b38a66c025cb907197c71a63b766f5a436ef.js",
-      "__unresolved_2": "./chunks/72/72e316c4a7ac5c20bee111b5b74116978350f285.js",
+      "__unresolved_1": "./chunks/72/72e316c4a7ac5c20bee111b5b74116978350f285.js",
       "cc": "./chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js"
     },
     "./chunks/9b/9b77f50544e504f9b088870989bf5029c83f23be.js": {
@@ -108,6 +110,11 @@
       "cc": "./chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js"
     },
     "./chunks/ea/eaa7f55de234eda79be3b145801b3993e31ead78.js": {
+      "cc": "./chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js"
+    },
+    "./chunks/f8/f84aa2e5dfbf2e47e8a474a22d228a3c175f4e29.js": {
+      "__unresolved_0": "./chunks/6a/6a5019a719a9014c047e67aa1cf34453ab8392ce.js",
+      "__unresolved_1": "./chunks/3c/3cad0689f4fa1b421dd66445731b29f8974f35ba.js",
       "cc": "./chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js"
     },
     "./chunks/3c/3cad0689f4fa1b421dd66445731b29f8974f35ba.js": {
@@ -128,10 +135,7 @@
       "__unresolved_1": "./chunks/b5/b5f5a12231f9579ebe8f4f3ea3f8373b52434edd.js",
       "__unresolved_2": "./chunks/af/afef8182095d1c5c4bfddcadd82e73699dfbe166.js",
       "__unresolved_3": "./chunks/ea/eaa7f55de234eda79be3b145801b3993e31ead78.js",
-      "__unresolved_4": "./chunks/41/414fa6330dabe2eb823ace1b405958d53e06f286.js",
-      "__unresolved_5": "./chunks/37/37a8b38a66c025cb907197c71a63b766f5a436ef.js",
-      "__unresolved_6": "./chunks/d1/d12ead4f9664a6f10e43b7e5b495141b968c08c6.js",
-      "__unresolved_7": "./chunks/ee/ee7633aeb916b806baf208474953e72f6b9ecedd.js",
+      "__unresolved_4": "./chunks/ee/ee7633aeb916b806baf208474953e72f6b9ecedd.js",
       "cc": "./chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js"
     },
     "./chunks/af/afef8182095d1c5c4bfddcadd82e73699dfbe166.js": {
@@ -157,15 +161,10 @@
     "./chunks/1c/1c16b6b8666313403ccd23e934011ed17dc8a6fe.js": {
       "__unresolved_0": "./chunks/6a/6a5019a719a9014c047e67aa1cf34453ab8392ce.js",
       "__unresolved_1": "./chunks/9e/9eb6e2e3ea07fb8b469edac747a590be1dc09256.js",
-      "__unresolved_10": "./chunks/ee/ee7633aeb916b806baf208474953e72f6b9ecedd.js",
-      "__unresolved_2": "./chunks/41/414fa6330dabe2eb823ace1b405958d53e06f286.js",
-      "__unresolved_3": "./chunks/16/168788e5207b3d403f0f44eabd16ce3164acdb46.js",
-      "__unresolved_4": "./chunks/16/168788e5207b3d403f0f44eabd16ce3164acdb46.js",
-      "__unresolved_5": "./chunks/37/37a8b38a66c025cb907197c71a63b766f5a436ef.js",
-      "__unresolved_6": "./chunks/d1/d12ead4f9664a6f10e43b7e5b495141b968c08c6.js",
-      "__unresolved_7": "./chunks/ee/ee7633aeb916b806baf208474953e72f6b9ecedd.js",
-      "__unresolved_8": "./chunks/9e/9eb6e2e3ea07fb8b469edac747a590be1dc09256.js",
-      "__unresolved_9": "./chunks/16/168788e5207b3d403f0f44eabd16ce3164acdb46.js",
+      "__unresolved_2": "./chunks/16/168788e5207b3d403f0f44eabd16ce3164acdb46.js",
+      "__unresolved_3": "./chunks/ee/ee7633aeb916b806baf208474953e72f6b9ecedd.js",
+      "__unresolved_4": "./chunks/9e/9eb6e2e3ea07fb8b469edac747a590be1dc09256.js",
+      "__unresolved_5": "./chunks/16/168788e5207b3d403f0f44eabd16ce3164acdb46.js",
       "cc": "./chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js"
     },
     "./chunks/22/22d5b51bbb34c60bc305a849d6aef51e3d1263fb.js": {
@@ -253,15 +252,16 @@
       "__unresolved_21": "./chunks/af/afef8182095d1c5c4bfddcadd82e73699dfbe166.js",
       "__unresolved_22": "./chunks/97/976db448a0f1679bf4e78e15dcf8568aa8784bff.js",
       "__unresolved_23": "./chunks/3c/3cad0689f4fa1b421dd66445731b29f8974f35ba.js",
-      "__unresolved_24": "./chunks/ea/eaa7f55de234eda79be3b145801b3993e31ead78.js",
-      "__unresolved_25": "./chunks/9b/9b77f50544e504f9b088870989bf5029c83f23be.js",
-      "__unresolved_26": "./chunks/41/414fa6330dabe2eb823ace1b405958d53e06f286.js",
-      "__unresolved_27": "./chunks/16/168788e5207b3d403f0f44eabd16ce3164acdb46.js",
-      "__unresolved_28": "./chunks/37/37a8b38a66c025cb907197c71a63b766f5a436ef.js",
-      "__unresolved_29": "./chunks/d1/d12ead4f9664a6f10e43b7e5b495141b968c08c6.js",
+      "__unresolved_24": "./chunks/f8/f84aa2e5dfbf2e47e8a474a22d228a3c175f4e29.js",
+      "__unresolved_25": "./chunks/ea/eaa7f55de234eda79be3b145801b3993e31ead78.js",
+      "__unresolved_26": "./chunks/9b/9b77f50544e504f9b088870989bf5029c83f23be.js",
+      "__unresolved_27": "./chunks/41/414fa6330dabe2eb823ace1b405958d53e06f286.js",
+      "__unresolved_28": "./chunks/16/168788e5207b3d403f0f44eabd16ce3164acdb46.js",
+      "__unresolved_29": "./chunks/37/37a8b38a66c025cb907197c71a63b766f5a436ef.js",
       "__unresolved_3": "./chunks/38/383c24386be9d9de15fc0c17a8951753b54d596a.js",
-      "__unresolved_30": "./chunks/ee/ee7633aeb916b806baf208474953e72f6b9ecedd.js",
-      "__unresolved_31": "./chunks/72/72e316c4a7ac5c20bee111b5b74116978350f285.js",
+      "__unresolved_30": "./chunks/d1/d12ead4f9664a6f10e43b7e5b495141b968c08c6.js",
+      "__unresolved_31": "./chunks/ee/ee7633aeb916b806baf208474953e72f6b9ecedd.js",
+      "__unresolved_32": "./chunks/72/72e316c4a7ac5c20bee111b5b74116978350f285.js",
       "__unresolved_4": "./chunks/98/9846cefb9cb6e16313f2e5e80bbb689314385757.js",
       "__unresolved_5": "./chunks/49/49c387c7d23ec5c771c1bd713cdd20f77551061d.js",
       "__unresolved_6": "./chunks/19/19912b754168511a31b9b682c7288ed7a5f095a8.js",

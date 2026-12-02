@@ -636,13 +636,11 @@
         "a960ad82-0307-4c2f-8020-816de619c986@f9941",
         "17794b4f-8397-4e29-a3aa-715ba608cf88@f9941",
         "bb5db7cc-24f3-4a65-b69a-78a2a26dd4a4@f9941",
-        "2534f5b9-12de-4746-9d46-71ed4f3ad055",
-        "b6ec2636-85e3-4e61-b4f5-bbb62b0dffd4",
-        "79be691e-bdc9-490d-9353-4de94d923449"
+        "ceac57d9-c874-43bd-9ee6-78c1e9b80e6d"
       ],
       "dependScripts": [
         "CC3eba29-7abb-723a-f7ab-ae275e2277e8",
-        "02beed22-ac2d-4f25-a3aa-894c4f908f2a"
+        "73bba206-565b-4b96-8b3f-e97cb5e45e50"
       ]
     },
     "versionCode": 1
@@ -18989,14 +18987,13 @@
     "url": "db://assets/resources/prefab/customer/CustomerOrder.prefab",
     "value": {
       "depends": [
-        "b92b035d-2198-461c-b7fa-2e6524de7bc0",
-        "99b8d532-cd05-4de6-bef0-c780ae8c8674",
-        "b6ec2636-85e3-4e61-b4f5-bbb62b0dffd4",
-        "84486a4f-332e-496f-bbaa-3d4649ea180b@f9941",
         "b92b035d-2198-461c-b7fa-2e6524de7bc0@8aabb",
+        "84486a4f-332e-496f-bbaa-3d4649ea180b@f9941",
         "58f5bd45-74c9-403f-8443-aab8ebb4d692@f9941",
         "f10bdb89-e788-45f8-9967-d8d970458f6e@f9941",
-        "125a52ac-2f1a-42c6-bfa8-ecc4d2afb050@f9941"
+        "125a52ac-2f1a-42c6-bfa8-ecc4d2afb050@f9941",
+        "b92b035d-2198-461c-b7fa-2e6524de7bc0",
+        "99b8d532-cd05-4de6-bef0-c780ae8c8674"
       ],
       "dependScripts": [
         "00d5c371-5048-4e4e-bba8-69df37086675"
@@ -19021,6 +19018,31 @@
   },
   "49c0939e-6dfe-4420-9a87-694153eb5350": {
     "url": "db://assets/script/ecs/CookMergeEcsValidator.ts",
+    "value": {},
+    "versionCode": 1
+  },
+  "ceac57d9-c874-43bd-9ee6-78c1e9b80e6d": {
+    "url": "db://assets/resources/prefab/customer/CookMergeCustomerSpawner.prefab",
+    "value": {
+      "depends": [
+        "2534f5b9-12de-4746-9d46-71ed4f3ad055",
+        "bbc67fb2-6355-49ab-b2f3-b1df0facd0ac",
+        "b6ec2636-85e3-4e61-b4f5-bbb62b0dffd4",
+        "affa3db1-9b7d-41b4-85df-2b2b8ce169d8",
+        "a29ec9f5-a682-4abc-9394-140a0e5998b9",
+        "a7adcdfe-3c1b-46a3-ba28-71bd83d8f3a5",
+        "904bab6e-42a7-41b7-aaea-8281bc648275",
+        "d6493edc-2670-49f7-a5b0-6be467f8ecd6",
+        "79be691e-bdc9-490d-9353-4de94d923449"
+      ],
+      "dependScripts": [
+        "02beed22-ac2d-4f25-a3aa-894c4f908f2a"
+      ]
+    },
+    "versionCode": 1
+  },
+  "73bba206-565b-4b96-8b3f-e97cb5e45e50": {
+    "url": "db://assets/script/CookMergeOrderAreaLauncher.ts",
     "value": {},
     "versionCode": 1
   }
