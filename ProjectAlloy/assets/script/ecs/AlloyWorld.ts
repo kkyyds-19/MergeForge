@@ -1,12 +1,10 @@
 import type { AlloyItem, AlloySupplyRoute } from '../AlloyCampaign';
+import { BOARD_COLUMNS, BOARD_ROWS, INITIAL_ENERGY } from '../Define/CookMergeDefine';
 import { AlloyBoardSystem } from './AlloyBoardSystem';
 import { AlloyOrderSystem } from './AlloyOrderSystem';
 import { AlloyEnergySystem } from './AlloyEnergySystem';
 import { AlloySupplySystem } from './AlloySupplySystem';
 import { CookMergeEcsValidator } from './CookMergeEcsValidator';
-
-export const BOARD_COLUMNS = 5;
-export const BOARD_ROWS = 5;
 
 export type AlloyTutorialStep = 'generate' | 'merge' | 'deliver' | 'complete';
 
@@ -53,7 +51,7 @@ export class AlloyWorld {
     private readonly cells: AlloyWith<'cell'>[];
 
     public readonly session: AlloyWith<'energy' | 'generator' | 'progress' | 'tutorial'> = {
-        energy: { amount: 8, nextRecoveryAtMs: null },
+        energy: { amount: INITIAL_ENERGY, nextRecoveryAtMs: null },
         generator: { count: 0, level: 1, route: 'mixed' },
         progress: { deliveredTotal: 0, chapter: 1, deliveredInChapter: 0, stamps: 0 },
         tutorial: { step: 'generate' },

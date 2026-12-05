@@ -3,18 +3,19 @@ import {
     ALLOY_GENERATOR_LEVELS, ALLOY_ITEMS, ALLOY_SUPPLY_ROUTES,
 } from './AlloyCampaign';
 import type { AlloyItem, AlloyOrder, AlloySupplyRoute } from './AlloyCampaign';
+import {
+    BOARD_COLUMNS, BOARD_ROWS, ENERGY_CAPACITY, ENERGY_INTERVAL_MS, PROGRESS_SAVE_VERSION,
+} from './Define/CookMergeDefine';
 import type { AlloyDropResult } from './ecs/AlloyBoardSystem';
-import { ENERGY_CAPACITY, ENERGY_INTERVAL_MS } from './ecs/AlloyEnergySystem';
-import { AlloyWorld, BOARD_COLUMNS, BOARD_ROWS } from './ecs/AlloyWorld';
+import { AlloyWorld } from './ecs/AlloyWorld';
 import type { AlloyTutorialStep } from './ecs/AlloyWorld';
 
 export type { AlloyItem, AlloySupplyRoute } from './AlloyCampaign';
 export { getAlloyItemName } from './AlloyCampaign';
-export { ENERGY_CAPACITY } from './ecs/AlloyEnergySystem';
 export type { AlloyTutorialStep } from './ecs/AlloyWorld';
 
 interface AlloyProgressSnapshot {
-    readonly version: 2;
+    readonly version: typeof PROGRESS_SAVE_VERSION;
     readonly cells: readonly (AlloyItem | null)[];
     readonly generatedCount: number;
     readonly nextEnergyAtMs: number | null;
@@ -28,9 +29,8 @@ interface AlloyProgressSnapshot {
     readonly tutorial: AlloyTutorialStep;
 }
 
-const ORDERS_PER_ROUND = ALLOY_CHAPTERS[0].orders.length;
-
-const FIRST_ITEM_CELL = Math.floor(BOARD_ROWS / 2) * BOARD_COLUMNS + Math.floor(BOARD_COLUMNS / 2) - 1;
+const FIRST_ITEM_CELL = Math.floor(BOARD_ROWS / 2) * BOARD_COLUMNS
+    + Math.floor(BOARD_COLUMNS / 2) - 1;
 
 // 判断存档里的数字能否安全地作为非负整数计数。
 function isProgressCount(value: unknown): value is number {
@@ -60,14 +60,15 @@ export class AlloyGameState {
         this.world.session.energy.nextRecoveryAtMs = nowMs + ENERGY_INTERVAL_MS;
     }
 
-    // 校验并迁移存档，把字段恢复到玩法世界的对应组件。
+    // 校验存档，把字段恢复到玩法世界的对应组件。
     public static restore(value: unknown, nowMs: number): AlloyGameState | null {
         if (typeof value !== 'object' || !value) {
             return null;
         }
-        const snapshot = value as Partial<Omit<AlloyProgressSnapshot, 'version'> & { version: number; settledRounds: number }>;
+        const snapshot = value as Partial<Omit<AlloyProgressSnapshot, 'version'> & { version: number }>;
         const { cells, generatedCount, nextEnergyAtMs, energy, fulfilledOrders, tutorial } = snapshot;
-        if ((snapshot.version !== 1 && snapshot.version !== 2) || !Array.isArray(cells) || cells.length !== BOARD_COLUMNS * BOARD_ROWS
+        if (snapshot.version !== PROGRESS_SAVE_VERSION
+            || !Array.isArray(cells)
             || !Array.from(cells).every(isSavedCell) || !isProgressCount(generatedCount) || !isProgressCount(energy)
             || energy > ENERGY_CAPACITY || !isProgressCount(fulfilledOrders)
             || !(tutorial === 'generate' || tutorial === 'merge' || tutorial === 'deliver' || tutorial === 'complete')
@@ -79,7 +80,8 @@ export class AlloyGameState {
         const state = new AlloyGameState(nowMs);
         const { world } = state;
         const session = world.session;
-        cells.forEach((item, index) => { world.setItem(index, item ? { ...item } : null); });
+        const cellCount = BOARD_COLUMNS * BOARD_ROWS;
+        cells.slice(0, cellCount).forEach((item, index) => { world.setItem(index, item ? { ...item } : null); });
         session.generator.count = generatedCount;
         session.energy.amount = energy;
         session.energy.nextRecoveryAtMs = nextEnergyAtMs === null
@@ -87,41 +89,27 @@ export class AlloyGameState {
             : Math.min(nextEnergyAtMs!, nowMs + ENERGY_INTERVAL_MS);
         session.progress.deliveredTotal = fulfilledOrders;
         session.tutorial.step = tutorial;
-        if (snapshot.version === 1) {
-            const { settledRounds } = snapshot;
-            if (!isProgressCount(settledRounds)) {
-                return null;
-            }
-            const oldRoundOrders = fulfilledOrders - settledRounds * ORDERS_PER_ROUND;
-            if (oldRoundOrders < 0 || oldRoundOrders > ORDERS_PER_ROUND) {
-                return null;
-            }
-            session.progress.chapter = settledRounds > 0 ? 2 : 1;
-            session.progress.deliveredInChapter = settledRounds > 0 ? 0 : oldRoundOrders;
-            session.progress.stamps = fulfilledOrders;
-        } else {
-            const { roundNumber, roundOrderCount, generatorLevel, upgradeStamps, supplyRoute } = snapshot;
-            if (!isProgressCount(roundNumber) || roundNumber < 1 || !isProgressCount(roundOrderCount)
-                || !isProgressCount(generatorLevel) || generatorLevel < 1
-                || generatorLevel > ALLOY_GENERATOR_LEVELS.length || ALLOY_GENERATOR_LEVELS[generatorLevel - 1].chapter > roundNumber
-                || !isProgressCount(upgradeStamps) || upgradeStamps > fulfilledOrders
-                || !supplyRoute || ALLOY_SUPPLY_ROUTES.indexOf(supplyRoute) === -1
-                || (roundNumber === 1 && supplyRoute !== 'mixed')) {
-                return null;
-            }
-            const completedStoryOrders = ALLOY_CHAPTERS.slice(0, roundNumber - 1)
-                .reduce((sum, chapter) => sum + chapter.orders.length, 0);
-            const completedFreeRounds = Math.max(0, roundNumber - ALLOY_CHAPTERS.length - 1);
-            if (roundOrderCount > world.orders.getRoundOrderTotal(roundNumber)
-                || completedStoryOrders + completedFreeRounds * ALLOY_FREE_PLAY_ORDER_COUNT + roundOrderCount > fulfilledOrders) {
-                return null;
-            }
-            session.progress.chapter = roundNumber;
-            session.progress.deliveredInChapter = roundOrderCount;
-            session.progress.stamps = upgradeStamps;
-            session.generator.level = generatorLevel;
-            session.generator.route = supplyRoute;
+        const { roundNumber, roundOrderCount, generatorLevel, upgradeStamps, supplyRoute } = snapshot;
+        if (!isProgressCount(roundNumber) || roundNumber < 1 || !isProgressCount(roundOrderCount)
+            || !isProgressCount(generatorLevel) || generatorLevel < 1
+            || generatorLevel > ALLOY_GENERATOR_LEVELS.length || ALLOY_GENERATOR_LEVELS[generatorLevel - 1].chapter > roundNumber
+            || !isProgressCount(upgradeStamps) || upgradeStamps > fulfilledOrders
+            || !supplyRoute || ALLOY_SUPPLY_ROUTES.indexOf(supplyRoute) === -1
+            || (roundNumber === 1 && supplyRoute !== 'mixed')) {
+            return null;
         }
+        const completedStoryOrders = ALLOY_CHAPTERS.slice(0, roundNumber - 1)
+            .reduce((sum, chapter) => sum + chapter.orders.length, 0);
+        const completedFreeRounds = Math.max(0, roundNumber - ALLOY_CHAPTERS.length - 1);
+        if (roundOrderCount > world.orders.getRoundOrderTotal(roundNumber)
+            || completedStoryOrders + completedFreeRounds * ALLOY_FREE_PLAY_ORDER_COUNT + roundOrderCount > fulfilledOrders) {
+            return null;
+        }
+        session.progress.chapter = roundNumber;
+        session.progress.deliveredInChapter = roundOrderCount;
+        session.progress.stamps = upgradeStamps;
+        session.generator.level = generatorLevel;
+        session.generator.route = supplyRoute;
         state.recoverEnergy(nowMs);
         return state;
     }
@@ -130,7 +118,7 @@ export class AlloyGameState {
     public getSnapshot(): AlloyProgressSnapshot {
         const { energy, generator, progress, tutorial } = this.world.session;
         return {
-            version: 2,
+            version: PROGRESS_SAVE_VERSION,
             cells: this.board.map((item) => item ? { ...item } : null),
             generatedCount: generator.count,
             nextEnergyAtMs: energy.nextRecoveryAtMs,

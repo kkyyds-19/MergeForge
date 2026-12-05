@@ -1,10 +1,8 @@
 import { _decorator, Canvas, Component, UITransform, find, view, screen, ResolutionPolicy, EventTarget } from "cc";
+import { CookMergeEventType } from "../Define/CookMergeEventType";
 import { ScreenUtils } from "./ScreenUtils";
 
 const { ccclass, menu, disallowMultiple, requireComponent } = _decorator;
-
-/** 屏幕尺寸改变事件 */
-export const ResizeEvent = "AdaptScreenManager_ResizeEvent";
 
 @ccclass("AdaptScreenManager")
 @disallowMultiple(true)
@@ -29,7 +27,7 @@ export class AdaptScreenManager extends Component {
         this._designWidth = designSize.width;
         this._designHeight = designSize.height;
 
-        screen.on("window-resize", this.onCanvasResize, this);
+        screen.on(CookMergeEventType.WINDOW_RESIZE, this.onCanvasResize, this);
         this.onCanvasResize();
     }
 
@@ -52,7 +50,7 @@ export class AdaptScreenManager extends Component {
     }
 
     onDestroy() {
-        screen.off("window-resize", this.onCanvasResize, this);
+        screen.off(CookMergeEventType.WINDOW_RESIZE, this.onCanvasResize, this);
         if (AdaptScreenManager._instance === this) {
             AdaptScreenManager._instance = null;
         }
@@ -89,7 +87,7 @@ export class AdaptScreenManager extends Component {
 
         view.setDesignResolutionSize(designWidth, designHeight, ResolutionPolicy.SHOW_ALL);
         this.alignCanvasNode(designWidth, designHeight);
-        AdaptScreenManager.eventTarget.emit(ResizeEvent, designWidth, designHeight);
+        AdaptScreenManager.eventTarget.emit(CookMergeEventType.ADAPT_SCREEN_RESIZE, designWidth, designHeight);
     }
 
     /**

@@ -3,22 +3,18 @@ import type { Prefab, SpriteFrame, UITransform } from 'cc';
 import { ALLOY_FAMILIES, ALLOY_ITEMS } from './AlloyCampaign';
 import type { AlloyItem } from './AlloyCampaign';
 import type { CookMergeBoardGrid } from './CookMergeBoardGrid';
+import { BOARD_COLUMNS, BOARD_ROWS, MAX_SUPPLY_TABLES } from './Define/CookMergeDefine';
 import { CookMergeCell } from './CookMergeCell';
 import { CookMergePiece } from './CookMergePiece';
 
-// 供棋盘生成和配置校验识别的固定编号。
+// 供棋盘生成和配置校验识别的固定编号；有效道具编号从 1 开始。
 export enum BoardPiece {
     Empty = -1,
-    Supply = 0,
+    Supply = 1,
 }
 
-// 棋盘组件和校验类共用的原始 JSON 结构。
+// 棋盘组件和校验类共用的原始 JSON 结构，只记录每格的道具编号。
 export interface BoardConfig {
-    cols: number;
-    rows: number;
-    cellWidth: number;
-    cellHeight: number;
-    origin: { x: number; y: number };
     grid: number[][];
 }
 
@@ -62,22 +58,20 @@ export class CookMergeBoardValidator {
         return { config, boardSurface, primaryCell, ...food };
     }
 
-    // 检查关卡尺寸、矩阵形状和棋子编号，拒绝配置不一致的棋盘。
+    // 检查矩阵形状和棋子编号，尺寸与间距直接取常量类。
     private static readConfig(bindings: BoardBindings, foodByBoardId: ReadonlyMap<number, AlloyItem>): BoardConfig | null {
         const config = bindings.boardConfig?.json as Partial<BoardConfig> | null;
-        if (!config || !Number.isSafeInteger(config.cols) || !Number.isSafeInteger(config.rows)
-            || config.cols! <= 0 || config.rows! <= 0 || !Number.isFinite(config.cellWidth)
-            || !Number.isFinite(config.cellHeight) || config.cellWidth! <= 0 || config.cellHeight! <= 0
-            || !config.origin || !Number.isFinite(config.origin.x) || !Number.isFinite(config.origin.y)
-            || !Array.isArray(config.grid) || config.grid.length !== config.rows
-            || !config.grid.every((row) => Array.isArray(row) && row.length === config.cols
+        const columns = BOARD_COLUMNS;
+        const rows = BOARD_ROWS;
+        if (!config || !Array.isArray(config.grid) || config.grid.length !== rows
+            || !config.grid.every((row) => Array.isArray(row) && row.length === columns
                 && row.every((piece) => Number.isInteger(piece)
                     && (piece === BoardPiece.Empty || piece === BoardPiece.Supply
-                        || !!bindings.fixedPieceFrames[piece] || foodByBoardId.has(piece))))) {
+                        || !!bindings.fixedPieceFrames[piece - 1] || foodByBoardId.has(piece))))) {
             return null;
         }
         const supplyCount = config.grid.reduce((count, row) => count + row.filter((piece) => piece === BoardPiece.Supply).length, 0);
-        return supplyCount <= 1 ? config as BoardConfig : null;
+        return supplyCount <= MAX_SUPPLY_TABLES ? config as BoardConfig : null;
     }
 
     // 检查固定棋子的外观绑定，避免加载棋盘后才发现丢图或编号缺失。
@@ -88,10 +82,10 @@ export class CookMergeBoardValidator {
             warn('CookMergeBoardGrid 的罐子预制体或固定棋子外观绑定不完整。');
             return false;
         }
-        for (let id = BoardPiece.Supply; id < fixedPieceFrames.length; id++) {
-            const frame = fixedPieceFrames[id];
-            const scale = fixedPieceScales[id];
-            const offset = jarItemOffsets[id];
+        for (let id = BoardPiece.Supply; id <= fixedPieceFrames.length; id++) {
+            const frame = fixedPieceFrames[id - 1];
+            const scale = fixedPieceScales[id - 1];
+            const offset = jarItemOffsets[id - 1];
             if ((frame && (id === BoardPiece.Supply || !Number.isFinite(scale) || scale <= 0))
                 || (offset && (!frame || ![offset.x, offset.y, offset.z].every(Number.isFinite)))) {
                 warn(`CookMergeBoardGrid 的固定棋子 ${id} 外观绑定无效。`);
@@ -118,7 +112,7 @@ export class CookMergeBoardValidator {
                 const id = foodBoardIds[index];
                 const frame = foodFrames[index];
                 const scale = foodScales[index];
-                if (!Number.isSafeInteger(id) || id <= BoardPiece.Supply || fixedPieceFrames[id]
+                if (!Number.isSafeInteger(id) || id <= BoardPiece.Supply || fixedPieceFrames[id - 1]
                     || foodByBoardId.has(id) || !frame || !Number.isFinite(scale) || scale <= 0) {
                     warn(`CookMergeBoardGrid 的 ${family} ${tier} 阶食物编号、图片或缩放无效。`);
                     return null;

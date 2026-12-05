@@ -1,17 +1,24 @@
 import {
     _decorator, AudioClip, AudioSource, Color, Component, EventTouch, Game, game, instantiate, Label, Node, Prefab,
-    profiler, Sprite, SpriteAtlas, SpriteFrame, sys, UITransform, Vec2, Vec3, view,
+    profiler, Sprite, SpriteAtlas, SpriteFrame, UITransform, Vec2, Vec3, view,
 } from 'cc';
 import { ALLOY_ITEM_FRAMES } from './AlloyArt';
 import { ALLOY_CHAPTERS, ALLOY_ROUTE_LABELS } from './AlloyCampaign';
-import { AlloyGameState, ENERGY_CAPACITY, getAlloyItemName } from './AlloyGameState';
+import {
+    BOARD_BOUNDS_MARGIN, BOARD_DRAG_THRESHOLD, ENERGY_CAPACITY, ENERGY_COST_PER_SUPPLY, ENERGY_RECOVERY_AMOUNT,
+    MUSIC_VOLUME, ORDER_STAMP_REWARD, PORTRAIT_ASPECT_THRESHOLD, SUPPLY_ROUTE_UNLOCK_CHAPTER,
+} from './Define/CookMergeDefine';
+import { CookMergeEventType } from './Define/CookMergeEventType';
+import { CookMergeStorageKey } from './Define/CookMergeStorageKey';
+import { AlloyGameState, getAlloyItemName } from './AlloyGameState';
 import type { AlloyItem, AlloyTutorialStep } from './AlloyGameState';
 import { AlloyLayout } from './AlloyLayout';
 import { AlloySdkAdapter } from './AlloySdkAdapter';
 import type { AlloySdkEvent } from './AlloySdkAdapter';
+import { CookMergeAudioManager } from './CookMergeAudioManager';
+import { MergeGameStage } from './MergeGameStage';
 
 const { ccclass, property } = _decorator;
-const PROGRESS_KEY = 'ProjectAlloy.progress.v1';
 const COLORS = {
     activeText: new Color(58, 42, 31),
     mutedText: new Color(97, 79, 66),
@@ -83,8 +90,8 @@ export class AlloyGame extends Component {
     public persistProgress = true;
 
     private state!: AlloyGameState;
+    private readonly soundEffects = new CookMergeAudioManager(MergeGameStage.storage);
     private audio!: AudioSource;
-    private audioUnlocked = false;
     private musicRequested = false;
     private muted = false;
     private playfield: AlloyLayout | null = null;
@@ -110,8 +117,9 @@ export class AlloyGame extends Component {
         this.audio = audioNode.addComponent(AudioSource);
         this.audio.playOnAwake = false;
         this.audio.loop = true;
-        this.audio.volume = 0.55;
+        this.audio.volume = MUSIC_VOLUME;
         this.audio.clip = this.musicClip;
+        this.soundEffects.attach(this.audio);
         audioNode.active = true;
     }
 
@@ -121,7 +129,7 @@ export class AlloyGame extends Component {
             return null;
         }
         try {
-            const contents = sys.localStorage.getItem(PROGRESS_KEY);
+            const contents = MergeGameStage.storage.getString(CookMergeStorageKey.PROGRESS);
             return contents ? AlloyGameState.restore(JSON.parse(contents), now) : null;
         } catch {
             return null;
@@ -134,7 +142,7 @@ export class AlloyGame extends Component {
             return;
         }
         try {
-            sys.localStorage.setItem(PROGRESS_KEY, JSON.stringify(this.state.getSnapshot()));
+            MergeGameStage.storage.setString(CookMergeStorageKey.PROGRESS, JSON.stringify(this.state.getSnapshot()));
         } catch {
             // 浏览器限制存储时仍可完成当前试玩。
         }
@@ -142,7 +150,7 @@ export class AlloyGame extends Component {
 
     // 订阅画布尺寸和页面中断事件，并摆放横屏或竖屏界面。
     protected onEnable(): void {
-        view.on('canvas-resize', this.layout, this);
+        view.on(CookMergeEventType.VIEW_CANVAS_RESIZE, this.layout, this);
         game.on(Game.EVENT_HIDE, this.cancelBoardGesture, this);
         this.layout();
         if (this.playfield) {
@@ -152,7 +160,7 @@ export class AlloyGame extends Component {
 
     // 停止接收尺寸和页面中断事件，并清理进行中的拖拽和背景音乐。
     protected onDisable(): void {
-        view.off('canvas-resize', this.layout, this);
+        view.off(CookMergeEventType.VIEW_CANVAS_RESIZE, this.layout, this);
         game.off(Game.EVENT_HIDE, this.cancelBoardGesture, this);
         this.clearGesture();
         if (this.playfield) {
@@ -165,7 +173,7 @@ export class AlloyGame extends Component {
     // 隐藏覆盖操作区的性能统计，并通知 SDK 适配器进入可玩场景。
     protected start(): void {
         profiler?.hideStats();
-        this.track({ type: 'game_start' });
+        this.track({ type: CookMergeEventType.SDK_GAME_START });
     }
 
     // 更新体力恢复进度，只在显示值变化时刷新界面。
@@ -186,7 +194,7 @@ export class AlloyGame extends Component {
             const width = Math.max(visible.width, visible.height * aspect);
             this.backdrop.getComponent(UITransform)!.setContentSize(width, width / aspect);
         }
-        const portrait = visible.width / visible.height < 1.08;
+        const portrait = visible.width / visible.height < PORTRAIT_ASPECT_THRESHOLD;
         if (!this.playfield || this.portrait !== portrait) {
             const prefab = portrait ? this.portraitLayout : this.landscapeLayout;
             if (!prefab) {
@@ -214,10 +222,11 @@ export class AlloyGame extends Component {
     private bindLayout(field: AlloyLayout): void {
         const board = field.board!;
         const bounds = field.tiles.map((tile) => tile.getComponent(UITransform)!.getBoundingBox());
-        const left = Math.min(...bounds.map((rect) => rect.xMin)) - 4;
-        const right = Math.max(...bounds.map((rect) => rect.xMax)) + 4;
-        const bottom = Math.min(...bounds.map((rect) => rect.yMin)) - 4;
-        const top = Math.max(...bounds.map((rect) => rect.yMax)) + 4;
+        const margin = BOARD_BOUNDS_MARGIN;
+        const left = Math.min(...bounds.map((rect) => rect.xMin)) - margin;
+        const right = Math.max(...bounds.map((rect) => rect.xMax)) + margin;
+        const bottom = Math.min(...bounds.map((rect) => rect.yMin)) - margin;
+        const top = Math.max(...bounds.map((rect) => rect.yMax)) + margin;
         const transform = board.getComponent(UITransform)!;
         transform.setContentSize(right - left, top - bottom);
         transform.setAnchorPoint(-left / (right - left), -bottom / (top - bottom));
@@ -285,7 +294,7 @@ export class AlloyGame extends Component {
             this.paintItem(field.extraOrderIcon!, order.extraItem);
             field.extraOrderLabel!.string = getAlloyItemName(order.extraItem);
         }
-        field.orderRewardLabel!.string = `+${order.reward} 体力 · +1 印章`;
+        field.orderRewardLabel!.string = `+${order.reward} 体力 · +${ORDER_STAMP_REWARD} 印章`;
         const stage = roundNumber <= ALLOY_CHAPTERS.length ? `第 ${roundNumber} 关` : '自由营业';
         field.roundProgress!.string = `${stage} · ${roundOrderCount} / ${roundOrderTotal}`;
         this.paintControl(field.deliverButton!, '交付', this.state.canDeliver() ? COLORS.green : null);
@@ -348,15 +357,16 @@ export class AlloyGame extends Component {
     private confirmDialog(): void {
         let event: AlloySdkEvent;
         if (this.restartPending) {
-            event = { type: 'game_restarted', previousOrderCount: this.state.orderCount };
+            event = { type: CookMergeEventType.SDK_GAME_RESTARTED, previousOrderCount: this.state.orderCount };
             this.state = new AlloyGameState(Date.now());
             this.restartPending = false;
             this.selected = -1;
             this.status = '新的一局开始了';
         } else if (this.state.continueRound()) {
-            event = { type: 'round_continued', roundNumber: this.state.roundNumber, orderCount: this.state.orderCount };
+            event = { type: CookMergeEventType.SDK_ROUND_CONTINUED, roundNumber: this.state.roundNumber, orderCount: this.state.orderCount };
             this.selected = -1;
-            this.status = this.state.roundNumber === 2 ? '已解锁莓果和定向补货' : '新一轮营业已开启';
+            this.status = this.state.roundNumber === SUPPLY_ROUTE_UNLOCK_CHAPTER
+                ? '已解锁莓果和定向补货' : '新一轮营业已开启';
         } else {
             return;
         }
@@ -375,7 +385,7 @@ export class AlloyGame extends Component {
         } = this.state;
         const ready = !this.dialogOpen && this.state.energy > 0 && this.state.board.indexOf(null) !== -1;
         field.generatorTitle!.string = `补货台 Lv.${generatorLevel} · ${upgradeStamps} 印章`;
-        this.paintControl(field.generateButton!, '补货 −1', ready ? COLORS.orange : null);
+        this.paintControl(field.generateButton!, `补货 −${ENERGY_COST_PER_SUPPLY}`, ready ? COLORS.orange : null);
         field.routeButton!.node.active = canSelectSupplyRoute;
         this.paintControl(field.routeButton!, `线路 ${ALLOY_ROUTE_LABELS[supplyRoute]}`, COLORS.green);
         const upgradeLabel = nextUpgradeCost === null ? '已满级'
@@ -397,7 +407,7 @@ export class AlloyGame extends Component {
         this.status = `补货线路 · ${ALLOY_ROUTE_LABELS[route]}`;
         this.saveProgress();
         this.refresh();
-        this.track({ type: 'supply_route_changed', route, roundNumber: this.state.roundNumber });
+        this.track({ type: CookMergeEventType.SDK_SUPPLY_ROUTE_CHANGED, route, roundNumber: this.state.roundNumber });
     }
 
     // 扣除印章提升补货产出，保存等级并通知 SDK。
@@ -417,7 +427,7 @@ export class AlloyGame extends Component {
             : level === 3 ? '升级成功 · 补货从二阶开始' : '升级成功 · 每三次产出三阶道具';
         this.saveProgress();
         this.refresh();
-        this.track({ type: 'generator_upgraded', level, roundNumber: this.state.roundNumber, remainingStamps: this.state.upgradeStamps });
+        this.track({ type: CookMergeEventType.SDK_GENERATOR_UPGRADED, level, roundNumber: this.state.roundNumber, remainingStamps: this.state.upgradeStamps });
     }
 
     // 更新体力恢复计时和预制体中的体力格。
@@ -426,7 +436,8 @@ export class AlloyGame extends Component {
         this.state.recoverEnergy(now);
         const { energy } = this.state;
         const next = this.state.secondsUntilEnergy(now);
-        const display = `体力 ${energy} / ${ENERGY_CAPACITY}   ·   ${next > 0 ? `${next} 秒后 +1` : '已满'}`;
+        const recoveryHint = next > 0 ? `${next} 秒后 +${ENERGY_RECOVERY_AMOUNT}` : '已满';
+        const display = `体力 ${energy} / ${ENERGY_CAPACITY}   ·   ${recoveryHint}`;
         if (display === this.energyDisplay) {
             return;
         }
@@ -497,7 +508,7 @@ export class AlloyGame extends Component {
         }
         const point = this.getBoardPoint(event);
         const firstDrag = !gesture.dragging;
-        if (firstDrag && Math.hypot(point.x - gesture.x, point.y - gesture.y) < 10) {
+        if (firstDrag && Math.hypot(point.x - gesture.x, point.y - gesture.y) < BOARD_DRAG_THRESHOLD) {
             return;
         }
         if (firstDrag) {
@@ -576,7 +587,7 @@ export class AlloyGame extends Component {
         this.saveProgress();
         if (result === 'merge') {
             this.playEffect(this.mergeClip);
-            this.track({ type: 'item_merged', item: { ...item } });
+            this.track({ type: CookMergeEventType.SDK_ITEM_MERGED, item: { ...item } });
         }
     }
 
@@ -593,7 +604,7 @@ export class AlloyGame extends Component {
             this.status = `补货成功 · ${getAlloyItemName(item)}`;
             this.saveProgress();
             this.playEffect(this.generateClip);
-            this.track({ type: 'item_generated', item: { ...item }, energy: this.state.energy });
+            this.track({ type: CookMergeEventType.SDK_ITEM_GENERATED, item: { ...item }, energy: this.state.energy });
         } else {
             this.status = result === 'full' ? '棋盘已满，先合成、交付或回收物品。' : '体力不足，请等待恢复。';
         }
@@ -610,20 +621,20 @@ export class AlloyGame extends Component {
         if (completed) {
             this.unlockAudio();
             this.selected = -1;
-            this.status = tutorialWasActive ? '新手引导完成 · 下一张订单已到达' : `已交付 · +${completed.reward} 体力 · +1 印章`;
+            this.status = tutorialWasActive ? '新手引导完成 · 下一张订单已到达' : `已交付 · +${completed.reward} 体力 · +${ORDER_STAMP_REWARD} 印章`;
             this.saveProgress();
             this.playEffect(this.orderClip);
             this.track({
-                type: 'order_delivered', orderCount: this.state.orderCount, item: { ...completed.item },
+                type: CookMergeEventType.SDK_ORDER_DELIVERED, orderCount: this.state.orderCount, item: { ...completed.item },
                 ...(completed.extraItem ? { extraItem: { ...completed.extraItem } } : {}),
             });
             if (tutorialWasActive) {
-                this.track({ type: 'tutorial_completed' });
+                this.track({ type: CookMergeEventType.SDK_TUTORIAL_COMPLETED });
             }
             if (this.state.roundComplete) {
-                this.track({ type: 'round_completed', roundNumber: this.state.roundNumber, orderCount: this.state.orderCount });
+                this.track({ type: CookMergeEventType.SDK_ROUND_COMPLETED, roundNumber: this.state.roundNumber, orderCount: this.state.orderCount });
                 if (this.state.roundNumber === ALLOY_CHAPTERS.length) {
-                    this.track({ type: 'campaign_completed', roundNumber: this.state.roundNumber, orderCount: this.state.orderCount });
+                    this.track({ type: CookMergeEventType.SDK_CAMPAIGN_COMPLETED, roundNumber: this.state.roundNumber, orderCount: this.state.orderCount });
                 }
             }
         } else {
@@ -654,6 +665,7 @@ export class AlloyGame extends Component {
     // 切换音乐和音效，关闭声音时立即暂停背景音乐。
     private toggleMute(): void {
         this.muted = !this.muted;
+        this.soundEffects.setMuted(this.muted);
         if (this.muted) {
             this.musicRequested = false;
             this.audio.pause();
@@ -665,18 +677,16 @@ export class AlloyGame extends Component {
 
     // 只在有效点击或触摸的回调中开启音频并同步启动音乐。
     private unlockAudio(): void {
-        this.audioUnlocked = true;
+        this.soundEffects.unlock();
         if (!this.muted && this.musicClip && !this.musicRequested) {
             this.musicRequested = true;
             this.audio.play();
         }
     }
 
-    // 在音频已解锁且未静音时播放检查器绑定的音效。
+    // 把音效交给音效管理器播放，音量与静音状态由管理器统一处理。
     private playEffect(clip: AudioClip | null): void {
-        if (this.audioUnlocked && !this.muted && clip) {
-            this.audio.playOneShot(clip, 0.8);
-        }
+        this.soundEffects.playEffect(clip);
     }
 
     // 转发可选的 SDK 事件，隔离平台回调错误与玩法流程。

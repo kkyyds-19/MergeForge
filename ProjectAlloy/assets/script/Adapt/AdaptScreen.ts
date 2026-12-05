@@ -1,6 +1,7 @@
 import { _decorator, Component, Node, UITransform, Widget, view } from "cc";
 import { EDITOR_NOT_IN_PREVIEW } from "cc/env";
-import { AdaptScreenManager, ResizeEvent } from "./AdaptScreenManager";
+import { CookMergeEventType } from "../Define/CookMergeEventType";
+import { AdaptScreenManager } from "./AdaptScreenManager";
 import { ScreenUtils } from "./ScreenUtils";
 import { AdaptTransformData, RecordMask } from "./AdaptTransformData";
 
@@ -66,23 +67,23 @@ export class AdaptScreen extends Component {
         this,
       );
 
-      view.on("editor-canvas-resize", this.onEditorSizeChanged, this);
+      view.on(CookMergeEventType.EDITOR_CANVAS_RESIZE, this.onEditorSizeChanged, this);
       this.onEditorSizeChanged((view as any).editorCanvasSizeRatio);
 
       const originalAddComponent = this.node.addComponent.bind(this.node);
       this.node.addComponent = (...args) => {
         const component = originalAddComponent(...args);
-        this.node.emit("addComponent", component);
+        this.node.emit(CookMergeEventType.NODE_ADD_COMPONENT, component);
         return component;
       };
-      this.node.on("addComponent", this.onAddComponent, this);
+      this.node.on(CookMergeEventType.NODE_ADD_COMPONENT, this.onAddComponent, this);
 
       const widget = this.getComponent(Widget);
       if (widget != null) {
         this.addWidgetEvent(widget);
       }
     } else {
-      AdaptScreenManager.eventTarget.on(ResizeEvent, this.onResizeEvent, this);
+      AdaptScreenManager.eventTarget.on(CookMergeEventType.ADAPT_SCREEN_RESIZE, this.onResizeEvent, this);
       this.onResizeEvent();
     }
   }
@@ -100,15 +101,15 @@ export class AdaptScreen extends Component {
         this.saveTransformAnchorPoint,
         this,
       );
-      view.off("editor-canvas-resize", this.onEditorSizeChanged, this);
-      this.node.off("addComponent", this.onAddComponent, this);
+      view.off(CookMergeEventType.EDITOR_CANVAS_RESIZE, this.onEditorSizeChanged, this);
+      this.node.off(CookMergeEventType.NODE_ADD_COMPONENT, this.onAddComponent, this);
 
       const widget = this.getComponent(Widget);
       if (widget && this.widgetRecursiveDirty) {
         (widget as any)._recursiveDirty = this.widgetRecursiveDirty;
       }
     } else {
-      AdaptScreenManager.eventTarget.off(ResizeEvent, this.onResizeEvent, this);
+      AdaptScreenManager.eventTarget.off(CookMergeEventType.ADAPT_SCREEN_RESIZE, this.onResizeEvent, this);
     }
   }
 

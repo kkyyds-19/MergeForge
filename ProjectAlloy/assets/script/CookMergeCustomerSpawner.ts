@@ -1,10 +1,10 @@
-import { _decorator, Component, instantiate, isValid, Node, Prefab, sp, tween, Tween, Vec3, warn } from 'cc';
-import { CookMergeBoardGrid } from './CookMergeBoardGrid';
+import { _decorator, Component, instantiate, isValid, Prefab, sp, tween, Tween, Vec3, warn } from 'cc';
 import { CookMergeCustomerOrder } from './CookMergeCustomerOrder';
+import { CUSTOMER_IDLE_ANIMATION, ORDER_SLOT_OFFSET_X } from './Define/CookMergeDefine';
+import { CookMergeEventType } from './Define/CookMergeEventType';
+import { CookMergeRuntimeData } from './CookMergeRuntimeData';
 
 const { ccclass, property } = _decorator;
-const IDLE_ANIMATION = 'Actions/idle';
-const NEXT_SLOT_X = 260;
 const SERVED_HOLD_DURATION = 2.1;
 const EXIT_DURATION = 0.22;
 const FILL_SLOT_DURATION = 0.24;
@@ -15,24 +15,18 @@ export class CookMergeCustomerSpawner extends Component {
     @property({ type: Prefab, tooltip: '绑定订单区每次生成一张顾客订单卡时使用的预制体。' })
     public customerPrefab: Prefab | null = null;
 
-    @property({ type: Node, tooltip: '绑定场景棋盘根节点，供新顾客读取并交付订单。' })
-    public board: Node | null = null;
-
     @property({ type: [sp.SkeletonData], tooltip: '每张订单随机抽取的顾客骨骼名单，资源须包含待机动画。' })
     public customerRoster: sp.SkeletonData[] = [];
 
     private currentCustomer: CookMergeCustomerOrder | null = null;
     private queuedCustomer: CookMergeCustomerOrder | null = null;
     private orderCustomer: sp.SkeletonData | null = null;
+    private runtime: CookMergeRuntimeData | null = null;
+    private nextOrderId = 1;
     private started = false;
 
-    // 检查顾客骨骼的运行库版本和名单，并生成当前订单卡。
+    // 生成当前订单卡，并在名单检查失败时按无骨骼处理。
     protected start(): void {
-        if (!this.supportsCustomerSpine()) {
-            warn(`顾客骨骼需要 Spine 4.2，当前运行库为 ${sp.SPINE_VERSION}，订单卡将隐藏顾客动画。`);
-        } else if (this.customerRoster.filter(Boolean).length < 2) {
-            warn('订单区需要绑定至少两位顾客的骨骼，才能随机选人。');
-        }
         this.started = true;
         this.currentCustomer = this.spawnCustomer(0);
     }
@@ -52,16 +46,50 @@ export class CookMergeCustomerSpawner extends Component {
         this.queuedCustomer = null;
         this.removeCustomer(current);
         this.removeCustomer(queued);
+        this.runtime?.events.off(CookMergeEventType.ORDER_CHANGED, this.onOrderChanged, this);
+        this.runtime = null;
+    }
+
+    // 绑定当前局数据，并在数据变化时同步订单卡的交付状态。
+    private bindRuntime(runtime: CookMergeRuntimeData): void {
+        if (this.runtime === runtime) {
+            return;
+        }
+        this.runtime?.events.off(CookMergeEventType.ORDER_CHANGED, this.onOrderChanged, this);
+        this.runtime = runtime;
+        runtime.events.on(CookMergeEventType.ORDER_CHANGED, this.onOrderChanged, this);
+    }
+
+    // 本局数据变化时，把可交付状态推送给当前和候位订单卡。
+    private onOrderChanged(): void {
+        const deliverable = this.runtime?.canDeliver() ?? false;
+        this.currentCustomer?.setDeliverable(deliverable);
+        this.queuedCustomer?.setDeliverable(deliverable);
+    }
+
+    // 订单卡请求提交时，由生成器校验订单号并调用本局数据交付。
+    private onCustomerSubmit(customer: CookMergeCustomerOrder): void {
+        const runtime = this.runtime;
+        if (!runtime || customer !== this.currentCustomer) {
+            customer.setOrderLocked(false);
+            return;
+        }
+        if (!runtime.deliver(customer.orderId, Date.now())) {
+            customer.setOrderLocked(false);
+            return;
+        }
+        this.onCustomerDelivered();
     }
 
     // 生成订单卡，仅在运行库兼容时绑定随机顾客骨骼。
     private spawnCustomer(slotX: number): CookMergeCustomerOrder | null {
-        const { customerPrefab, board } = this;
-        if (!customerPrefab || !board) {
-            warn('订单区缺少订单卡预制体或棋盘绑定。');
+        const { customerPrefab } = this;
+        const runtime = CookMergeRuntimeData.current;
+        if (!customerPrefab || !runtime) {
+            warn('订单区缺少订单卡预制体或本局运行时数据。');
             return null;
         }
-        const currentOrder = board.getComponent(CookMergeBoardGrid)?.getCustomerOrder();
+        const currentOrder = runtime.currentOrder;
         if (!currentOrder) {
             return null;
         }
@@ -74,24 +102,26 @@ export class CookMergeCustomerSpawner extends Component {
             return null;
         }
 
-        order.prepareOrder(board, currentOrder, slotX !== 0);
+        const orderId = String(this.nextOrderId++);
+        const queued = slotX !== 0;
+        this.bindRuntime(runtime);
+        order.init(orderId, currentOrder, queued);
+        if (!queued) {
+            runtime.setCurrentOrderId(orderId);
+        }
+        order.setDeliverable(runtime.canDeliver());
         const skeleton = order.customerSpine;
-        const skeletonData = skeleton && this.supportsCustomerSpine() ? this.getOrderCustomer() : null;
+        const skeletonData = skeleton ? this.getOrderCustomer() : null;
         if (skeleton && skeletonData) {
             skeleton.skeletonData = skeletonData;
         }
-        customer.on(CookMergeCustomerOrder.DELIVERED, this.onCustomerDelivered, this);
+        customer.on(CookMergeEventType.ORDER_SUBMIT, this.onCustomerSubmit, this);
         customer.setPosition(slotX, 0, 0);
         this.node.addChild(customer);
         if (skeleton && skeletonData) {
-            skeleton.setAnimation(0, IDLE_ANIMATION, true);
+            skeleton.setAnimation(0, CUSTOMER_IDLE_ANIMATION, true);
         }
         return order;
-    }
-
-    // 当前顾客名单均为 Spine 4.2 导出，避免把数据送入 3.8 WASM 解码器。
-    private supportsCustomerSpine(): boolean {
-        return String(sp.SPINE_VERSION) === '4.2';
     }
 
     // 首次创建当前订单时随机选人，同一单重建时复用选择。
@@ -109,12 +139,12 @@ export class CookMergeCustomerSpawner extends Component {
         if (!customer) {
             return;
         }
-        customer.node.off(CookMergeCustomerOrder.DELIVERED, this.onCustomerDelivered, this);
+        customer.node.off(CookMergeEventType.ORDER_SUBMIT, this.onCustomerSubmit, this);
         this.orderCustomer = null;
-        this.queuedCustomer = this.spawnCustomer(NEXT_SLOT_X);
+        this.queuedCustomer = this.spawnCustomer(ORDER_SLOT_OFFSET_X);
         tween(customer.node)
             .delay(SERVED_HOLD_DURATION)
-            .to(EXIT_DURATION, { position: new Vec3(-NEXT_SLOT_X, 0, 0) }, { easing: 'quadIn' })
+            .to(EXIT_DURATION, { position: new Vec3(-ORDER_SLOT_OFFSET_X, 0, 0) }, { easing: 'quadIn' })
             .call(() => this.replaceCustomer(customer))
             .start();
     }
@@ -127,6 +157,9 @@ export class CookMergeCustomerSpawner extends Component {
         const next = this.queuedCustomer;
         this.queuedCustomer = null;
         this.currentCustomer = next;
+        if (next) {
+            this.runtime?.setCurrentOrderId(next.orderId);
+        }
         this.removeCustomer(customer);
         if (next) {
             tween(next.node)
@@ -147,7 +180,7 @@ export class CookMergeCustomerSpawner extends Component {
         }
         const node = customer.node;
         Tween.stopAllByTarget(node);
-        node.off(CookMergeCustomerOrder.DELIVERED, this.onCustomerDelivered, this);
+        node.off(CookMergeEventType.ORDER_SUBMIT, this.onCustomerSubmit, this);
         node.active = false;
         node.removeFromParent();
         node.destroy();

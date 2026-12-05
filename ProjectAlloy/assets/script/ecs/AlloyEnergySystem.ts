@@ -1,10 +1,8 @@
+import {
+    ENERGY_CAPACITY, ENERGY_COST_PER_SUPPLY, ENERGY_INTERVAL_MS, ENERGY_RECOVERY_AMOUNT, MS_PER_SECOND,
+} from '../Define/CookMergeDefine';
 import type { AlloyWorld } from './AlloyWorld';
 import { CookMergeEcsValidator } from './CookMergeEcsValidator';
-
-// 体力系统的恢复上限，界面和存档校验共用。
-export const ENERGY_CAPACITY = 120;
-// 单点体力恢复间隔，供恢复逻辑和存档恢复计算。
-export const ENERGY_INTERVAL_MS = 60_000;
 
 // 负责本局体力的消耗、发放和恢复计时。
 export class AlloyEnergySystem {
@@ -18,15 +16,17 @@ export class AlloyEnergySystem {
         if (!CookMergeEcsValidator.isEnergyRecoveryDue(deadline, nowMs)) {
             return;
         }
-        const recovered = 1 + Math.floor((nowMs - deadline) / ENERGY_INTERVAL_MS);
+        const recovered = ENERGY_RECOVERY_AMOUNT
+            + Math.floor((nowMs - deadline) / ENERGY_INTERVAL_MS);
         energy.amount = Math.min(ENERGY_CAPACITY, energy.amount + recovered);
-        energy.nextRecoveryAtMs = energy.amount === ENERGY_CAPACITY ? null : deadline + recovered * ENERGY_INTERVAL_MS;
+        energy.nextRecoveryAtMs = energy.amount === ENERGY_CAPACITY
+            ? null : deadline + recovered * ENERGY_INTERVAL_MS;
     }
 
     // 返回到下一点体力恢复所剩的完整显示秒数。
     public secondsUntilEnergy(nowMs: number): number {
         const { nextRecoveryAtMs } = this.world.session.energy;
-        return nextRecoveryAtMs === null ? 0 : Math.max(0, Math.ceil((nextRecoveryAtMs - nowMs) / 1000));
+        return nextRecoveryAtMs === null ? 0 : Math.max(0, Math.ceil((nextRecoveryAtMs - nowMs) / MS_PER_SECOND));
     }
 
     // 扣除一个体力并在需要时启动恢复计时。
@@ -36,7 +36,7 @@ export class AlloyEnergySystem {
         if (!CookMergeEcsValidator.canSpendEnergy(world)) {
             return false;
         }
-        energy.amount -= 1;
+        energy.amount -= ENERGY_COST_PER_SUPPLY;
         if (energy.nextRecoveryAtMs === null) {
             energy.nextRecoveryAtMs = nowMs + ENERGY_INTERVAL_MS;
         }

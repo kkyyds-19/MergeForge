@@ -1,24 +1,15 @@
 import { _decorator, Component, Label, Node, sp, Sprite, SpriteAtlas } from 'cc';
 import { ALLOY_ITEM_FRAMES } from './AlloyArt';
 import type { AlloyItem, AlloyOrder } from './AlloyCampaign';
-import { CookMergeBoardGrid } from './CookMergeBoardGrid';
-import { ORDER_STAMP_REWARD } from './ecs/AlloyOrderSystem';
+import { ORDER_STAMP_REWARD } from './Define/CookMergeDefine';
+import { CookMergeEventType } from './Define/CookMergeEventType';
 
 const { ccclass, property } = _decorator;
-const DOUBLE_ORDER_ICON_OFFSET = 34;
 
 @ccclass('CookMergeCustomerOrder')
 export class CookMergeCustomerOrder extends Component {
-    public static readonly DELIVERED = 'cook-merge-customer-delivered';
-
     @property({ type: sp.Skeleton, tooltip: '绑定顾客的 Spine 组件，用于切换人物和播放待机。' })
     public customerSpine: sp.Skeleton | null = null;
-
-    @property({ type: Node, tooltip: '绑定场景里的棋盘预制体根节点，用于读取和提交订单。' })
-    public board: Node | null = null;
-
-    @property({ type: Label, tooltip: '显示本轮订单完成状态。' })
-    public customerLabel: Label | null = null;
 
     @property({ type: Node, tooltip: '绑定人物右侧的星形订单奖励角标。' })
     public rewardBadge: Node | null = null;
@@ -29,9 +20,6 @@ export class CookMergeCustomerOrder extends Component {
     @property({ type: Sprite, tooltip: '显示订单第一件道具。' })
     public itemIcon: Sprite | null = null;
 
-    @property({ type: Sprite, tooltip: '显示双品订单的第二件道具。' })
-    public extraItemIcon: Sprite | null = null;
-
     @property({ type: Node, tooltip: '订单备齐时显示的交付对勾按钮。' })
     public deliverCheck: Node | null = null;
 
@@ -41,24 +29,28 @@ export class CookMergeCustomerOrder extends Component {
     @property({ type: SpriteAtlas, tooltip: '绑定关卡图集，补充高阶订单道具图标。' })
     public campaignAtlas: SpriteAtlas | null = null;
 
+    // 当前订单卡的唯一订单号，由订单生成器分配。
+    public orderId = '';
     private orderLocked = false;
+    private deliverable = false;
 
-    // 在订单卡显示前绑定棋盘，并一次性绘制本单的图标和奖励。
-    public prepareOrder(board: Node, order: AlloyOrder, locked: boolean): void {
-        this.board = board;
-        if (this.customerLabel) {
-            this.customerLabel.node.active = false;
-        }
+    // 由订单生成器初始化，传入本单订单号、内容和锁定状态。
+    public init(orderId: string, order: AlloyOrder, locked: boolean): void {
+        this.orderId = orderId;
         if (this.rewardBadge) {
             this.rewardBadge.active = true;
         }
         if (this.detailLabel) {
             this.detailLabel.string = String(ORDER_STAMP_REWARD);
         }
-        this.itemIcon?.node.setPosition(order.extraItem ? -DOUBLE_ORDER_ICON_OFFSET : 0, 0, 0);
         this.paintIcon(this.itemIcon, order.item);
-        this.paintIcon(this.extraItemIcon, order.extraItem);
         this.setOrderLocked(locked);
+    }
+
+    // 接收生成器推送的可交付状态，只刷新对勾。
+    public setDeliverable(deliverable: boolean): void {
+        this.deliverable = deliverable;
+        this.refreshDelivery();
     }
 
     // 锁住或解锁交付按钮，保持订单内容和图标不变。
@@ -67,35 +59,19 @@ export class CookMergeCustomerOrder extends Component {
         this.refreshDelivery();
     }
 
-    // 订阅棋盘状态变化，只刷新交付按钮。
-    protected onEnable(): void {
-        this.board?.on(CookMergeBoardGrid.ORDER_CHANGED, this.refreshDelivery, this);
-        this.refreshDelivery();
-    }
-
-    // 停用订单卡时解绑棋盘订单通知。
-    protected onDisable(): void {
-        this.board?.off(CookMergeBoardGrid.ORDER_CHANGED, this.refreshDelivery, this);
-    }
-
-    // 响应交付按钮点击，锁住旧订单并提交给棋盘结算。
+    // 响应交付按钮点击，锁住订单并通知生成器提交。
     public onDeliver(): void {
         if (!this.enabledInHierarchy || this.orderLocked) {
             return;
         }
         this.setOrderLocked(true);
-        if (this.board?.getComponent(CookMergeBoardGrid)?.deliverCustomerOrder()) {
-            this.node.emit(CookMergeCustomerOrder.DELIVERED);
-        } else {
-            this.setOrderLocked(false);
-        }
+        this.node.emit(CookMergeEventType.ORDER_SUBMIT, this);
     }
 
-    // 根据锁定状态和棋盘上的物品更新对勾显示。
+    // 根据锁定状态和生成器推送的状态更新对勾显示。
     private refreshDelivery(): void {
         if (this.deliverCheck) {
-            this.deliverCheck.active = !this.orderLocked
-                && (this.board?.getComponent(CookMergeBoardGrid)?.canDeliverCustomerOrder() ?? false);
+            this.deliverCheck.active = !this.orderLocked && this.deliverable;
         }
     }
 

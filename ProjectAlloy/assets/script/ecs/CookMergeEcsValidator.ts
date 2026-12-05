@@ -1,5 +1,6 @@
 import { ALLOY_CHAPTERS, ALLOY_FREE_PLAY_ORDER_COUNT, ALLOY_ITEMS } from '../AlloyCampaign';
 import type { ALLOY_GENERATOR_LEVELS, AlloyItem, AlloyOrder } from '../AlloyCampaign';
+import { SUPPLY_ROUTE_UNLOCK_CHAPTER } from '../Define/CookMergeDefine';
 import type { AlloyWorld } from './AlloyWorld';
 
 // 集中校验 ECS 的棋盘、订单、补货和体力操作，只读取当前状态。
@@ -75,7 +76,7 @@ export class CookMergeEcsValidator {
 
     // 判断当前关卡是否已开放定向补货。
     public static canSelectSupplyRoute(world: AlloyWorld): boolean {
-        return world.session.progress.chapter > 1;
+        return world.session.progress.chapter >= SUPPLY_ROUTE_UNLOCK_CHAPTER;
     }
 
     // 判断是否可切换补货线路，整轮结束后等待结算。

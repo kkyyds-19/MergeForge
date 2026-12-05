@@ -1,4 +1,5 @@
 import { game, Vec3 } from "cc";
+import { CookMergeEventType } from "../Define/CookMergeEventType";
 
 declare var window;
 
@@ -70,7 +71,7 @@ export class PlayableSDK {
       PlayableSDK.platform === PlatForm.Applovin ||
       PlayableSDK.platform === PlatForm.Unity
     ) {
-      window.playableAnalytics?.trackCustomEvent("challenge_progress", {
+      window.playableAnalytics?.trackCustomEvent(CookMergeEventType.SDK_CHALLENGE_PROGRESS, {
         progress,
       });
     }

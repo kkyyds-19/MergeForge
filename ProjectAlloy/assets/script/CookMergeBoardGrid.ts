@@ -2,12 +2,18 @@ import {
     _decorator, CCFloat, CCInteger, Color, Component, EventTouch, Game, game, instantiate, isValid, JsonAsset, Node, Prefab,
     SpriteFrame, tween, Tween, UITransform, Vec3,
 } from 'cc';
-import type { AlloyItem, AlloyOrder } from './AlloyCampaign';
+import type { AlloyItem } from './AlloyCampaign';
 import { BoardPiece, CookMergeBoardValidator } from './CookMergeBoardValidator';
 import type { BoardConfig } from './CookMergeBoardValidator';
 import { CookMergeCell } from './CookMergeCell';
+import {
+    BOARD_ALT_CELL_COLOR, BOARD_CELL_PITCH_X, BOARD_CELL_PITCH_Y, BOARD_COLUMNS, BOARD_ORIGIN_X, BOARD_ORIGIN_Y,
+    BOARD_ROWS,
+} from './Define/CookMergeDefine';
 import { CookMergePiece } from './CookMergePiece';
-import { AlloyWorld } from './ecs/AlloyWorld';
+import { CookMergeEventType } from './Define/CookMergeEventType';
+import { CookMergeRuntimeData } from './CookMergeRuntimeData';
+import { MergeGameStage } from './MergeGameStage';
 
 const { ccclass, property } = _decorator;
 const MERGE_EFFECT_LIFETIME = 2.1;
@@ -19,18 +25,18 @@ const SUPPLY_FLIGHT_SECONDS = 0.2;
 const OVEN_POP_SCALE = 1.1;
 const OVEN_POP_UP_SECONDS = 0.07;
 const OVEN_POP_RETURN_SECONDS = 0.13;
+const MERGE_SHRINK_SCALE = 0.8;
+const MERGE_EFFECT_SCALE = 0.62;
 @ccclass('CookMergeBoardGrid')
 export class CookMergeBoardGrid extends Component {
-    public static readonly ORDER_CHANGED = 'cook-merge-order-changed';
-
     @property({ type: UITransform, tooltip: '绑定 BoardSurface 的 UITransform，用于生成格子和接收棋盘触摸。' })
     public boardSurface: UITransform | null = null;
 
     @property({ type: Prefab, tooltip: '绑定所有棋盘格共用的预制体，其底图颜色用于左上角及同色格。' })
     public primaryCell: Prefab | null = null;
 
-    @property({ type: Color, tooltip: '与左上角格子交错排列的另一种底图颜色。' })
-    public alternateCellColor: Color = new Color(143, 210, 184, 255);
+    @property({ type: Color, tooltip: '与左上角格子交错排列的另一种底图颜色，默认取 BOARD_ALT_CELL_COLOR。' })
+    public alternateCellColor: Color = BOARD_ALT_CELL_COLOR.clone();
 
     @property({ type: JsonAsset, tooltip: '棋盘尺寸、格距、起点和初始棋子编号的 JSON 配置。' })
     public boardConfig: JsonAsset | null = null;
@@ -66,7 +72,7 @@ export class CookMergeBoardGrid extends Component {
     public mergeEffect: Prefab | null = null;
 
     private config: BoardConfig | null = null;
-    private world: AlloyWorld | null = null;
+    private runtime: CookMergeRuntimeData | null = null;
     private readonly cells: Node[] = [];
     private readonly pieceSlots: Node[] = [];
     private readonly pieces: Array<Node | null> = [];
@@ -85,69 +91,52 @@ export class CookMergeBoardGrid extends Component {
         }
         const { config, boardSurface, primaryCell, foodByBoardId, foodAppearance } = validated;
         const { alternateCellColor } = this;
+        const columns = BOARD_COLUMNS;
+        const rows = BOARD_ROWS;
         this.foodAppearance = foodAppearance;
         this.config = config;
-        this.world = new AlloyWorld(config.rows * config.cols);
-        this.world.orders.enableRandomOrders();
+        this.runtime = MergeGameStage.resetStage().runtime;
         this.supplyCell = config.grid.reduce((found, row, index) => {
             const column = row.indexOf(BoardPiece.Supply);
-            return column >= 0 ? index * config.cols + column : found;
+            return column >= 0 ? index * columns + column : found;
         }, -1);
-        for (let row = 0; row < config.rows; row++) {
-            for (let column = 0; column < config.cols; column++) {
+        for (let row = 0; row < rows; row++) {
+            for (let column = 0; column < columns; column++) {
                 const cell = instantiate(primaryCell);
                 const cellView = cell.getComponent(CookMergeCell)!;
                 if ((row + column) % 2 !== 0) {
                     cellView.background!.color = alternateCellColor;
                 }
-                const index = row * config.cols + column;
+                const index = row * columns + column;
                 const number = index + 1;
                 cell.name = `Cell-${number < 10 ? '0' : ''}${number}`;
-                cell.setPosition(config.origin.x + column * config.cellWidth, config.origin.y - row * config.cellHeight, 0);
+                cell.setPosition(
+                    BOARD_ORIGIN_X + column * BOARD_CELL_PITCH_X,
+                    BOARD_ORIGIN_Y - row * BOARD_CELL_PITCH_Y,
+                    0,
+                );
                 boardSurface.node.addChild(cell);
                 this.cells.push(cell);
                 this.pieceSlots.push(cellView.pieceSlot!);
                 const piece = config.grid[row][column];
                 const item = foodByBoardId.get(piece);
                 if (item) {
-                    this.world.setItem(index, item);
+                    this.runtime.setItem(index, item);
                 } else if (piece !== BoardPiece.Empty) {
                     this.reservedCells.push(index);
                 }
                 this.paintPiece(index);
             }
         }
-        this.node.emit(CookMergeBoardGrid.ORDER_CHANGED);
+        this.runtime?.notifyChanged();
     }
 
-    // 提供当前顾客订单，整轮完成时返回空值供订单卡显示结算状态。
-    public getCustomerOrder(): AlloyOrder | null {
-        return this.world && !this.world.orders.isRoundComplete() ? this.world.orders.getOrder() : null;
-    }
-
-    // 判断订单是否备齐，等待正在飞入棋盘的补货棋子全部落格。
-    public canDeliverCustomerOrder(): boolean {
-        return !!this.world && this.supplyFlights.size === 0 && !this.touch && this.world.orders.canDeliver();
-    }
-
-    // 尝试交付订单，成功时清理被扣除的棋子并返回交付结果。
-    public deliverCustomerOrder(): boolean {
-        const world = this.world;
-        if (!world || !this.canDeliverCustomerOrder()) {
-            return false;
-        }
-        const before = world.readBoard();
-        if (!world.orders.deliver(Date.now())) {
-            return false;
-        }
+    // 订单交付后重绘被扣除的格子，保持棋盘视图与数据一致。
+    private onOrderDelivered(cells: readonly number[]): void {
         this.selectedCell = -1;
-        before.forEach((item, index) => {
-            if (item && !world.itemAt(index)) {
-                this.paintPiece(index);
-            }
+        cells.forEach((cell) => {
+            this.paintPiece(cell);
         });
-        this.node.emit(CookMergeBoardGrid.ORDER_CHANGED);
-        return true;
     }
 
     // 在棋盘底板绑定触摸，并在切到后台时复位拖拽。
@@ -158,6 +147,7 @@ export class CookMergeBoardGrid extends Component {
         surface?.on(Node.EventType.TOUCH_END, this.onTouchEnd, this);
         surface?.on(Node.EventType.TOUCH_CANCEL, this.onTouchCancel, this);
         game.on(Game.EVENT_HIDE, this.resetTouch, this);
+        this.runtime?.events.on(CookMergeEventType.ORDER_DELIVERED, this.onOrderDelivered, this);
     }
 
     // 停用时解绑触摸和中断事件，复位棋子和烤箱，并让已提交的补货直接落格。
@@ -168,6 +158,7 @@ export class CookMergeBoardGrid extends Component {
         surface?.off(Node.EventType.TOUCH_END, this.onTouchEnd, this);
         surface?.off(Node.EventType.TOUCH_CANCEL, this.onTouchCancel, this);
         game.off(Game.EVENT_HIDE, this.resetTouch, this);
+        this.runtime?.events.off(CookMergeEventType.ORDER_DELIVERED, this.onOrderDelivered, this);
         this.resetTouch();
         this.selectedCell = -1;
         const oven = this.pieces[this.supplyCell];
@@ -187,20 +178,21 @@ export class CookMergeBoardGrid extends Component {
         return this.boardSurface?.convertToNodeSpaceAR(new Vec3(location.x, location.y, 0)) ?? null;
     }
 
-    // 根据 JSON 起点和格距计算触摸所在的格子，越界时返回空位标记。
+    // 根据常量中的起点和格距计算触摸所在的格子，越界时返回空位标记。
     private getCell(point: Vec3 | null): number {
-        const config = this.config;
-        if (!config || !point) {
+        if (!this.config || !point) {
             return -1;
         }
-        const column = Math.round((point.x - config.origin.x) / config.cellWidth);
-        const row = Math.round((config.origin.y - point.y) / config.cellHeight);
-        return row >= 0 && row < config.rows && column >= 0 && column < config.cols ? row * config.cols + column : -1;
+        const columns = BOARD_COLUMNS;
+        const rows = BOARD_ROWS;
+        const column = Math.round((point.x - BOARD_ORIGIN_X) / BOARD_CELL_PITCH_X);
+        const row = Math.round((BOARD_ORIGIN_Y - point.y) / BOARD_CELL_PITCH_Y);
+        return row >= 0 && row < rows && column >= 0 && column < columns ? row * columns + column : -1;
     }
 
     // 记录棋盘触摸的起始格，跳过固定摆件和飞行中的补货棋子。
     private onTouchStart(event: EventTouch): void {
-        if (this.touch || !this.world) {
+        if (this.touch || !this.runtime) {
             return;
         }
         const start = this.getBoardPoint(event);
@@ -208,6 +200,7 @@ export class CookMergeBoardGrid extends Component {
         if (start && from >= 0 && !this.supplyFlights.has(from)
             && (from === this.supplyCell || this.reservedCells.indexOf(from) === -1)) {
             this.touch = { id: event.getID(), from, start };
+            this.refreshViewBusy();
         }
     }
 
@@ -232,7 +225,7 @@ export class CookMergeBoardGrid extends Component {
     // 松手后处理移动、同阶合成，或从补货台飞出新棋子。
     private onTouchEnd(event: EventTouch): void {
         const touch = this.touch;
-        if (!touch || touch.id !== event.getID() || !this.world) {
+        if (!touch || touch.id !== event.getID() || !this.runtime) {
             return;
         }
         const target = this.getCell(this.getBoardPoint(event));
@@ -241,7 +234,7 @@ export class CookMergeBoardGrid extends Component {
             return;
         }
         if (touch.from === this.supplyCell && target === this.supplyCell) {
-            const result = this.world.supply.generate(Date.now(), this.reservedCells);
+            const result = this.runtime.generate(Date.now(), this.reservedCells);
             if (typeof result === 'number') {
                 this.flySupplyPiece(result);
                 this.selectedCell = -1;
@@ -252,10 +245,10 @@ export class CookMergeBoardGrid extends Component {
             this.submitDrop(touch.from, target);
         } else if (this.selectedCell !== -1 && this.selectedCell !== target) {
             if (!this.submitDrop(this.selectedCell, target)) {
-                this.selectedCell = this.world.itemAt(target) ? target : -1;
+                this.selectedCell = this.runtime.itemAt(target) ? target : -1;
             }
         } else {
-            this.selectedCell = this.selectedCell === target || !this.world.itemAt(target) ? -1 : target;
+            this.selectedCell = this.selectedCell === target || !this.runtime.itemAt(target) ? -1 : target;
         }
     }
 
@@ -276,15 +269,21 @@ export class CookMergeBoardGrid extends Component {
             }
         }
         this.touch = null;
+        this.refreshViewBusy();
+    }
+
+    // 把触摸和补货飞行状态同步给运行时数据，供订单区判断能否交付。
+    private refreshViewBusy(): void {
+        this.runtime?.setViewBusy(this.supplyFlights.size > 0 || !!this.touch);
     }
 
     // 屏蔽正在补货的格子，并且只在规则确认合成后播放动效。
     private submitDrop(from: number, to: number): boolean {
-        if (!this.world || this.reservedCells.indexOf(to) >= 0
+        if (!this.runtime || this.reservedCells.indexOf(to) >= 0
             || this.supplyFlights.has(from) || this.supplyFlights.has(to)) {
             return false;
         }
-        const outcome = this.world.board.drop(from, to);
+        const outcome = this.runtime.drop(from, to);
         if (outcome === 'blocked') {
             return false;
         }
@@ -294,7 +293,7 @@ export class CookMergeBoardGrid extends Component {
         if (outcome === 'merge' && result) {
             this.playMergeEffect(to, result);
         }
-        this.node.emit(CookMergeBoardGrid.ORDER_CHANGED);
+        this.runtime?.notifyChanged();
         return true;
     }
 
@@ -303,18 +302,19 @@ export class CookMergeBoardGrid extends Component {
         const surface = this.boardSurface!;
         const slot = this.pieceSlots[index];
         const oven = this.pieces[this.supplyCell]!;
-        const piece = this.createItem(this.world!.itemAt(index)!);
+        const piece = this.createItem(this.runtime!.itemAt(index)!);
         const start = surface.convertToNodeSpaceAR(oven.worldPosition);
         const end = surface.convertToNodeSpaceAR(slot.worldPosition);
         this.playSupplyOvenPop(oven);
         this.supplyFlights.set(index, piece);
+        this.refreshViewBusy();
         piece.setPosition(start);
         surface.node.addChild(piece);
         tween(piece)
             .to(SUPPLY_FLIGHT_SECONDS, { position: end }, { easing: 'sineOut' })
             .call(() => this.landSupplyPiece(index, piece))
             .start();
-        this.node.emit(CookMergeBoardGrid.ORDER_CHANGED);
+        this.runtime?.notifyChanged();
     }
 
     // 以预制体缩放为基准播放出炉回弹，连续补货时替换上一段动画。
@@ -334,6 +334,7 @@ export class CookMergeBoardGrid extends Component {
             return;
         }
         this.supplyFlights.delete(index);
+        this.refreshViewBusy();
         const slot = this.pieceSlots[index];
         if (isValid(piece, true) && isValid(slot, true)) {
             slot.addChild(piece);
@@ -342,7 +343,7 @@ export class CookMergeBoardGrid extends Component {
         } else if (isValid(piece, true)) {
             piece.destroy();
         }
-        this.node.emit(CookMergeBoardGrid.ORDER_CHANGED);
+        this.runtime?.notifyChanged();
     }
 
     // 将当前道具或固定棋子实例化到格子预制体自带的棋子槽。
@@ -354,9 +355,10 @@ export class CookMergeBoardGrid extends Component {
             previous.destroy();
         }
         const config = this.config!;
-        const configuredPiece = config.grid[Math.floor(index / config.cols)][index % config.cols];
+        const columns = BOARD_COLUMNS;
+        const configuredPiece = config.grid[Math.floor(index / columns)][index % columns];
         const fixed = this.reservedCells.indexOf(index) >= 0;
-        const item = this.world?.itemAt(index);
+        const item = this.runtime?.itemAt(index);
         const piece = fixed ? this.createFixedPiece(configuredPiece) : item ? this.createItem(item) : null;
         this.pieces[index] = piece;
         if (piece) {
@@ -371,9 +373,9 @@ export class CookMergeBoardGrid extends Component {
         if (id === BoardPiece.Supply) {
             return instantiate(this.supplyPrefab!);
         }
-        const offset = this.jarItemOffsets[id] ?? undefined;
+        const offset = this.jarItemOffsets[id - 1] ?? undefined;
         const prefab = offset ? this.jarPrefab! : this.singlePiecePrefab!;
-        return this.createPieceWithAppearance(prefab, this.fixedPieceFrames[id]!, this.fixedPieceScales[id], offset);
+        return this.createPieceWithAppearance(prefab, this.fixedPieceFrames[id - 1]!, this.fixedPieceScales[id - 1], offset);
     }
 
     // 为开局、补货和合成结果生成共用食物棋子，并应用对应外观。
@@ -395,13 +397,13 @@ export class CookMergeBoardGrid extends Component {
         piece.setScale(0, 0, 0);
         tween(piece)
             .to(MERGE_SCALE_UP_SECONDS, { scale: scale.clone().multiplyScalar(MERGE_PEAK_SCALE) })
-            .to(MERGE_SCALE_DOWN_SECONDS, { scale: scale.clone().multiplyScalar(0.8) })
+            .to(MERGE_SCALE_DOWN_SECONDS, { scale: scale.clone().multiplyScalar(MERGE_SHRINK_SCALE) })
             .to(MERGE_REBOUND_SECONDS, { scale })
             .start();
         if (this.mergeEffect && this.boardSurface) {
             const effect = instantiate(this.mergeEffect);
             effect.setPosition(this.cells[index].position);
-            effect.setScale(0.62, 0.62, 0.62);
+            effect.setScale(MERGE_EFFECT_SCALE, MERGE_EFFECT_SCALE, MERGE_EFFECT_SCALE);
             this.boardSurface.node.addChild(effect);
             this.scheduleOnce(() => {
                 if (isValid(effect, true)) {

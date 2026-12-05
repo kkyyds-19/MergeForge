@@ -1,19 +1,70 @@
-import { _decorator, Color, Component, Graphics, Label, Node, sp, Sprite, SpriteFrame, UITransform } from 'cc';
+import { _decorator, Color, Component, Graphics, instantiate, Label, Node, Prefab, sp, Sprite, SpriteFrame, UITransform } from 'cc';
 
-import { BOARD_COLUMNS, BOARD_ROWS } from './ecs/AlloyWorld';
+import {
+    BOARD_COLUMNS, BOARD_ROWS, STAGE_CELL_COLOR, STAGE_CELL_GAP, STAGE_CELL_HEIGHT, STAGE_CELL_WIDTH,
+    STAGE_FOCUS_COLOR, STAGE_ITEM_SCALE,
+} from './Define/CookMergeDefine';
+import { CookMergeLocalStorage } from './CookMergeLocalStorage';
+import { CookMergePiece } from './CookMergePiece';
+import { CookMergeRuntimeData } from './CookMergeRuntimeData';
+import { CookMergeStageData } from './CookMergeStageData';
 
 const { ccclass, property } = _decorator;
 
 @ccclass('MergeGameStage')
 export class MergeGameStage extends Component {
+    private static instance: MergeGameStage | null = null;
+    private static stageData: CookMergeStageData | null = null;
+
+    // 读取全局舞台数据，尚未创建时按棋盘尺寸创建，避免其他脚本依赖组件加载顺序。
+    public static get stage(): CookMergeStageData {
+        if (!MergeGameStage.stageData) {
+            MergeGameStage.stageData = new CookMergeStageData(
+                CookMergeRuntimeData.start(BOARD_ROWS, BOARD_COLUMNS),
+                new CookMergeLocalStorage(),
+            );
+        }
+        return MergeGameStage.stageData;
+    }
+
+    // 读取全局本地仓库，按需创建舞台数据后返回。
+    public static get storage(): CookMergeLocalStorage {
+        return MergeGameStage.stage.storage;
+    }
+
+    // 重建全局舞台数据并返回，供棋盘开局或重新布局时丢弃上一局的盘面。
+    public static resetStage(): CookMergeStageData {
+        MergeGameStage.stageData?.runtime.dispose();
+        MergeGameStage.stageData = null;
+        return MergeGameStage.stage;
+    }
+
+    // 注册当前舞台组件，并确保开局前创建本局盘面数据与仓库。
+    protected onLoad(): void {
+        MergeGameStage.instance = this;
+        void MergeGameStage.stage;
+    }
+
+    // 注销当前舞台组件，并释放本局盘面数据与仓库引用。
+    protected onDestroy(): void {
+        if (MergeGameStage.instance === this) {
+            MergeGameStage.instance = null;
+        }
+        MergeGameStage.stageData?.runtime.dispose();
+        MergeGameStage.stageData = null;
+    }
+
     @property({ type: Node, tooltip: '包含全部格子和拖拽预览的棋盘触摸区域。' })
     public board: Node | null = null;
 
     @property({ type: SpriteFrame, tooltip: '棋盘格子的底图。' })
     public tileSpriteFrame: SpriteFrame | null = null;
 
-    @property({ type: Color, tooltip: '棋盘格子的颜色。' })
-    public tileColor = new Color(233, 223, 207);
+    @property({ type: Prefab, tooltip: '棋盘棋子预制体，需挂有 CookMergePiece 并绑定 visual 图片。' })
+    public piecePrefab: Prefab | null = null;
+
+    @property({ type: Color, tooltip: '棋盘格子的颜色，默认取 STAGE_CELL_COLOR。' })
+    public tileColor: Color = STAGE_CELL_COLOR.clone();
 
     @property({ type: Node, tooltip: '棋盘下方的物品信息区。' })
     public itemInfo: Node | null = null;
@@ -21,15 +72,13 @@ export class MergeGameStage extends Component {
     public readonly tiles: Sprite[] = [];
     public readonly focusFrames: Graphics[] = [];
     public readonly items: Sprite[] = [];
-    public readonly tiers: Label[] = [];
 
     public buildBoard(): void {
         const board = this.board!;
-        const gap = 8;
-        const cellWidth = 135;
-        const cellHeight = 143;
-        const pitchX = cellWidth + gap;
-        const pitchY = cellHeight + gap;
+        const cellWidth = STAGE_CELL_WIDTH;
+        const cellHeight = STAGE_CELL_HEIGHT;
+        const pitchX = cellWidth + STAGE_CELL_GAP;
+        const pitchY = cellHeight + STAGE_CELL_GAP;
         const transform = board.getComponent(UITransform)!;
         transform.setAnchorPoint(0.5, 0.5);
 
@@ -40,18 +89,15 @@ export class MergeGameStage extends Component {
                     ((BOARD_ROWS - 1) / 2 - row) * pitchY, 0);
                 tile.color = this.tileColor;
                 this.tiles.push(tile);
-                const item = this.makeSprite(tile.node, 'Item', cellWidth * 0.76, cellHeight * 0.76);
+                const item = this.makePiece(tile.node, cellWidth * STAGE_ITEM_SCALE, cellHeight * STAGE_ITEM_SCALE);
                 this.items.push(item);
-                const tier = this.makeLabel(tile.node, 'Tier', cellWidth * 0.42, cellHeight * 0.22, Math.round(Math.min(cellWidth, cellHeight) * 0.16));
-                tier.node.setPosition(cellWidth * 0.24, -cellHeight * 0.34, 0);
-                this.tiers.push(tier);
 
                 const outline = new Node('Focus');
                 tile.node.addChild(outline);
                 const frame = outline.addComponent(Graphics);
                 frame.lineWidth = 4;
                 frame.roundRect(-cellWidth / 2 + 3, -cellHeight / 2 + 3, cellWidth - 6, cellHeight - 6, 8);
-                frame.strokeColor = new Color(255, 213, 95);
+                frame.strokeColor = STAGE_FOCUS_COLOR;
                 frame.stroke();
                 outline.active = false;
                 this.focusFrames.push(frame);
@@ -63,6 +109,29 @@ export class MergeGameStage extends Component {
         preview.node.setSiblingIndex(board.children.length - 1);
     }
 
+    // 优先用棋子预制体创建格子内的棋子；未绑定预制体时退回动态图片节点。
+    public makePiece(parent: Node, width: number, height: number): Sprite {
+        if (!this.piecePrefab) {
+            return this.makeSprite(parent, 'Item', width, height);
+        }
+        const node = instantiate(this.piecePrefab);
+        node.name = 'Item';
+        node.layer = parent.layer;
+        node.setPosition(0, 0, 0);
+        const transform = node.getComponent(UITransform);
+        const baseWidth = transform?.contentSize.width || width;
+        const baseHeight = transform?.contentSize.height || height;
+        const fit = Math.min(width / baseWidth, height / baseHeight);
+        node.setScale(fit, fit, 1);
+        parent.addChild(node);
+        const visual = node.getComponent(CookMergePiece)?.visual;
+        if (!visual) {
+            node.destroy();
+            return this.makeSprite(parent, 'Item', width, height);
+        }
+        return visual;
+    }
+
     public makeSprite(parent: Node, name: string, width: number, height: number): Sprite {
         const node = new Node(name);
         node.layer = parent.layer;
@@ -72,21 +141,6 @@ export class MergeGameStage extends Component {
         sprite.spriteFrame = this.tileSpriteFrame;
         node.getComponent(UITransform)!.setContentSize(width, height);
         return sprite;
-    }
-
-    public makeLabel(parent: Node, name: string, width: number, height: number, fontSize: number): Label {
-        const node = new Node(name);
-        node.layer = parent.layer;
-        parent.addChild(node);
-        const label = node.addComponent(Label);
-        label.fontSize = fontSize;
-        label.lineHeight = fontSize + 4;
-        label.color = new Color(58, 42, 31);
-        label.horizontalAlign = Label.HorizontalAlign.CENTER;
-        label.verticalAlign = Label.VerticalAlign.CENTER;
-        label.overflow = Label.Overflow.SHRINK;
-        node.getComponent(UITransform)!.setContentSize(width, height);
-        return label;
     }
 
     @property({ type: Sprite, tooltip: '拖动棋盘物品时跟随触点显示的图片。' })

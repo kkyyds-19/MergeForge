@@ -2,12 +2,12 @@
   "ver": "1.1.50",
   "importer": "prefab",
   "imported": true,
-  "uuid": "1db2e99f-3fd9-4583-9630-98837857d6fc",
+  "uuid": "0c2463a4-00cf-421d-adbb-ad57915a1923",
   "files": [
     ".json"
   ],
   "subMetas": {},
   "userData": {
-    "syncNodeName": "Cell-01"
+    "syncNodeName": "BoardFrame"
   }
 }

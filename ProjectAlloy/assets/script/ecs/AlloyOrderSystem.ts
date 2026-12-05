@@ -1,10 +1,8 @@
 import { ALLOY_CHAPTERS, ALLOY_FREE_PLAY_ORDERS } from '../AlloyCampaign';
 import type { AlloyOrder } from '../AlloyCampaign';
+import { ORDER_STAMP_REWARD } from '../Define/CookMergeDefine';
 import type { AlloyWorld } from './AlloyWorld';
 import { CookMergeEcsValidator } from './CookMergeEcsValidator';
-
-// 每单发放的印章数，订单卡和结算共用。
-export const ORDER_STAMP_REWARD = 1;
 
 // 负责当前轮次的订单查询、交付和结算，奖励由本局体力系统发放。
 export class AlloyOrderSystem {
