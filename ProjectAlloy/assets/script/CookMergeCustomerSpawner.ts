@@ -22,8 +22,14 @@ export class CookMergeCustomerSpawner extends Component {
     private queuedCustomer: CookMergeCustomerOrder | null = null;
     private orderCustomer: sp.SkeletonData | null = null;
     private runtime: CookMergeRuntimeData | null = null;
+    private injectedRuntime: CookMergeRuntimeData | null = null;
     private nextOrderId = 1;
     private started = false;
+
+    // 由订单区挂点注入本局运行时数据，重复启用时仍能恢复同一局的订单。
+    public init(runtime: CookMergeRuntimeData): void {
+        this.injectedRuntime = runtime;
+    }
 
     // 生成当前订单卡，并在名单检查失败时按无骨骼处理。
     protected start(): void {
@@ -84,7 +90,7 @@ export class CookMergeCustomerSpawner extends Component {
     // 生成订单卡，仅在运行库兼容时绑定随机顾客骨骼。
     private spawnCustomer(slotX: number): CookMergeCustomerOrder | null {
         const { customerPrefab } = this;
-        const runtime = CookMergeRuntimeData.current;
+        const runtime = this.injectedRuntime ?? this.runtime;
         if (!customerPrefab || !runtime) {
             warn('订单区缺少订单卡预制体或本局运行时数据。');
             return null;

@@ -1,6 +1,6 @@
 import {
     _decorator, CCFloat, CCInteger, Color, Component, EventTouch, Game, game, instantiate, isValid, JsonAsset, Node, Prefab,
-    SpriteFrame, tween, Tween, UITransform, Vec3,
+    SpriteFrame, tween, Tween, UITransform, Vec3, warn,
 } from 'cc';
 import type { AlloyItem } from './AlloyCampaign';
 import { BoardPiece, CookMergeBoardValidator } from './CookMergeBoardValidator';
@@ -13,7 +13,6 @@ import {
 import { CookMergePiece } from './CookMergePiece';
 import { CookMergeEventType } from './Define/CookMergeEventType';
 import { CookMergeRuntimeData } from './CookMergeRuntimeData';
-import { MergeGameStage } from './MergeGameStage';
 
 const { ccclass, property } = _decorator;
 const MERGE_EFFECT_LIFETIME = 2.1;
@@ -73,6 +72,7 @@ export class CookMergeBoardGrid extends Component {
 
     private config: BoardConfig | null = null;
     private runtime: CookMergeRuntimeData | null = null;
+    private pendingRuntime: CookMergeRuntimeData | null = null;
     private readonly cells: Node[] = [];
     private readonly pieceSlots: Node[] = [];
     private readonly pieces: Array<Node | null> = [];
@@ -83,8 +83,18 @@ export class CookMergeBoardGrid extends Component {
     private selectedCell = -1;
     private touch: { id: number; from: number; start: Vec3 } | null = null;
 
+    // 由游戏视图注入本局运行时数据，棋盘不再自行创建或读取全局舞台。
+    public init(runtime: CookMergeRuntimeData): void {
+        this.pendingRuntime = runtime;
+    }
+
     // 使用校验后的配置生成底格和开局棋子，并为订单区启用随机出单。
     protected onLoad(): void {
+        const runtime = this.pendingRuntime;
+        if (!runtime) {
+            warn('CookMergeBoardGrid 缺少本局运行时数据，棋盘不会生成。');
+            return;
+        }
         const validated = CookMergeBoardValidator.validate(this);
         if (!validated) {
             return;
@@ -95,7 +105,7 @@ export class CookMergeBoardGrid extends Component {
         const rows = BOARD_ROWS;
         this.foodAppearance = foodAppearance;
         this.config = config;
-        this.runtime = MergeGameStage.resetStage().runtime;
+        this.runtime = runtime;
         this.supplyCell = config.grid.reduce((found, row, index) => {
             const column = row.indexOf(BoardPiece.Supply);
             return column >= 0 ? index * columns + column : found;
